@@ -111,6 +111,12 @@ function Support({ app }: { app: AppInfo }) {
           <a className={styles.email} href="mailto:work.johnhan@gmail.com">
             work.johnhan@gmail.com
           </a>
+          <Link
+            className={styles.contactLink}
+            href={`/apps/${app.slug}/feedback`}
+          >
+            피드백 남기기 <FaArrowRight aria-hidden />
+          </Link>
           <p className={styles.note}>
             기기 모델, 운영체제·앱 버전과 문제가 발생한 상황을 함께 보내주시면
             확인에 도움이 됩니다.

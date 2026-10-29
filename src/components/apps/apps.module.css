@@ -667,3 +667,792 @@
     font-size: 21px;
   }
 }
+
+.embedded .main {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.feedbackIntro {
+  padding: 52px 0 36px;
+}
+.feedbackTopline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+.feedbackTopline > a {
+  color: var(--app-accent);
+}
+.feedbackLanguages {
+  display: flex;
+  gap: 2px;
+  margin-left: auto;
+  padding: 4px;
+  background: #f1f3ef;
+  border-radius: 999px;
+}
+.feedbackLanguages a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #5f6961;
+}
+.feedbackLanguages a[aria-current] {
+  background: #ffffff;
+  color: var(--app-accent);
+  box-shadow: 0 1px 4px #1f35241a;
+}
+.feedbackIntro .appIdentity {
+  margin: 32px 0 22px;
+}
+.embedded .feedbackIntro {
+  padding-top: 28px;
+}
+.embedded .feedbackIntro .appIdentity {
+  margin-top: 0;
+}
+.feedbackIntro h1 {
+  font-size: clamp(30px, 3.8vw, 44px);
+  font-weight: 750;
+  letter-spacing: -1.5px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.feedbackIntro > p {
+  margin-top: 14px;
+  max-width: 560px;
+  color: #646b66;
+}
+/* keep-all would stop Japanese and Chinese lines from wrapping at all. */
+.feedbackIntro:lang(ko) h1,
+.feedbackIntro:lang(ko) > p,
+.feedbackDone:lang(ko) p {
+  word-break: keep-all;
+}
+.feedbackLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 56px;
+  align-items: start;
+  padding-bottom: 80px;
+}
+.feedbackForm,
+.feedbackDone {
+  background: linear-gradient(180deg, #ffffff, #f7f9f4);
+  border: 1px solid #e3e8df;
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 10px 30px #1f35240a;
+}
+.feedbackField {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 28px;
+  min-width: 0;
+}
+.feedbackLegend,
+.feedbackField > label {
+  font-weight: 700;
+  font-size: 16px;
+}
+.feedbackField small {
+  font-size: 12px;
+  font-weight: 600;
+  color: #7a837b;
+  margin-left: 6px;
+}
+.feedbackChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.feedbackRating {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.feedbackChip {
+  position: relative;
+  cursor: pointer;
+}
+.feedbackChip input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.feedbackChip > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 10px 16px;
+  border: 1px solid #d9dfd5;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #4f5952;
+  font-size: 15px;
+  font-weight: 600;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+.feedbackRating .feedbackChip > span {
+  flex-direction: column;
+  gap: 2px;
+  border-radius: 16px;
+  padding: 10px 2px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.feedbackRating strong {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+@media (hover: hover) {
+  .feedbackChip:hover > span {
+    border-color: var(--app-accent);
+  }
+}
+.feedbackChip input:checked + span {
+  background: var(--app-soft);
+  border-color: var(--app-accent);
+  color: var(--app-accent);
+  font-weight: 700;
+}
+.feedbackChip input:focus-visible + span {
+  outline: 3px solid var(--app-accent);
+  outline-offset: 3px;
+}
+.feedbackField textarea,
+.feedbackField input {
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  color: #202321;
+  background: #ffffff;
+  border: 1px solid #d9dfd5;
+  border-radius: 14px;
+  padding: 14px 16px;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.feedbackField textarea {
+  resize: vertical;
+  min-height: 170px;
+  line-height: 1.7;
+}
+.feedbackField textarea::placeholder,
+.feedbackField input::placeholder {
+  color: #9aa39b;
+}
+.feedbackField textarea:focus,
+.feedbackField input:focus {
+  outline: none;
+  border-color: var(--app-accent);
+  box-shadow: 0 0 0 4px var(--app-soft);
+}
+.feedbackCount {
+  align-self: flex-end;
+  font-size: 12px;
+  color: #7a837b;
+  margin-top: -4px;
+}
+.feedbackShots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 400px;
+}
+.feedbackShot,
+.feedbackShotAdd {
+  position: relative;
+  aspect-ratio: 3 / 4;
+}
+.feedbackShot {
+  overflow: hidden;
+  border-radius: 14px;
+  background: #eef1eb;
+  border: 1px solid #e1e6dd;
+}
+.feedbackShot img {
+  object-fit: cover;
+}
+.feedbackShot button {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #202321b3;
+  color: #ffffff;
+  font-size: 12px;
+}
+.feedbackShot button:focus-visible {
+  outline: 3px solid var(--app-accent);
+  outline-offset: 2px;
+}
+.feedbackShotAdd input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.feedbackShotAdd > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 100%;
+  padding: 8px;
+  border: 1.5px dashed #c9d1c4;
+  border-radius: 14px;
+  background: #fbfcfa;
+  color: #4f5952;
+  font-size: 13px;
+  font-weight: 650;
+  text-align: center;
+}
+.feedbackShotAdd > span svg {
+  font-size: 20px;
+  color: var(--app-accent);
+}
+.feedbackShotAdd small {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+}
+.feedbackShotAdd input:focus-visible + span {
+  outline: 3px solid var(--app-accent);
+  outline-offset: 3px;
+}
+.feedbackShotAdd input:disabled + span {
+  opacity: 0.6;
+  cursor: progress;
+}
+@media (hover: hover) {
+  .feedbackShotAdd:hover > span {
+    border-color: var(--app-accent);
+  }
+}
+.feedbackHint {
+  font-size: 13px;
+  color: #7a837b;
+}
+.feedbackTrap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.feedbackError {
+  background: #fdf1ee;
+  color: #a03a28;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+.feedbackSubmit {
+  width: 100%;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--app-accent);
+  color: #ffffff;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  transition: filter 0.15s;
+}
+.feedbackSubmit:hover {
+  filter: brightness(0.92);
+}
+.feedbackSubmit:focus-visible,
+.feedbackGhost:focus-visible {
+  outline: 3px solid var(--app-accent);
+  outline-offset: 4px;
+}
+.feedbackSubmit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.feedbackSubmit svg {
+  font-size: 13px;
+}
+.feedbackDone {
+  text-align: center;
+  padding: 56px 32px;
+}
+.feedbackSprout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--app-soft);
+  color: var(--app-accent);
+  animation: feedback-grow 0.5s ease-out;
+}
+@keyframes feedback-grow {
+  from {
+    transform: scale(0.6) translateY(8px);
+    opacity: 0;
+  }
+}
+.feedbackDone h2 {
+  font-size: 24px;
+  font-weight: 750;
+  letter-spacing: -0.6px;
+  margin: 22px 0 10px;
+}
+.feedbackDone p {
+  color: #646b66;
+  max-width: 420px;
+  margin: auto;
+}
+.feedbackDoneActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 28px;
+  margin-top: 30px;
+}
+.feedbackDoneActions .contactLink {
+  margin-top: 0;
+  gap: 8px;
+}
+.feedbackGhost {
+  min-height: 46px;
+  padding: 10px 20px;
+  border: 1px solid #d9dfd5;
+  border-radius: 999px;
+  background: #ffffff;
+  font-weight: 650;
+}
+.feedbackGhost:hover {
+  border-color: var(--app-accent);
+}
+.feedbackAside {
+  position: sticky;
+  top: 24px;
+}
+.feedbackAside h2 {
+  font-size: 21px;
+  font-weight: 700;
+  margin: 12px 0 12px;
+}
+.feedbackNotes {
+  list-style: disc;
+  padding-left: 18px;
+  color: #58655b;
+  font-size: 15px;
+  margin-bottom: 26px;
+}
+.feedbackNotes li + li {
+  margin-top: 6px;
+}
+.feedbackMeta {
+  margin-top: 10px;
+  font-size: 14px;
+}
+.feedbackMeta > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-top: 1px solid #20352518;
+}
+.feedbackMeta dt {
+  color: #6a756c;
+  flex-shrink: 0;
+}
+.feedbackMeta dd {
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 900px) {
+  .feedbackLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .feedbackAside {
+    position: static;
+  }
+}
+/* Phone-only pieces; desktop keeps the aside, pill switcher and numbered scores. */
+.feedbackAppBar,
+.feedbackLangSelect,
+.feedbackMobileInfo,
+.feedbackFace {
+  display: none;
+}
+@media (max-width: 640px) {
+  .feedbackPage {
+    background: #f3f5f0;
+  }
+  .feedbackPage > .header {
+    display: none;
+  }
+  .feedbackPage .main {
+    padding: 0 16px;
+  }
+  .feedbackPage label,
+  .feedbackPage button {
+    -webkit-tap-highlight-color: transparent;
+  }
+  .embedded .main {
+    padding-top: 0;
+  }
+
+  .feedbackAppBar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 8px;
+    margin: 0 -16px;
+    padding: env(safe-area-inset-top) 10px 0;
+    min-height: calc(56px + env(safe-area-inset-top));
+    background: #f3f5f0e0;
+    -webkit-backdrop-filter: saturate(1.4) blur(16px);
+    backdrop-filter: saturate(1.4) blur(16px);
+    border-bottom: 1px solid #2035251a;
+  }
+  .feedbackAppBar > strong {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .feedbackAppBar > div:last-child {
+    justify-self: end;
+  }
+  .feedbackBarBack {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 18px;
+  }
+  .feedbackBarBack:active {
+    background: #2035251a;
+  }
+  .feedbackLangSelect {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #dfe4db;
+    font-size: 13px;
+    font-weight: 650;
+    color: #3f4a42;
+  }
+  .feedbackLangSelect > svg:first-child {
+    color: var(--app-accent);
+  }
+  .feedbackLangSelect > svg:nth-of-type(2) {
+    font-size: 9px;
+    color: #7a837b;
+  }
+  /* 16px keeps iOS from zooming when the picker opens. */
+  .feedbackLangSelect select {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .feedbackLangSelect:has(select:focus-visible) {
+    outline: 3px solid var(--app-accent);
+    outline-offset: 2px;
+  }
+
+  .feedbackTopline {
+    display: none;
+  }
+  .feedbackIntro,
+  .embedded .feedbackIntro {
+    padding: 28px 8px 22px;
+    text-align: center;
+  }
+  .feedbackIntro .appIdentity,
+  .embedded .feedbackIntro .appIdentity {
+    flex-direction: column;
+    gap: 12px;
+    margin: 0 0 12px;
+  }
+  .feedbackIntro .icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+  }
+  .feedbackIntro .appIdentity strong {
+    display: none;
+  }
+  .feedbackIntro .appIdentity span {
+    margin-top: 0;
+  }
+  .feedbackIntro h1 {
+    font-size: 24px;
+    letter-spacing: -0.8px;
+    line-height: 1.35;
+  }
+  .feedbackIntro > p {
+    font-size: 15px;
+    line-height: 1.65;
+    margin: 10px auto 0;
+  }
+
+  .feedbackLayout {
+    display: block;
+    padding-bottom: 8px;
+  }
+  .feedbackAside {
+    display: none;
+  }
+  .feedbackForm {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .feedbackField {
+    gap: 12px;
+    margin-bottom: 12px;
+    padding: 18px 16px;
+    background: #ffffff;
+    border: 1px solid #e6eae2;
+    border-radius: 20px;
+  }
+  .feedbackLegend,
+  .feedbackField > label {
+    font-size: 15px;
+  }
+
+  .feedbackChips {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .feedbackChips .feedbackChip > span {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 84px;
+    padding: 14px;
+    border-radius: 16px;
+    border: 1.5px solid transparent;
+    background: #f5f7f2;
+    font-size: 15px;
+    text-align: left;
+  }
+  .feedbackEmoji {
+    font-size: 24px;
+    line-height: 1;
+  }
+  .feedbackChips .feedbackChip input:checked + span::after {
+    content: "✓";
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--app-accent);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .feedbackRating .feedbackChip > span {
+    gap: 6px;
+    min-height: 80px;
+    padding: 12px 0 10px;
+    border-radius: 16px;
+    border: 1.5px solid transparent;
+    background: #f5f7f2;
+    font-size: 11px;
+  }
+  .feedbackRating strong {
+    display: none;
+  }
+  .feedbackFace {
+    display: block;
+    font-size: 28px;
+    line-height: 1;
+    transition:
+      transform 0.15s,
+      filter 0.15s,
+      opacity 0.15s;
+  }
+  .feedbackRating input:checked + span .feedbackFace {
+    transform: scale(1.18);
+  }
+  .feedbackRating:has(input:checked) input:not(:checked) + span .feedbackFace {
+    filter: grayscale(1);
+    opacity: 0.45;
+  }
+
+  .feedbackField textarea,
+  .feedbackField input[type="email"] {
+    background: #f5f7f2;
+    border-color: transparent;
+  }
+  .feedbackField textarea {
+    min-height: 150px;
+  }
+  .feedbackShots {
+    max-width: none;
+    gap: 8px;
+  }
+  .feedbackShotAdd > span {
+    border-color: #cfd6ca;
+    background: #f5f7f2;
+  }
+  .feedbackField textarea:focus,
+  .feedbackField input[type="email"]:focus {
+    background: #ffffff;
+  }
+
+  .feedbackMobileInfo {
+    display: block;
+    margin: 4px 0 4px;
+    font-size: 14px;
+  }
+  .feedbackMobileInfo summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 6px;
+    list-style: none;
+    cursor: pointer;
+    font-weight: 650;
+    color: #3f4a42;
+  }
+  .feedbackMobileInfo summary::-webkit-details-marker {
+    display: none;
+  }
+  .feedbackMobileInfo summary > svg {
+    color: var(--app-accent);
+  }
+  .feedbackMobileInfo summary::after {
+    content: "›";
+    margin-left: auto;
+    font-size: 20px;
+    color: #7a837b;
+    transform: rotate(90deg);
+    transition: transform 0.2s;
+  }
+  .feedbackMobileInfo[open] summary::after {
+    transform: rotate(-90deg);
+  }
+  .feedbackMobileInfo .feedbackInfoBody {
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid #e6eae2;
+    border-radius: 20px;
+  }
+  .feedbackMobileInfo .feedbackNotes {
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+
+  .feedbackSubmitBar {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    margin: 0 -16px;
+    padding: 18px 16px calc(12px + env(safe-area-inset-bottom));
+    background: linear-gradient(#f3f5f000, #f3f5f0 22px);
+  }
+  .feedbackError {
+    margin-bottom: 10px;
+  }
+  .feedbackSubmit {
+    min-height: 54px;
+    box-shadow: 0 10px 22px -12px var(--app-accent);
+  }
+  .feedbackSubmit:active {
+    transform: scale(0.98);
+  }
+
+  .feedbackDone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 56vh;
+    margin-bottom: 16px;
+    padding: 44px 20px 24px;
+    border-radius: 24px;
+  }
+  .feedbackDone h2 {
+    font-size: 22px;
+    line-height: 1.4;
+  }
+  .feedbackDoneActions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 4px;
+    margin-top: 32px;
+  }
+  .feedbackGhost {
+    width: 100%;
+    min-height: 52px;
+  }
+  .feedbackDoneActions .contactLink {
+    justify-content: center;
+    min-height: 48px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feedbackSprout {
+    animation: none;
+  }
+  .feedbackChip > span,
+  .feedbackFace,
+  .feedbackMobileInfo summary::after,
+  .feedbackSubmit {
+    transition: none;
+  }
+}
