@@ -50,7 +50,7 @@ export default function Experience() {
               <div className="hidden flex-wrap dark:block">
                 {experience.technologies.map((tech, index) => (
                   <span
-                    className="font-pretendard mr-2 mt-4 rounded dark:bg-neutral-900 px-2 py-1 text-sm font-medium text-purple-800"
+                    className="font-pretendard mr-2 mt-4 rounded dark:bg-neutral-900 px-2 py-1 text-sm font-medium text-purple-300"
                     key={index}
                   >
                     {tech}
@@ -64,7 +64,7 @@ export default function Experience() {
                     key={index}
                   >
                     <span className="text-red-500">+</span>{" "}
-                    <span className="text-logo-light">{tech}</span>
+                    <span className="text-red-500">{tech}</span>
                   </div>
                 ))}
               </div>

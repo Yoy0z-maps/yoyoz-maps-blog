@@ -1,5 +1,13 @@
 export const EXPERIENCES = [
   {
+    year: "2026.10 - Present",
+    role: "Learner",
+    company: "NVIDIA AI Campus",
+    description_en: `I am studying machine learning, deep learning, and AI agents, along with NVIDIA products including models and hardware, while working on industry-partnered projects.`,
+    description_ko: `AI 머신러닝·딥러닝 및 AI Agent 관련 지식과 NVIDIA 프로덕트(모델, 장비)를 학습하며 기업 연계 프로젝트를 진행하고 있습니다.`,
+    technologies: ["Machine Learning", "Deep Learning", "AI Agent", "NVIDIA"],
+  },
+  {
     year: "2025.09 - 2025.12",
     role: "Fullstack Developer",
     company: "TACO (China)",

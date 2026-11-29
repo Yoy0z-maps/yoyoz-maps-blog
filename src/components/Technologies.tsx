@@ -5,6 +5,7 @@ import { BiLogoDjango, BiLogoTypescript } from "react-icons/bi";
 import { RiReactjsLine, RiTailwindCssFill } from "react-icons/ri";
 import { FaAws } from "react-icons/fa";
 import { TbBrandNextjs } from "react-icons/tb";
+import { SiFastapi } from "react-icons/si";
 
 const iconVariants = (duration: number) => ({
   initial: { y: -10 },
@@ -59,6 +60,14 @@ export default function Technologies() {
           className="rounded-2xl border-4 dark:border-neutral-800 border-gray-200 p-4"
         >
           <BiLogoDjango className="text-7xl text-green-600" />
+        </motion.div>
+        <motion.div
+          variants={iconVariants(3.5)}
+          initial="initial"
+          animate="animate"
+          className="rounded-2xl border-4 dark:border-neutral-800 border-gray-200 p-4"
+        >
+          <SiFastapi className="text-7xl text-[#009688]" />
         </motion.div>
         <motion.div
           variants={iconVariants(2)}
