@@ -11,7 +11,7 @@ export default function Footer() {
         altText="Github"
       />
       <FooterSocialLink
-        href="https://www.instagram.com/hanyohanyochamchimayo/"
+        href="https://www.instagram.com/0ne_yohan/"
         icon={<FaInstagram size={25} />}
         altText="Instagram"
       />
