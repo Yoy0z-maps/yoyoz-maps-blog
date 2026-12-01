@@ -1,3 +1,4 @@
+import sharp from "sharp";
 import assert from "node:assert/strict";
 import { config } from "dotenv";
 import { createClient } from "@supabase/supabase-js";
@@ -9,6 +10,7 @@ const payload = { id, name: "Guestbook test", message: "Temporary persistence ch
 const post = (body: unknown) => fetch(`${base}/api/guestbook`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 async function main() {
   const client = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SECRET_KEY!, { auth: { persistSession: false } });
+  const imagePaths: string[] = [];
   try {
     assert.equal((await post({ ...payload, name: " " })).status, 400);
     assert.equal((await post({ ...payload, message: "x".repeat(1001) })).status, 400);
@@ -43,9 +45,34 @@ async function main() {
     assert.equal(uploaded.error, null);
     assert.equal((await mutate("PATCH", admin)).status, 403);
     assert.equal((await mutate("DELETE", admin)).status, 200);
-    console.log("PASS: validation, persistence, password hashing/privacy, owner edit/delete, admin delete-only, legacy entries");
+    const fixture = await sharp({ create: { width: 1600, height: 900, channels: 3, background: "#7c3aed" } }).webp().toBuffer();
+    const imagePayload = { ...payload, imageData: `data:image/webp;base64,${fixture.toString("base64")}` };
+    assert.equal((await post({ ...payload, imageData: "data:image/webp;base64,invalid" })).status, 400);
+    const imageResponse = await post(imagePayload);
+    assert.equal(imageResponse.status, 201);
+    const imageEntry = (await imageResponse.json()).entry;
+    imagePaths.push(imageEntry.image.path);
+    assert.ok(imageEntry.image.width <= 256);
+    assert.equal(imageEntry.imageData, undefined);
+    assert.equal((await post(imagePayload)).status, 200);
+    const imageList = await (await fetch(`${base}/api/guestbook`)).json();
+    assert.ok(imageList.entries.find((entry: { id: string }) => entry.id === id).image);
+    const servedImage = await fetch(`${base}/api/guestbook/image/${id}`);
+    assert.equal(servedImage.status, 200);
+    assert.equal(servedImage.headers.get("content-type"), "image/webp");
+    const imageBytes = Buffer.from(await servedImage.arrayBuffer());
+    assert.ok(imageBytes.length <= 256000);
+    assert.equal((await sharp(imageBytes).metadata()).format, "webp");
+    assert.equal((await mutate("PATCH", payload.password)).status, 200);
+    assert.equal((await fetch(`${base}/api/guestbook/image/${id}`)).status, 200);
+    assert.equal((await mutate("DELETE", payload.password)).status, 200);
+    assert.equal((await fetch(`${base}/api/guestbook/image/${id}`, { headers: { "Cache-Control": "no-cache" } })).status, 404, "Deleted entry image must not be served");
+    const remainingImages = await client.storage.from(GUESTBOOK_BUCKET).list("images", { search: imageEntry.image.path.split("/")[1] });
+    assert.equal(remainingImages.error, null);
+    assert.equal(remainingImages.data!.length, 0);
+    console.log("PASS: validation, persistence, password hashing/privacy, owner edit/delete, admin delete-only, legacy entries, compressed images and attachment cleanup");
   } finally {
-    const { error } = await client.storage.from(GUESTBOOK_BUCKET).remove([`entries/${id}.json`]);
+    const { error } = await client.storage.from(GUESTBOOK_BUCKET).remove([`entries/${id}.json`, ...imagePaths]);
     if (error) throw new Error("Test entry cleanup failed");
   }
 }

@@ -10,10 +10,13 @@ async function main() {
   const client = createClient(url, key, { auth: { persistSession: false } });
   const { data, error } = await client.storage.listBuckets();
   if (error) throw error;
+  const options = { public: false, fileSizeLimit: 256000, allowedMimeTypes: ["application/json", "image/webp"] };
   if (!data.some(bucket => bucket.name === GUESTBOOK_BUCKET)) {
-    const { error } = await client.storage.createBucket(GUESTBOOK_BUCKET, {
-      public: false, fileSizeLimit: 16384, allowedMimeTypes: ["application/json"],
-    });
+    const { error } = await client.storage.createBucket(GUESTBOOK_BUCKET, options);
+    if (error) throw error;
+  }
+  else {
+    const { error } = await client.storage.updateBucket(GUESTBOOK_BUCKET, options);
     if (error) throw error;
   }
   console.log("방명록 비공개 서버 저장소 준비 완료");

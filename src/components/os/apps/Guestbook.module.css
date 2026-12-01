@@ -18,7 +18,7 @@
 .listHeader { display: flex; justify-content: space-between; align-items: center; margin: 24px 0 8px; }
 .listHeader h2 { font-size: 16px; font-weight: 700; }
 .entry { display: flex; gap: 12px; padding: 20px 0; border-bottom: 1px solid var(--line); }
-.avatar { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; flex-shrink: 0; border-radius: 50%; background: #7c3aed22; color: var(--fg); font-weight: 700; }
+.avatar { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; flex-shrink: 0; border-radius: 50%; background: #7c3aed22; color: var(--fg); font-weight: 700; }
 .entryBody { flex: 1; min-width: 0; }
 .byline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
 .byline strong { overflow-wrap: anywhere; font-size: 14px; }
@@ -33,3 +33,7 @@
 .entryActions button { padding: 4px 8px; }
 .actionForm { margin-top: 12px; }
 .entry .hint { font-size: 14px; color: var(--fg-dim); margin: 0 0 12px; }
+.attachment { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.preview { width: 64px; height: 64px; object-fit: cover; border-radius: 50%; }
+
+.avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
