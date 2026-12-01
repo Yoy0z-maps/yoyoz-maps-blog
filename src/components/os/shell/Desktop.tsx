@@ -18,7 +18,7 @@ import {
   trashNodes,
 } from "../fsops";
 import { useLang, useT } from "../i18n";
-import { FileIcon } from "../icons";
+import { AppIcon, FileIcon } from "../icons";
 import { useFs, type Cell } from "../store/fs";
 import { useUi, type MenuItem } from "../store/ui";
 import { useViewport } from "../Window";
@@ -56,6 +56,7 @@ export default function Desktop() {
     return [
       { key: "special:home", node: null as null | (typeof files)[number] },
       { key: "special:trash", node: null },
+      { key: "special:guestbook", node: null },
       ...files.map((node) => ({ key: node.id, node })),
     ];
   }, [nodes]);
@@ -117,6 +118,7 @@ export default function Desktop() {
   const openItem = (key: string) => {
     if (key === "special:home") return launch("files", { folderId: HOME_ID });
     if (key === "special:trash") return launch("files", { folderId: TRASH_ID });
+    if (key === "special:guestbook") return launch("guestbook");
     openNode(key);
   };
 
@@ -134,6 +136,7 @@ export default function Desktop() {
         { label: t("open"), onClick: () => openItem(key) },
         { label: t("emptyTrash"), disabled: !trashFull, onClick: emptyTrash },
       ];
+    if (key === "special:guestbook") return [{ label: t("open"), onClick: () => openItem(key) }];
     const node = nodes[key];
     return [
       { label: t("open"), onClick: () => openItem(key) },
@@ -230,7 +233,7 @@ export default function Desktop() {
         const node = item.node;
         const isSelected = selected === item.key;
         const target = dropTargetId(item.key);
-        const label =
+        const label = item.key === "special:guestbook" ? t("app.guestbook") :
           item.key === "special:home"
             ? t("home")
             : item.key === "special:trash"
@@ -293,7 +296,7 @@ export default function Desktop() {
                 dropTarget === item.key ? "bg-white/30" : isSelected ? "bg-white/15" : ""
               }`}
             >
-              {node ? (
+              {item.key === "special:guestbook" ? <AppIcon app="guestbook" size={58} /> : node ? (
                 <FileIcon node={node} size={58} />
               ) : (
                 <FileIcon node={{ id: item.key as "special:home" }} size={58} trashFull={trashFull} />

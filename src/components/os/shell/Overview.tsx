@@ -11,7 +11,7 @@ import { useUi } from "../store/ui";
 import { useWm } from "../store/wm";
 import type { AppId } from "../types";
 
-const ALL_APPS: AppId[] = ["browser", "files", "music", "terminal", "editor", "code", "docs", "images", "settings", "chess", "mines"];
+const ALL_APPS: AppId[] = ["browser", "files", "music", "terminal", "editor", "code", "docs", "images", "settings", "chess", "mines", "guestbook"];
 
 export default function Overview() {
   const mode = useUi((s) => s.overview);

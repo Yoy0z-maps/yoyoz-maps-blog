@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, type ComponentType } from "react";
+import Guestbook from "./apps/Guestbook";
 import Browser from "./apps/Browser";
 import Chess from "./apps/Chess";
 import CodeEditor from "./apps/CodeEditor";
@@ -18,6 +19,7 @@ import type { AppId } from "./types";
 import Window, { useWin } from "./Window";
 
 const APPS: Record<AppId, { Comp: ComponentType; customHeader?: boolean }> = {
+  guestbook: { Comp: Guestbook },
   files: { Comp: Files, customHeader: true },
   terminal: { Comp: Terminal },
   music: { Comp: MusicPlayer },

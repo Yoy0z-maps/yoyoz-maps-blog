@@ -51,6 +51,7 @@ const S = {
   "app.browser": ["웹 브라우저", "Web Browser", "网页浏览器"],
   "app.settings": ["설정", "Settings", "设置"],
   "app.chess": ["체스", "Chess", "国际象棋"],
+  "app.guestbook": ["방명록", "Guestbook", "留言簿"],
   "app.mines": ["지뢰 찾기", "Mines", "扫雷"],
   // file actions
   open: ["열기", "Open", "打开"],

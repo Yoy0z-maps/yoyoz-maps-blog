@@ -66,7 +66,8 @@ export type AppId =
   | "browser"
   | "settings"
   | "chess"
-  | "mines";
+  | "mines"
+  | "guestbook";
 
 export type Rect = { x: number; y: number; w: number; h: number };
 

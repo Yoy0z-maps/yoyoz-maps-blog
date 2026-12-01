@@ -4,6 +4,7 @@
 import { useId, type ReactNode } from "react";
 import {
   MdApps,
+  MdMenuBook,
   MdArrowOutward,
   MdCode,
   MdDescription,
@@ -259,6 +260,7 @@ export function FileIcon({
 type AppVisual = { bg: string; glyph: ReactNode; color?: string };
 
 const APP_VISUALS: Record<AppId, AppVisual> = {
+  guestbook: { bg: "linear-gradient(145deg,#c084fc,#7c3aed)", glyph: <MdMenuBook />, color: "#fff" },
   files: {
     bg: "linear-gradient(180deg,#f7f7f7,#cfcfcf)",
     glyph: <MdFolder />,

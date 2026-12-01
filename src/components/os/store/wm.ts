@@ -13,6 +13,7 @@ export type AppMeta = {
 };
 
 export const APP_META: Record<AppId, AppMeta> = {
+  guestbook: { w: 720, h: 680, minW: 360, minH: 400, single: true, delay: 400 },
   files: { w: 880, h: 560, minW: 480, minH: 320, delay: 450 },
   terminal: { w: 740, h: 460, minW: 360, minH: 220, delay: 380 },
   music: { w: 860, h: 560, minW: 640, minH: 440, single: true, delay: 750 },

@@ -44,3 +44,22 @@ npm config set "@tiptap-pro:registry" https://registry.tiptap.dev/
 npm config set "//registry.tiptap.dev/:_authToken" tKjdLSoNNj0oklEB1BrEly47m/u5CqupdJWWCT45pmpcE9TVW5wD/4ibia0Jqek/
 npm install @tiptap-pro/extension-unique-id
 ```
+
+### OS 방명록
+
+`/os` 바탕화면의 방명록 아이콘 또는 앱 목록에서 실행합니다. 닉네임(30자)과
+메시지(1,000자)를 공개 방명록에 남길 수 있습니다. 글은 브라우저가 아니라
+Supabase의 `os-guestbook` 비공개 Storage 버킷에 JSON으로 영구 저장됩니다.
+서버 API만 서비스 키로 접근하며 목록은 20개씩 최신순으로 불러옵니다.
+
+기존 `SUPABASE_URL`, `SUPABASE_SECRET_KEY` 서버 환경변수를 사용합니다.
+새 환경에서는 `node --import tsx scripts/setup-guestbook.ts`로 버킷을 준비합니다.
+실행 중인 개발 서버에 대한 통합 검증은
+`node --import tsx scripts/guestbook.test.ts`로 실행합니다. 검증용 글은 종료 시 삭제됩니다.
+배포 환경에도 같은 서버 환경변수가 필요합니다.
+
+방명록 작성 시 4~128자 비밀번호를 등록합니다. 작성자는 해당 비밀번호로 메시지 수정과
+삭제를 할 수 있고, 관리자 비밀번호는 삭제만 허용합니다. 비밀번호는 무작위 salt를
+사용한 scrypt 해시로 저장하며 API 응답에 포함하지 않습니다. 기존 비밀번호 없는 글은
+관리자 삭제만 가능합니다. 관리자 비밀번호는 서버의 `GUESTBOOK_ADMIN_PASSWORD`로
+변경할 수 있으며, 미설정 시 서버에 설정된 기본 관리자 비밀번호를 사용합니다.
