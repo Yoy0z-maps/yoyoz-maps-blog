@@ -287,6 +287,10 @@ const APP_VISUALS: Record<AppId, AppVisual> = {
     glyph: <FaChessKnight style={{ fontSize: "0.85em", filter: "drop-shadow(0 1px 1px rgba(0,0,0,0.5))" }} />,
     color: "#2b1d12",
   },
+  jumpandgrave: {
+    bg: "#151b36",
+    glyph: <img src="/assets/icons/jump-and-grave.svg" alt="" draggable={false} className="h-full w-full rounded-[24%]" />,
+  },
   mines: {
     bg: "linear-gradient(160deg,#7bd88f,#2e8b57)",
     glyph: <FaBomb style={{ fontSize: "0.8em", filter: "drop-shadow(0 1px 1px rgba(0,0,0,0.4))" }} />,

@@ -48,7 +48,6 @@ const BOOKMARKS: Bookmark[] = [
   { label: "Wikipedia", url: "https://en.wikipedia.org/wiki/Ubuntu", color: "#555", letter: "W" },
   { label: "Google", url: "https://www.google.com/webhp?igu=1", color: "#4285f4", letter: "G" },
   { label: "OP Finder", url: "https://integrated-information-portal.vercel.app/", color: "#111", letter: "O" },
-  { label: "GitHub", url: "https://github.com/Yoy0z-maps", color: "#24292f", letter: "" },
 ];
 
 let tabSeq = 1;
@@ -437,7 +436,7 @@ function BlockedPage({ url }: { url: string }) {
       <h2 className="mt-4 text-[20px] font-bold">{t("refused", { host })}</h2>
       <p className="mt-2 max-w-[460px] text-[14px] text-[var(--fg-dim)]">{t("refusedBody")}</p>
       <code className="mt-3 rounded-[6px] bg-[var(--input)] px-2 py-1 text-[12px] text-[var(--fg-dim)]">
-        X-Frame-Options: DENY
+        {t("framePolicy")}
       </code>
       <ExternalButton url={url}>{t("openExternal")}</ExternalButton>
     </div>

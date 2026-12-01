@@ -5,6 +5,7 @@ import Guestbook from "./apps/Guestbook";
 import Browser from "./apps/Browser";
 import Chess from "./apps/Chess";
 import CodeEditor from "./apps/CodeEditor";
+import JumpAndGrave from "./apps/JumpAndGrave";
 import Mines from "./apps/Mines";
 import DocViewer from "./apps/DocViewer";
 import Files from "./apps/Files";
@@ -31,6 +32,7 @@ const APPS: Record<AppId, { Comp: ComponentType; customHeader?: boolean }> = {
   settings: { Comp: Settings, customHeader: true },
   chess: { Comp: Chess, customHeader: true },
   mines: { Comp: Mines, customHeader: true },
+  jumpandgrave: { Comp: JumpAndGrave, customHeader: true },
 };
 
 /** Lets an app set its window title. */

@@ -106,7 +106,7 @@ const README: L3 = {
 - 📝 \`.md\` 파일은 텍스트 편집기에서 **마크다운 미리보기**로 볼 수 있어요.
 - 🌐 **웹 브라우저**로 이 블로그와 다른 웹사이트를 돌아다닐 수 있어요.
 - 🖥️ **터미널**에서 \`help\` 또는 \`neofetch\`를 입력해 보세요.
-- ♟️ 프로그램 표시(왼쪽 아래 ⋮⋮⋮)에서 **체스**와 **지뢰 찾기**를 즐겨 보세요.
+- ♟️ 프로그램(왼쪽 아래 ⋮⋮⋮)에서 **체스**와 **지뢰 찾기**를 즐겨 보세요.
 - 🌏 오른쪽 위 \`한\` 메뉴나 설정에서 언어를 바꿀 수 있습니다.
 
 ## 🧹 마음껏 바꿔 보세요
@@ -142,7 +142,7 @@ It's not a real OS, but it tries hard to feel like one.
 - 📝 \`.md\` files open with a **Markdown preview** in the Text Editor.
 - 🌐 Surf this blog and other websites with the **Web Browser**.
 - 🖥️ Type \`help\` or \`neofetch\` in the **Terminal**.
-- ♟️ Play **Chess** or **Mines** from Show Applications (bottom-left ⋮⋮⋮).
+- ♟️ Play **Chess** or **Mines** from Application (bottom-left ⋮⋮⋮).
 - 🌏 Switch the language from the \`en\` menu (top right) or in Settings.
 
 ## 🧹 Go ahead, change things
@@ -178,7 +178,7 @@ When you're done, use the power menu at the top right → **Power Off** to go ba
 - 📝 \`.md\` 文件可以在文本编辑器中以 **Markdown 预览**查看。
 - 🌐 使用**网页浏览器**浏览本博客和其他网站。
 - 🖥️ 在**终端**中输入 \`help\` 或 \`neofetch\` 试试看。
-- ♟️ 在“显示应用程序”（左下角 ⋮⋮⋮）中玩**国际象棋**和**扫雷**。
+- ♟️ 在“应用程序”（左下角 ⋮⋮⋮）中玩**国际象棋**和**扫雷**。
 - 🌏 可以在右上角的 \`中\` 菜单或设置中切换语言。
 
 ## 🧹 尽管随意修改

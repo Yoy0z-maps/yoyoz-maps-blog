@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState, type DragEvent, type KeyboardEvent, type MouseEvent } from "react";
+import { FaGithub } from "react-icons/fa";
 import { DOCK_W, TOPBAR_H } from "../constants";
 import { DESKTOP_ID, HOME_ID, TRASH_ID, displayName } from "../content";
 import { isCode } from "../filetypes";
@@ -23,6 +24,9 @@ import { useFs, type Cell } from "../store/fs";
 import { useUi, type MenuItem } from "../store/ui";
 import { useViewport } from "../Window";
 import { DND_TYPE, hasDrag } from "./dnd";
+
+const GITHUB_NAME = "Yoy0z-maps";
+const GITHUB_URL = `https://github.com/${GITHUB_NAME}`;
 
 const CELL_W = 112;
 const CELL_H = 112;
@@ -57,6 +61,7 @@ export default function Desktop() {
       { key: "special:home", node: null as null | (typeof files)[number] },
       { key: "special:trash", node: null },
       { key: "special:guestbook", node: null },
+      { key: "special:github", node: null },
       ...files.map((node) => ({ key: node.id, node })),
     ];
   }, [nodes]);
@@ -116,6 +121,7 @@ export default function Desktop() {
   };
 
   const openItem = (key: string) => {
+    if (key === "special:github") return window.open(GITHUB_URL, "_blank", "noopener,noreferrer");
     if (key === "special:home") return launch("files", { folderId: HOME_ID });
     if (key === "special:trash") return launch("files", { folderId: TRASH_ID });
     if (key === "special:guestbook") return launch("guestbook");
@@ -136,6 +142,7 @@ export default function Desktop() {
         { label: t("open"), onClick: () => openItem(key) },
         { label: t("emptyTrash"), disabled: !trashFull, onClick: emptyTrash },
       ];
+    if (key === "special:github") return [{ label: t("openExternal"), onClick: () => openItem(key) }];
     if (key === "special:guestbook") return [{ label: t("open"), onClick: () => openItem(key) }];
     const node = nodes[key];
     return [
@@ -233,7 +240,7 @@ export default function Desktop() {
         const node = item.node;
         const isSelected = selected === item.key;
         const target = dropTargetId(item.key);
-        const label = item.key === "special:guestbook" ? t("app.guestbook") :
+        const label = item.key === "special:github" ? GITHUB_NAME : item.key === "special:guestbook" ? t("app.guestbook") :
           item.key === "special:home"
             ? t("home")
             : item.key === "special:trash"
@@ -257,7 +264,7 @@ export default function Desktop() {
               e.dataTransfer.effectAllowed = "move";
             }}
             onPointerDown={() => setSelected(item.key)}
-            onDoubleClick={() => openItem(item.key)}
+            onDoubleClick={() => item.key !== "special:github" && openItem(item.key)}
             onContextMenu={(e) => {
               e.preventDefault();
               e.stopPropagation();
@@ -296,7 +303,11 @@ export default function Desktop() {
                 dropTarget === item.key ? "bg-white/30" : isSelected ? "bg-white/15" : ""
               }`}
             >
-              {item.key === "special:guestbook" ? <AppIcon app="guestbook" size={58} /> : node ? (
+              {item.key === "special:github" ? (
+                <span className="flex h-[58px] w-[58px] items-center justify-center rounded-[24%] bg-[#24292f] text-white shadow-md">
+                  <FaGithub size={42} aria-hidden />
+                </span>
+              ) : item.key === "special:guestbook" ? <AppIcon app="guestbook" size={58} /> : node ? (
                 <FileIcon node={node} size={58} />
               ) : (
                 <FileIcon node={{ id: item.key as "special:home" }} size={58} trashFull={trashFull} />
@@ -309,6 +320,17 @@ export default function Desktop() {
             >
               {label}
             </span>
+            {item.key === "special:github" && (
+              <a
+                href={GITHUB_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${GITHUB_NAME} — ${t("openExternal")}`}
+                draggable={false}
+                onKeyDown={(e) => e.stopPropagation()}
+                className="absolute inset-0 rounded-[10px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+              />
+            )}
           </div>
         );
       })}

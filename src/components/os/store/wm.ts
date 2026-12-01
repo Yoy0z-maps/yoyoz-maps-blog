@@ -24,6 +24,7 @@ export const APP_META: Record<AppId, AppMeta> = {
   browser: { w: 1080, h: 700, minW: 520, minH: 360, single: true, delay: 900 },
   settings: { w: 900, h: 600, minW: 640, minH: 420, single: true, delay: 650 },
   chess: { w: 880, h: 640, minW: 560, minH: 420, single: true, delay: 700 },
+  jumpandgrave: { w: 1100, h: 760, minW: 360, minH: 420, single: true, delay: 500 },
   mines: { w: 420, h: 540, minW: 380, minH: 400, single: true, delay: 500 },
 };
 

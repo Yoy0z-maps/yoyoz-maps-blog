@@ -16,7 +16,7 @@ type Entry = readonly [ko: string, en: string, zh: string];
 const S = {
   // shell
   activities: ["활동", "Activities", "活动"],
-  showApps: ["프로그램 표시", "Show Applications", "显示应用程序"],
+  showApps: ["프로그램", "Application", "应用程序"],
   typeToSearch: ["검색하려면 입력하세요", "Type to search", "键入以搜索"],
   noWindows: ["열린 창이 없습니다", "No open windows", "没有打开的窗口"],
   noResults: ["결과 없음", "No Results Found", "未找到结果"],
@@ -50,6 +50,11 @@ const S = {
   "app.images": ["이미지 뷰어", "Image Viewer", "图像查看器"],
   "app.browser": ["웹 브라우저", "Web Browser", "网页浏览器"],
   "app.settings": ["설정", "Settings", "设置"],
+  "app.jumpandgrave": ["Jump & Grave", "Jump & Grave", "Jump & Grave"],
+  gameLoading: ["게임을 불러오는 중…", "Loading game…", "正在加载游戏…"],
+  gameHelp: ["게임이 보이지 않나요?", "Game not showing?", "游戏未显示？"],
+  gameHelpBody: ["연결이 느리거나 사이트에서 실행을 제한할 수 있습니다. 다시 불러오거나 새 탭에서 실행해 주세요.", "The connection may be slow or the site may restrict embedding. Reload or play in a new tab.", "网络可能较慢，或网站限制了嵌入。请重新加载或在新标签页中打开。"],
+  framePolicy: ["사이트 임베드 제한 (X-Frame-Options / CSP)", "Site embedding restrictions (X-Frame-Options / CSP)", "网站嵌入限制（X-Frame-Options / CSP）"],
   "app.chess": ["체스", "Chess", "国际象棋"],
   "app.guestbook": ["방명록", "Guestbook", "留言簿"],
   "app.mines": ["지뢰 찾기", "Mines", "扫雷"],
@@ -356,9 +361,9 @@ const S = {
     "{host} 拒绝了连接请求。",
   ],
   refusedBody: [
-    "이 사이트는 보안 정책 때문에 다른 페이지 안에 표시될 수 없습니다.",
-    "This site's security policy doesn't allow it to be shown inside another page.",
-    "该网站的安全策略不允许在其他页面中显示。",
+    "이 사이트는 임베드를 제한하는 사이트로 등록되어 있습니다. 새 브라우저 탭에서 열어 주세요.",
+    "This site is listed as restricting embedding. Open it in a new browser tab.",
+    "该网站被列为限制嵌入的网站。请在新浏览器标签页中打开。",
   ],
   frameHint: [
     "일부 사이트는 보안 정책 때문에 이 창 안에 표시되지 않을 수 있습니다.",
