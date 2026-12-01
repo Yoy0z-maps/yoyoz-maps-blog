@@ -18,6 +18,7 @@ export type FolderGlyph =
   | "trip"
   | "country"
   | "screenshots"
+  | "repo"
   | "root";
 
 export type DocSpec =
@@ -33,10 +34,11 @@ export interface FsNode {
   i18n?: L3;
   kind: NodeKind;
   parentId: string | null;
-  /** System nodes cannot be renamed, moved or deleted. */
+  /**
+   * Built-in content. It can be edited, moved and deleted like anything else,
+   * but changes are never persisted: a reload restores the original.
+   */
   system: boolean;
-  /** Folders only: whether children can be added or removed. */
-  writable?: boolean;
   createdAt: number;
   modifiedAt: number;
   content?: string;
@@ -58,6 +60,7 @@ export type AppId =
   | "terminal"
   | "music"
   | "editor"
+  | "code"
   | "docs"
   | "images"
   | "browser"

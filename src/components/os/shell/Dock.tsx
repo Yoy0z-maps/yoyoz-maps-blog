@@ -13,7 +13,7 @@ import { useWm } from "../store/wm";
 import type { AppId } from "../types";
 import { readDrag } from "./dnd";
 
-const PINNED: AppId[] = ["browser", "files", "music", "terminal", "editor", "settings"];
+const PINNED: AppId[] = ["browser", "files", "music", "terminal", "editor", "code", "settings"];
 
 export default function Dock() {
   const t = useT();

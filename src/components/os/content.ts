@@ -12,7 +12,9 @@ import {
   TRACKS,
   USER,
 } from "./constants";
-import { l3 } from "./i18n";
+import { fileTypeOf } from "./filetypes";
+import { l3, type TKey, type TVars } from "./i18n";
+import { buildRepoNodes } from "./repos";
 import type { FsNode, L3, Lang } from "./types";
 
 /** Fixed timestamp for built-in content so it renders identically everywhere. */
@@ -39,7 +41,6 @@ function sys(
     kind,
     parentId,
     system: true,
-    writable: false,
     createdAt: T0,
     modifiedAt: T0,
     ...extra,
@@ -82,68 +83,182 @@ const slugify = (value: string) =>
 export const countryFolderId = (country: string) => `trip:${slugify(country)}`;
 
 const README: L3 = {
-  ko: `${OS_NAME}에 오신 것을 환영합니다!
+  ko: `# 👋 ${OS_NAME}에 오신 것을 환영합니다!
 
-이곳은 John Han(Yoy0z-maps)의 블로그를
-우분투 스타일의 데스크탑처럼 둘러볼 수 있는 작은 운영체제입니다.
+**John Han**(Yoy0z-maps)의 블로그를 우분투 스타일 데스크탑처럼 둘러볼 수 있는 작은 운영체제입니다.
 진짜 OS는 아니지만, 최대한 진짜처럼 만들었어요.
 
-  ♪  바탕화면의 mp3 파일을 더블클릭하면 음악 플레이어가 열립니다.
-  ▸  홈 → 앱 / 프로젝트 / 블로그 에서 제가 만든 것들을 볼 수 있어요.
-  ▸  사진 → 여행 에는 나라별 여행 사진이 있습니다.
-  ▸  웹 브라우저로 이 블로그와 다른 웹사이트를 서핑할 수 있어요.
-  ▸  새 폴더와 텍스트 파일을 만들고, 옮기고, 휴지통에 버려 보세요.
-     (직접 만든 파일은 이 브라우저에만 저장됩니다.)
-  ▸  기본 콘텐츠는 관리자만 바꿀 수 있어요. 시도는 자유입니다 :)
-  ▸  터미널에서 help 또는 neofetch 를 입력해 보세요.
-  ▸  프로그램 표시(왼쪽 아래 ⋮⋮⋮)에서 체스와 지뢰 찾기를 즐겨 보세요.
-  ▸  오른쪽 위의 '한' 메뉴나 설정에서 언어를 바꿀 수 있습니다.
+## 🗂️ 둘러보기
 
-다 둘러보셨다면 오른쪽 위 전원 메뉴 → 전원 끄기 로
-블로그에 돌아갈 수 있어요.
+| 어디에 | 무엇이 |
+|---|---|
+| 바탕화면 | 제 GitHub 프로젝트 3개 — **graphnode-app**, **react-liquid-glass**, **expo-pcm-stream** |
+| 홈 → 앱 / 프로젝트 / 블로그 | 제가 만든 앱과 프로젝트, 블로그 글 |
+| 사진 → 여행 | 나라별 여행 사진 |
+| 문서 | 코드 에디터로 실행해 볼 수 있는 예제 코드 |
+
+> 💡 프로젝트 폴더의 **README.md**를 열면 각 프로젝트 설명을 읽을 수 있어요.
+
+## ✨ 해 볼 만한 것
+
+- ♪ 홈 → **음악** 폴더의 mp3 파일을 더블클릭하면 음악 플레이어가 열립니다.
+- 🧑‍💻 **코드 에디터**에서 Python · JavaScript · TypeScript 코드를 바로 실행해 보세요. (\`Ctrl\` + \`Enter\`)
+- 📝 \`.md\` 파일은 텍스트 편집기에서 **마크다운 미리보기**로 볼 수 있어요.
+- 🌐 **웹 브라우저**로 이 블로그와 다른 웹사이트를 돌아다닐 수 있어요.
+- 🖥️ **터미널**에서 \`help\` 또는 \`neofetch\`를 입력해 보세요.
+- ♟️ 프로그램 표시(왼쪽 아래 ⋮⋮⋮)에서 **체스**와 **지뢰 찾기**를 즐겨 보세요.
+- 🌏 오른쪽 위 \`한\` 메뉴나 설정에서 언어를 바꿀 수 있습니다.
+
+## 🧹 마음껏 바꿔 보세요
+
+- 폴더와 파일을 만들고, 옮기고, 이름을 바꾸고, 휴지통에 버릴 수 있어요.
+- **기본으로 들어 있는 파일도 지우거나 고칠 수 있습니다.** 걱정 마세요 — 새로고침하면 모두 원래대로 돌아옵니다.
+- 직접 만든 파일은 이 브라우저에만 저장됩니다.
+
+---
+
+다 둘러보셨다면 오른쪽 위 전원 메뉴 → **전원 끄기**로 블로그에 돌아갈 수 있어요.
 `,
-  en: `Welcome to ${OS_NAME}!
+  en: `# 👋 Welcome to ${OS_NAME}!
 
-This is a tiny operating system for browsing
-John Han's (Yoy0z-maps) blog like an Ubuntu-style desktop.
+A tiny operating system for browsing **John Han's (Yoy0z-maps)** blog like an Ubuntu-style desktop.
 It's not a real OS, but it tries hard to feel like one.
 
-  ♪  Double-click an mp3 file on the desktop to open the music player.
-  ▸  Home → Apps / Projects / Blog shows the things I've built and written.
-  ▸  Pictures → Trip holds my travel photos, sorted by country.
-  ▸  Use the Web Browser to surf this blog and other websites.
-  ▸  Create, move and trash your own folders and text files.
-     (Your files are stored only in this browser.)
-  ▸  Built-in content can only be changed by the admin.
-     Feel free to try :)
-  ▸  Type help or neofetch in the Terminal.
-  ▸  Play Chess or Mines from Show Applications (bottom-left ⋮⋮⋮).
-  ▸  Switch the language from the "en" menu (top right)
-     or in Settings.
+## 🗂️ Look around
 
-When you're done, use the power menu at the top right
-→ Power Off to go back to the blog.
+| Where | What |
+|---|---|
+| Desktop | Three of my GitHub projects — **graphnode-app**, **react-liquid-glass**, **expo-pcm-stream** |
+| Home → Apps / Projects / Blog | The apps, projects and posts I've made |
+| Pictures → Trip | Travel photos, sorted by country |
+| Documents | Sample code you can run in the Code Editor |
+
+> 💡 Open **README.md** in a project folder to read about that project.
+
+## ✨ Things to try
+
+- ♪ Double-click an mp3 in Home → **Music** to open the music player.
+- 🧑‍💻 Run Python · JavaScript · TypeScript right away in the **Code Editor**. (\`Ctrl\` + \`Enter\`)
+- 📝 \`.md\` files open with a **Markdown preview** in the Text Editor.
+- 🌐 Surf this blog and other websites with the **Web Browser**.
+- 🖥️ Type \`help\` or \`neofetch\` in the **Terminal**.
+- ♟️ Play **Chess** or **Mines** from Show Applications (bottom-left ⋮⋮⋮).
+- 🌏 Switch the language from the \`en\` menu (top right) or in Settings.
+
+## 🧹 Go ahead, change things
+
+- Create, move, rename and trash folders and files.
+- **Built-in files can be deleted or edited too.** Don't worry — a reload puts everything back.
+- Files you create are stored only in this browser.
+
+---
+
+When you're done, use the power menu at the top right → **Power Off** to go back to the blog.
 `,
-  zh: `欢迎使用 ${OS_NAME}！
+  zh: `# 👋 欢迎使用 ${OS_NAME}！
 
-这是一个小小的操作系统，
-让你像使用 Ubuntu 桌面一样浏览 John Han（Yoy0z-maps）的博客。
+这是一个小小的操作系统，让你像使用 Ubuntu 桌面一样浏览 **John Han（Yoy0z-maps）** 的博客。
 它不是真正的操作系统，但会尽量让你感觉像是真的。
 
-  ♪  双击桌面上的 mp3 文件即可打开音乐播放器。
-  ▸  主目录 → 应用 / 项目 / 博客 中可以看到我做过的作品和文章。
-  ▸  图片 → 旅行 中有按国家整理的旅行照片。
-  ▸  使用网页浏览器浏览本博客和其他网站。
-  ▸  可以自由创建、移动和删除你自己的文件夹和文本文件。
-     （你创建的文件只会保存在此浏览器中。）
-  ▸  博客的内置内容只有管理员才能修改。欢迎尝试 :)
-  ▸  在终端中输入 help 或 neofetch 试试看。
-  ▸  在“显示应用程序”（左下角 ⋮⋮⋮）中玩国际象棋和扫雷。
-  ▸  可以在右上角的“中”菜单或设置中切换语言。
+## 🗂️ 四处看看
 
-浏览完毕后，点击右上角电源菜单 → 关机，即可返回博客。
+| 位置 | 内容 |
+|---|---|
+| 桌面 | 我的 3 个 GitHub 项目 — **graphnode-app**、**react-liquid-glass**、**expo-pcm-stream** |
+| 主目录 → 应用 / 项目 / 博客 | 我做过的应用、项目和博客文章 |
+| 图片 → 旅行 | 按国家整理的旅行照片 |
+| 文档 | 可以在代码编辑器中运行的示例代码 |
+
+> 💡 打开项目文件夹中的 **README.md** 即可阅读项目介绍。
+
+## ✨ 可以试试
+
+- ♪ 双击 主目录 → **音乐** 中的 mp3 文件即可打开音乐播放器。
+- 🧑‍💻 在**代码编辑器**中直接运行 Python · JavaScript · TypeScript。（\`Ctrl\` + \`Enter\`）
+- 📝 \`.md\` 文件可以在文本编辑器中以 **Markdown 预览**查看。
+- 🌐 使用**网页浏览器**浏览本博客和其他网站。
+- 🖥️ 在**终端**中输入 \`help\` 或 \`neofetch\` 试试看。
+- ♟️ 在“显示应用程序”（左下角 ⋮⋮⋮）中玩**国际象棋**和**扫雷**。
+- 🌏 可以在右上角的 \`中\` 菜单或设置中切换语言。
+
+## 🧹 尽管随意修改
+
+- 可以创建、移动、重命名文件夹和文件，或把它们移到回收站。
+- **内置的文件也可以删除或修改。** 别担心 —— 刷新页面后一切都会恢复原样。
+- 你创建的文件只会保存在此浏览器中。
+
+---
+
+浏览完毕后，点击右上角电源菜单 → **关机**，即可返回博客。
 `,
 };
+
+const SAMPLES: [string, string][] = [
+  [
+    "hello.py",
+    `# Python runs right here in your browser (Pyodide).
+# Press Ctrl + Enter (⌘ + Enter) to run.
+
+def fib(n: int) -> list[int]:
+    a, b = 0, 1
+    out = []
+    for _ in range(n):
+        out.append(a)
+        a, b = b, a + b
+    return out
+
+
+print("Hello from Python!")
+print("Fibonacci:", fib(12))
+print("Squares:", {n: n * n for n in range(1, 6)})
+`,
+  ],
+  [
+    "stdin.js",
+    `// Online-judge style input: type these two lines into the "Input" tab, then run.
+//   5
+//   3 1 4 1 5
+const input = require("fs").readFileSync("/dev/stdin").toString().trim().split("\\n");
+
+const n = Number(input[0]) || 0;
+const nums = (input[1] ?? "").split(" ").filter(Boolean).map(Number);
+
+if (!n) console.log("The Input tab is empty — add some numbers and run again!");
+else {
+  console.log(\`n = \${n}\`);
+  console.log("sum =", nums.reduce((a, b) => a + b, 0));
+  console.log("sorted:", [...nums].sort((a, b) => a - b));
+}
+`,
+  ],
+  [
+    "shapes.ts",
+    `// TypeScript is compiled with tsc, then run.
+type Shape =
+  | { kind: "circle"; r: number }
+  | { kind: "rect"; w: number; h: number };
+
+function area(shape: Shape): number {
+  switch (shape.kind) {
+    case "circle":
+      return Math.PI * shape.r ** 2;
+    case "rect":
+      return shape.w * shape.h;
+  }
+}
+
+const shapes: Shape[] = [
+  { kind: "circle", r: 1.5 },
+  { kind: "rect", w: 3, h: 4 },
+];
+
+for (const s of shapes) console.log(s.kind.padEnd(6), area(s).toFixed(2));
+
+await new Promise((done) => setTimeout(done, 300));
+console.log("…and top-level await works too.");
+`,
+  ],
+];
 
 const OS_RELEASE = `PRETTY_NAME="${OS_NAME} ${OS_VERSION}"
 NAME="${OS_NAME}"
@@ -165,10 +280,9 @@ export function buildSystemTree(posts: BlogPost[]): FsNode[] {
   add(
     folder(ROOT_ID, null, "/", { glyph: "root" }),
     folder("sys:home-dir", ROOT_ID, "home"),
-    folder(HOME_ID, "sys:home-dir", USER, { glyph: "home", writable: true }),
+    folder(HOME_ID, "sys:home-dir", USER, { glyph: "home" }),
     folder(TRASH_ID, null, "Trash", {
       i18n: l3("휴지통", "Trash", "回收站"),
-      writable: true,
     }),
     folder("etc", ROOT_ID, "etc"),
     sys("etc:os-release", "etc", "text", "os-release", { content: OS_RELEASE }),
@@ -183,20 +297,32 @@ export function buildSystemTree(posts: BlogPost[]): FsNode[] {
     ["pictures", "Pictures", l3("사진", "Pictures", "图片"), "pictures"],
   ];
   for (const [id, name, i18n, glyph] of xdg)
-    add(folder(id, HOME_ID, name, { i18n, glyph, writable: true }));
+    add(folder(id, HOME_ID, name, { i18n, glyph }));
 
   // Desktop
   add(
-    sys("readme", DESKTOP_ID, "text", "README.txt", { contentI18n: README }),
+    sys("readme", DESKTOP_ID, "text", "README.md", { contentI18n: README }),
     sys("about-me", DESKTOP_ID, "pdf", "About Me.pdf", {
       i18n: l3("자기소개.pdf", "About Me.pdf", "个人简介.pdf"),
       doc: { type: "about" },
     }),
+    ...buildRepoNodes(DESKTOP_ID, T0),
+  );
+
+  // Music
+  add(
     ...TRACKS.map((track) =>
-      sys(`track:${track.id}`, DESKTOP_ID, "audio", track.file, {
+      sys(`track:${track.id}`, "music", "audio", track.file, {
         src: track.src,
         trackId: track.id,
       }),
+    ),
+  );
+
+  // Documents
+  add(
+    ...SAMPLES.map(([name, content]) =>
+      sys(`sample:${name}`, "documents", "text", name, { content }),
     ),
   );
 
@@ -362,3 +488,11 @@ export const allNames = (node: FsNode) =>
 
 export const textContent = (node: FsNode, lang: Lang) =>
   node.contentI18n?.[lang] ?? node.content ?? "";
+
+/** "Folder", "Markdown document", "Python source code", … */
+export function kindLabel(node: FsNode, t: (key: TKey, vars?: TVars) => string) {
+  if (node.kind !== "text") return t(`kind.${node.kind}`);
+  const type = fileTypeOf(node.name);
+  if (!type) return t("kind.text");
+  return type.markdown ? t("kind.markdown") : t("kind.code", { lang: type.label });
+}

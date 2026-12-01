@@ -1,5 +1,6 @@
 import { TRACKS } from "./constants";
 import { DESKTOP_ID, HOME_ID, TRASH_ID, displayName } from "./content";
+import { isCode } from "./filetypes";
 import { tr, type TKey } from "./i18n";
 import { play } from "./store/music";
 import { useSettings } from "./store/settings";
@@ -63,16 +64,7 @@ export function quitApp(app: AppId) {
   wm.wins.filter((w) => w.app === app).forEach((w) => wm.close(w.id));
 }
 
-/* ------------------------------ permissions ------------------------------ */
-
-type AuthAction = "move" | "rename" | "delete" | "create" | "write";
-
-export function denied(action: AuthAction, node: FsNode) {
-  ui().openDialog({
-    type: "auth",
-    message: tr(`auth.${action}` as TKey, { name: nameOf(node) }),
-  });
-}
+/* ------------------------------ validation ------------------------------ */
 
 function notifyError(key: TKey) {
   ui().notify({ title: tr(key), icon: "files" });
@@ -92,9 +84,7 @@ export function validateName(parentId: string, exceptId?: string) {
 /* ------------------------------ creation ------------------------------ */
 
 export function createFolder(parentId: string, onCreated?: (id: string) => void) {
-  const parent = fs().nodes[parentId];
-  if (!parent) return;
-  if (!canWriteInto(parent)) return denied("create", parent);
+  if (!canWriteInto(fs().nodes[parentId])) return;
   ui().openDialog({
     type: "name",
     title: tr("newFolder"),
@@ -111,7 +101,6 @@ export function createFolder(parentId: string, onCreated?: (id: string) => void)
         kind: "folder",
         parentId,
         system: false,
-        writable: true,
         createdAt: now,
         modifiedAt: now,
       });
@@ -121,9 +110,7 @@ export function createFolder(parentId: string, onCreated?: (id: string) => void)
 }
 
 export function createTextFile(parentId: string, onCreated?: (id: string) => void) {
-  const parent = fs().nodes[parentId];
-  if (!parent) return;
-  if (!canWriteInto(parent)) return denied("create", parent);
+  if (!canWriteInto(fs().nodes[parentId])) return;
   ui().openDialog({
     type: "name",
     title: tr("newTextFile"),
@@ -145,7 +132,7 @@ export function createTextFile(parentId: string, onCreated?: (id: string) => voi
         modifiedAt: now,
       });
       onCreated?.(id);
-      launch("editor", { nodeId: id });
+      openNode(id);
     },
   });
 }
@@ -153,15 +140,15 @@ export function createTextFile(parentId: string, onCreated?: (id: string) => voi
 export function renameNode(id: string) {
   const node = fs().nodes[id];
   if (!node || !node.parentId) return;
-  if (node.system) return denied("rename", node);
   ui().openDialog({
     type: "name",
     title: tr("rename"),
     label: node.kind === "folder" ? tr("folderName") : tr("fileName"),
-    initial: node.name,
+    initial: nameOf(node),
     confirm: tr("rename"),
     validate: validateName(node.parentId, node.id),
-    onSubmit: (name) => fs().patch(id, { name: name.trim(), modifiedAt: Date.now() }),
+    // A renamed built-in file loses its translated names.
+    onSubmit: (name) => fs().patch(id, { name: name.trim(), i18n: undefined, modifiedAt: Date.now() }),
   });
 }
 
@@ -178,15 +165,8 @@ export function moveNodes(ids: string[], targetId: string): string[] {
   const moved: string[] = [];
   for (const id of ids) {
     const node = fs().nodes[id];
-    if (!node || node.parentId === targetId) continue;
-    if (node.system) {
-      denied("move", node);
-      break;
-    }
-    if (!canWriteInto(target)) {
-      denied("create", target);
-      break;
-    }
+    // "/" and the Trash itself have no parent and stay put.
+    if (!node || !node.parentId || node.parentId === targetId) continue;
     if (isInside(fs().nodes, targetId, id)) {
       notifyError("errIntoSelf");
       break;
@@ -203,11 +183,7 @@ export function trashNodes(ids: string[]) {
   const trashed: FsNode[] = [];
   for (const id of ids) {
     const node = fs().nodes[id];
-    if (!node || node.parentId === TRASH_ID) continue;
-    if (node.system) {
-      denied("delete", node);
-      return;
-    }
+    if (!node || !node.parentId || node.parentId === TRASH_ID) continue;
     fs().patch(id, {
       parentId: TRASH_ID,
       name: uniqueName(fs().nodes, TRASH_ID, node.name, node.id),
@@ -243,7 +219,6 @@ export function restoreNode(id: string, silent = false) {
 export function deleteForever(ids: string[]) {
   const nodes = ids.map((id) => fs().nodes[id]).filter(Boolean);
   if (nodes.length === 0) return;
-  if (nodes.some((n) => n.system)) return denied("delete", nodes.find((n) => n.system)!);
   ui().openDialog({
     type: "confirm",
     title: tr("deleteForeverQ", { name: nodes.length === 1 ? nameOf(nodes[0]) : `${nodes.length}` }),
@@ -283,8 +258,6 @@ export function copyNodes(ids: string[]) {
 }
 
 export function cutNodes(ids: string[]) {
-  const node = ids.map((id) => fs().nodes[id]).find((n) => n?.system);
-  if (node) return denied("move", node);
   ui().setClipboard({ ids, mode: "cut" });
 }
 
@@ -306,7 +279,6 @@ function cloneInto(id: string, parentId: string): string | null {
     name: uniqueName(fs().nodes, parentId, nameOf(node)),
     parentId,
     system: false,
-    writable: node.kind === "folder" ? true : undefined,
     content: node.kind === "text" ? contentI18n?.[lang()] ?? node.content ?? "" : node.content,
     createdAt: now,
     modifiedAt: now,
@@ -318,8 +290,7 @@ function cloneInto(id: string, parentId: string): string | null {
 export function pasteInto(targetId: string) {
   const clip = ui().clipboard;
   const target = fs().nodes[targetId];
-  if (!clip || !target) return;
-  if (!canWriteInto(target)) return denied("create", target);
+  if (!clip || !canWriteInto(target)) return;
   if (clip.mode === "cut") {
     moveNodes(clip.ids, targetId);
     ui().setClipboard(null);
@@ -343,7 +314,7 @@ export function openNode(id: string) {
     case "folder":
       return launch("files", { folderId: id });
     case "text":
-      return launch("editor", { nodeId: id });
+      return launch(isCode(node.name) ? "code" : "editor", { nodeId: id });
     case "pdf":
       return launch("docs", { nodeId: id });
     case "image":

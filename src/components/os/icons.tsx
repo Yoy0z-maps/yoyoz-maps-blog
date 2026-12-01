@@ -15,7 +15,6 @@ import {
   MdHome,
   MdImage,
   MdLanguage,
-  MdLock,
   MdMusicNote,
   MdPhotoLibrary,
   MdPictureAsPdf,
@@ -25,7 +24,8 @@ import {
   MdSettings,
   MdStorage,
 } from "react-icons/md";
-import { FaBomb, FaChessKnight } from "react-icons/fa";
+import { FaBomb, FaChessKnight, FaGithub } from "react-icons/fa";
+import { fileTypeOf } from "./filetypes";
 import type { AppId, FolderGlyph, FsNode } from "./types";
 
 export function Logo({ size = 64, ring = false }: { size?: number; ring?: boolean }) {
@@ -57,6 +57,7 @@ const GLYPHS: Record<FolderGlyph, ReactNode> = {
   trip: <MdFlight />,
   country: <MdPlace />,
   screenshots: <MdPhotoLibrary />,
+  repo: <FaGithub />,
   root: <MdStorage />,
 };
 
@@ -127,16 +128,6 @@ export function TrashSvg({ size, full }: { size: number; full: boolean }) {
   );
 }
 
-function Badge({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return (
-    <span
-      className={`absolute flex items-center justify-center rounded-full shadow ${className}`}
-    >
-      {children}
-    </span>
-  );
-}
-
 export function FileIcon({
   node,
   size = 64,
@@ -150,12 +141,6 @@ export function FileIcon({
     return <TrashSvg size={size} full={trashFull} />;
   const n = node as FsNode;
   const glyphSize = size * 0.34;
-  const locked = n.system && (n.kind === "folder" ? !n.writable : true);
-  const lockBadge = locked && size >= 40 && (
-    <Badge className="bottom-[2%] right-[4%] bg-[#3a3a3a] text-white" >
-      <MdLock style={{ width: size * 0.2, height: size * 0.2, padding: size * 0.03 }} />
-    </Badge>
-  );
 
   if (node.id === "special:home" || n.kind === "folder") {
     const glyph = node.id === "special:home" ? "home" : n.glyph;
@@ -178,7 +163,6 @@ export function FileIcon({
             style={{ width: size * 0.42, height: size * 0.42, right: size * 0.02, bottom: size * 0.04 }}
           />
         )}
-        {!n.emblem && lockBadge}
       </span>
     );
   }
@@ -203,7 +187,28 @@ export function FileIcon({
   }
 
   let inner: ReactNode = null;
-  if (n.kind === "text")
+  const type = n.kind === "text" ? fileTypeOf(n.name) : null;
+  if (n.kind === "text" && type?.badge)
+    inner = (
+      <>
+        {[0, 1, 2].map((i) => (
+          <rect key={i} x="19" y={22 + i * 5.5} width={i === 2 ? 14 : 26} height="2.2" rx="1.1" fill="#b5b5b5" />
+        ))}
+        <rect x="12" y="41" width="40" height="13" fill={type.color} />
+        <text
+          x="32"
+          y="51"
+          textAnchor="middle"
+          fontSize={type.badge.length > 4 ? 7.5 : 10}
+          fontWeight="700"
+          fill={type.ink ?? "#fff"}
+          fontFamily="var(--font-ubuntu), sans-serif"
+        >
+          {type.badge}
+        </text>
+      </>
+    );
+  else if (n.kind === "text")
     inner = [0, 1, 2, 3, 4, 5].map((i) => (
       <rect key={i} x="19" y={24 + i * 5.5} width={i === 5 ? 16 : 26} height="2.2" rx="1.1" fill="#a9a9a9" />
     ));
@@ -247,7 +252,6 @@ export function FileIcon({
           </span>
         </>
       )}
-      {n.kind !== "link" && lockBadge}
     </span>
   );
 }
@@ -271,6 +275,7 @@ const APP_VISUALS: Record<AppId, AppVisual> = {
   },
   music: { bg: "linear-gradient(160deg,#ffc35a,#E95420)", glyph: <MdMusicNote />, color: "#fff" },
   editor: { bg: "linear-gradient(180deg,#ffffff,#e4e4e4)", glyph: <MdEditNote />, color: "#3584E4" },
+  code: { bg: "linear-gradient(160deg,#2f3a4f,#121722)", glyph: <MdCode />, color: "#5fd3a5" },
   docs: { bg: "linear-gradient(180deg,#ffffff,#e9e9e9)", glyph: <MdPictureAsPdf />, color: "#D93025" },
   images: { bg: "linear-gradient(160deg,#6fd0ff,#2a6fb8)", glyph: <MdImage />, color: "#fff" },
   browser: { bg: "radial-gradient(circle at 30% 25%,#8fd3ff,#3b6ee8 55%,#4b2ba8)", glyph: <MdPublic />, color: "#fff" },

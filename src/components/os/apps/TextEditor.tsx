@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { MdLock } from "react-icons/md";
+import { MdInfoOutline } from "react-icons/md";
 import { displayName, textContent } from "../content";
-import { denied } from "../fsops";
+import { fileTypeOf } from "../filetypes";
 import { useLang, useT, tr } from "../i18n";
 import styles from "../os.module.css";
 import { unixPath, useFs } from "../store/fs";
@@ -11,6 +11,15 @@ import { useUi } from "../store/ui";
 import { closeGuards, useWm } from "../store/wm";
 import { WindowHeader, useWin } from "../Window";
 import { useWindowTitle } from "../WindowLayer";
+import Markdown from "./Markdown";
+
+type View = "edit" | "split" | "preview";
+
+/** Insert text at the caret, keeping the browser's native undo history. */
+export function insertText(el: HTMLTextAreaElement, text: string) {
+  el.focus();
+  if (!document.execCommand("insertText", false, text)) el.setRangeText(text, el.selectionStart, el.selectionEnd, "end");
+}
 
 export default function TextEditor() {
   const t = useT();
@@ -26,24 +35,26 @@ export default function TextEditor() {
   const [flash, setFlash] = useState(false);
   const areaRef = useRef<HTMLTextAreaElement>(null);
   const gutterRef = useRef<HTMLDivElement>(null);
-  const readOnly = !!node?.system;
-  const dirty = !readOnly && text !== saved;
+  const dirty = text !== saved;
+  const type = node ? fileTypeOf(node.name) : null;
+  const markdown = !!type?.markdown;
+  const [view, setView] = useState<View>(() => (markdown && original.trim() ? "preview" : "edit"));
+  const dirtyRef = useRef(dirty);
+  dirtyRef.current = dirty;
 
-  // System files follow the UI language.
+  // Follow the stored content (built-in files also follow the UI language) unless there are unsaved edits.
   useEffect(() => {
-    if (readOnly) {
-      setText(original);
-      setSaved(original);
-    }
-  }, [readOnly, original]);
+    if (dirtyRef.current) return;
+    setText(original);
+    setSaved(original);
+  }, [original]);
 
   const name = node ? displayName(node, lang) : t("fileGone");
   useWindowTitle(`${dirty ? "*" : ""}${name}`);
 
   const save = () => {
     if (!node) return;
-    if (readOnly) return denied("write", node);
-    useFs.getState().patch(node.id, { content: text, modifiedAt: Date.now() });
+    useFs.getState().patch(node.id, { content: text, contentI18n: undefined, modifiedAt: Date.now() });
     setSaved(text);
     setFlash(true);
     window.setTimeout(() => setFlash(false), 1200);
@@ -98,36 +109,10 @@ export default function TextEditor() {
       </div>
     );
 
-  return (
-    <div className="flex h-full flex-col bg-[var(--view)]">
-      <WindowHeader>
-        <div className="flex min-w-0 flex-1 flex-col items-center justify-center leading-tight">
-          <span className="max-w-full truncate text-[14px] font-bold">
-            {dirty && "•"} {name}
-          </span>
-          <span className="max-w-full truncate text-[12px] text-[var(--fg-dim)]">
-            {node.parentId ? unixPath(nodes, node.parentId, lang).replace(/^\/home\/[^/]+/, "~") : ""}
-          </span>
-        </div>
-        <button
-          type="button"
-          onClick={save}
-          disabled={!dirty && !readOnly}
-          className={`h-[34px] rounded-[8px] px-3.5 text-[14px] font-bold transition-colors disabled:opacity-40 ${
-            dirty ? "bg-[#E95420] text-white hover:bg-[#f0662f]" : "bg-[var(--btn)] hover:bg-[var(--btn-hover)]"
-          }`}
-        >
-          {flash ? t("saved") : t("save")}
-        </button>
-      </WindowHeader>
-      {readOnly && (
-        <div className="flex items-center gap-2 border-b border-[var(--line)] bg-[rgba(233,84,32,0.12)] px-4 py-2 text-[13px]">
-          <MdLock className="text-[#E95420]" />
-          <span className="font-bold">{t("readOnly")}</span>
-          <span className="text-[var(--fg-dim)]">· {t("readOnlyBar")}</span>
-        </div>
-      )}
-      <div className="relative flex min-h-0 flex-1">
+  const editor = (
+    <div className="relative flex min-h-0 min-w-0 flex-1">
+      {/* Markdown soft-wraps, so line numbers would drift; plain text keeps the gutter. */}
+      {!markdown && (
         <div
           ref={gutterRef}
           aria-hidden
@@ -139,42 +124,97 @@ export default function TextEditor() {
             </div>
           ))}
         </div>
-        <textarea
-          ref={areaRef}
-          value={text}
-          readOnly={readOnly}
-          spellCheck={false}
-          wrap="off"
-          autoFocus
-          onChange={(e) => {
-            setText(e.target.value);
-            updateCursor();
-          }}
-          onKeyUp={updateCursor}
-          onClick={updateCursor}
-          onScroll={(e) => {
-            if (gutterRef.current) gutterRef.current.scrollTop = e.currentTarget.scrollTop;
-          }}
-          onKeyDown={(e) => {
-            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
-              e.preventDefault();
-              save();
-            }
-            if (e.key === "Tab" && !readOnly) {
-              e.preventDefault();
-              const el = e.currentTarget;
-              const { selectionStart: s, selectionEnd: end } = el;
-              const next = `${text.slice(0, s)}    ${text.slice(end)}`;
-              setText(next);
-              requestAnimationFrame(() => el.setSelectionRange(s + 4, s + 4));
-            }
-          }}
-          className={`os-scroll os-selectable min-w-0 flex-1 resize-none bg-transparent px-4 py-3 text-[14px] leading-[22px] text-[var(--fg)] outline-none caret-[#E95420] ${styles.mono}`}
-        />
+      )}
+      <textarea
+        ref={areaRef}
+        value={text}
+        spellCheck={false}
+        wrap={markdown ? "soft" : "off"}
+        autoFocus={view !== "preview"}
+        onChange={(e) => {
+          setText(e.target.value);
+          updateCursor();
+        }}
+        onKeyUp={updateCursor}
+        onClick={updateCursor}
+        onScroll={(e) => {
+          if (gutterRef.current) gutterRef.current.scrollTop = e.currentTarget.scrollTop;
+        }}
+        onKeyDown={(e) => {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+            e.preventDefault();
+            save();
+          }
+          if (e.key === "Tab") {
+            e.preventDefault();
+            insertText(e.currentTarget, "    ");
+          }
+        }}
+        className={`os-scroll os-selectable min-w-0 flex-1 resize-none bg-transparent px-4 py-3 text-[14px] leading-[22px] text-[var(--fg)] outline-none caret-[#E95420] ${styles.mono}`}
+      />
+    </div>
+  );
+
+  return (
+    <div className="flex h-full flex-col bg-[var(--view)]">
+      <WindowHeader>
+        {markdown && (
+          <div className="ml-1.5 flex shrink-0 rounded-[9px] bg-[var(--btn)] p-[3px]" data-nodrag>
+            {(["edit", "split", "preview"] as const).map((v) => (
+              <button
+                key={v}
+                type="button"
+                onClick={() => setView(v)}
+                className={`h-[28px] rounded-[7px] px-3 text-[13px] font-bold transition-colors ${
+                  view === v ? "bg-[var(--view)] shadow-sm" : "text-[var(--fg-dim)] hover:text-[var(--fg)]"
+                }`}
+              >
+                {t(v === "edit" ? "mdEdit" : v === "split" ? "mdSplit" : "mdPreview")}
+              </button>
+            ))}
+          </div>
+        )}
+        <div className="flex min-w-0 flex-1 flex-col items-center justify-center leading-tight">
+          <span className="max-w-full truncate text-[14px] font-bold">
+            {dirty && "•"} {name}
+          </span>
+          <span className="max-w-full truncate text-[12px] text-[var(--fg-dim)]">
+            {node.parentId ? unixPath(nodes, node.parentId, lang).replace(/^\/home\/[^/]+/, "~") : ""}
+          </span>
+        </div>
+        <button
+          type="button"
+          onClick={save}
+          disabled={!dirty}
+          className={`h-[34px] rounded-[8px] px-3.5 text-[14px] font-bold transition-colors disabled:opacity-40 ${
+            dirty ? "bg-[#E95420] text-white hover:bg-[#f0662f]" : "bg-[var(--btn)] hover:bg-[var(--btn-hover)]"
+          }`}
+        >
+          {flash ? t("saved") : t("save")}
+        </button>
+      </WindowHeader>
+      {node.system && view !== "preview" && (
+        <div className="flex items-center gap-2 border-b border-[var(--line)] bg-[var(--select-soft)] px-4 py-1.5 text-[13px]">
+          <MdInfoOutline className="shrink-0 text-[#E95420]" />
+          <span className="font-bold">{t("builtin")}</span>
+          <span className="truncate text-[var(--fg-dim)]">· {t("builtinBar")}</span>
+        </div>
+      )}
+      <div className="flex min-h-0 flex-1">
+        {view !== "preview" && editor}
+        {view !== "edit" && (
+          <div className={`os-scroll min-h-0 min-w-0 flex-1 overflow-auto ${view === "split" ? "border-l border-[var(--line)]" : ""}`}>
+            {text.trim() ? (
+              <Markdown source={text} />
+            ) : (
+              <p className="p-8 text-center text-[var(--fg-faint)]">{t("mdEmpty")}</p>
+            )}
+          </div>
+        )}
       </div>
       <div className="flex h-7 shrink-0 items-center justify-end gap-5 border-t border-[var(--line)] px-4 text-[12px] text-[var(--fg-dim)]">
-        <span>{t("plainText")}</span>
-        <span>{t("lnCol", cursor)}</span>
+        <span>{type ? type.label : t("plainText")}</span>
+        {view !== "preview" && <span>{t("lnCol", cursor)}</span>}
         <span>UTF-8</span>
       </div>
     </div>

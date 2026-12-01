@@ -43,6 +43,7 @@ import { FileIcon } from "../icons";
 import styles from "../os.module.css";
 import { DND_TYPE, hasDrag, readDrag, writeDrag } from "../shell/dnd";
 import { formatBytes } from "../shell/Dialogs";
+import { isCode } from "../filetypes";
 import { ancestors, canWriteInto, childrenOf, folderSize, isInside, nodeBytes, useFs } from "../store/fs";
 import { useUi, type MenuItem } from "../store/ui";
 import type { FsNode } from "../types";
@@ -149,6 +150,13 @@ export default function Files() {
         ]
       : [
           { label: t("open"), shortcut: "Enter", onClick: () => open(node) },
+          ...(node.kind === "text"
+            ? [
+                isCode(node.name)
+                  ? { label: t("openWithText"), onClick: () => launch("editor", { nodeId: node.id }) }
+                  : { label: t("openWithCode"), onClick: () => launch("code", { nodeId: node.id }) },
+              ]
+            : []),
           ...(node.kind === "folder"
             ? [
                 { label: t("newWindow"), onClick: () => launch("files", { folderId: node.id }, { newWindow: true }) },

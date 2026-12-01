@@ -104,8 +104,9 @@ export const useFs = create<FsState>((set, get) => ({
       if (!response.ok || !Array.isArray(result.photos)) throw new Error();
       const nodes = { ...get().nodes };
       for (const node of buildTripNodes(result.photos)) {
-        nodes[node.id] = node;
         systemCache[node.id] = node;
+        // The country folder may have been deleted this session.
+        if (node.parentId && nodes[node.parentId]) nodes[node.id] = node;
       }
       set({ nodes, trip: "done" });
     } catch {
@@ -113,14 +114,11 @@ export const useFs = create<FsState>((set, get) => ({
     }
   },
 
-  resetUserData: () =>
-    set((s) => {
-      const nodes: Record<string, FsNode> = {};
-      for (const node of Object.values(s.nodes)) if (node.system) nodes[node.id] = node;
-      return { nodes, desktopPos: {} };
-    }),
+  /** Drops the user's own files and restores every built-in file. */
+  resetUserData: () => set({ nodes: { ...systemCache }, desktopPos: {} }),
 }));
 
+/** Only the user's own nodes are saved; built-in content always reloads pristine. */
 export function persistFs() {
   return useFs.subscribe((state, prev) => {
     if (!state.ready) return;
@@ -214,9 +212,8 @@ export function uniqueName(
   }
 }
 
-/** Folder that can receive new children. */
-export const canWriteInto = (node: FsNode | undefined) =>
-  !!node && node.kind === "folder" && !!node.writable;
+/** Folder that can receive new children (every folder can). */
+export const canWriteInto = (node: FsNode | undefined) => !!node && node.kind === "folder";
 
 export function folderSize(nodes: Record<string, FsNode>, id: string) {
   return Object.values(nodes).filter((n) => n.parentId === id).length;

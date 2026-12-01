@@ -17,6 +17,7 @@ export const APP_META: Record<AppId, AppMeta> = {
   terminal: { w: 740, h: 460, minW: 360, minH: 220, delay: 380 },
   music: { w: 860, h: 560, minW: 640, minH: 440, single: true, delay: 750 },
   editor: { w: 720, h: 520, minW: 360, minH: 240, delay: 420 },
+  code: { w: 960, h: 640, minW: 520, minH: 360, delay: 520 },
   docs: { w: 820, h: 640, minW: 420, minH: 320, delay: 600 },
   images: { w: 820, h: 600, minW: 360, minH: 280, delay: 400 },
   browser: { w: 1080, h: 700, minW: 520, minH: 360, single: true, delay: 900 },

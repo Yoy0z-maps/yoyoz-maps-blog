@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState, type DragEvent, type KeyboardEvent, type MouseEvent } from "react";
 import { DOCK_W, TOPBAR_H } from "../constants";
 import { DESKTOP_ID, HOME_ID, TRASH_ID, displayName } from "../content";
+import { isCode } from "../filetypes";
 import {
   copyNodes,
   createFolder,
@@ -41,7 +42,10 @@ export default function Desktop() {
   const ref = useRef<HTMLDivElement>(null);
 
   const rows = Math.max(1, Math.floor((vp.h - TOPBAR_H - PAD * 2) / CELL_H));
-  const cols = Math.max(1, Math.floor((vp.w - DOCK_W - PAD * 2) / CELL_W));
+  const availW = vp.w - DOCK_W - PAD * 2;
+  const cols = Math.max(1, Math.floor(availW / CELL_W));
+  // Spread columns so the first hugs the left edge and the last hugs the right edge.
+  const colStep = cols > 1 ? (availW - CELL_W) / (cols - 1) : CELL_W;
   const trashFull = Object.values(nodes).some((n) => n.parentId === TRASH_ID);
 
   const items = useMemo(() => {
@@ -69,19 +73,32 @@ export default function Desktop() {
       taken.add(k);
       result.set(item.key, cell);
     }
-    let cursor = 0;
+    const cellOf = (i: number): Cell => ({ col: Math.floor(i / rows), row: i % rows });
+    const mirrored = (i: number): Cell => ({ col: cols - 1 - Math.floor(i / rows), row: i % rows });
+    const free = (c: Cell) => !taken.has(`${c.col}:${c.row}`);
+    const claim = (key: string, c: Cell) => {
+      taken.add(`${c.col}:${c.row}`);
+      result.set(key, c);
+    };
+    // Project repos start in the top-right corner and fill columns leftwards…
+    let r = 0;
+    for (const item of items) {
+      if (result.has(item.key) || item.node?.glyph !== "repo") continue;
+      while (r < cols * rows && !free(mirrored(r))) r++;
+      if (r < cols * rows) claim(item.key, mirrored(r++));
+    }
+    // …everything else starts top-left and fills columns rightwards.
+    let l = 0;
     for (const item of items) {
       if (result.has(item.key)) continue;
-      while (taken.has(`${Math.floor(cursor / rows)}:${cursor % rows}`)) cursor++;
-      const cell = { col: Math.floor(cursor / rows), row: cursor % rows };
-      taken.add(`${cell.col}:${cell.row}`);
-      result.set(item.key, cell);
+      while (!free(cellOf(l))) l++;
+      claim(item.key, cellOf(l++));
     }
     return result;
   }, [items, positions, rows, cols]);
 
   const cellAt = (clientX: number, clientY: number): Cell => ({
-    col: Math.max(0, Math.min(cols - 1, Math.floor((clientX - DOCK_W - PAD) / CELL_W))),
+    col: Math.max(0, Math.min(cols - 1, Math.round((clientX - DOCK_W - PAD - CELL_W / 2) / colStep))),
     row: Math.max(0, Math.min(rows - 1, Math.floor((clientY - TOPBAR_H - PAD) / CELL_H))),
   });
 
@@ -120,6 +137,13 @@ export default function Desktop() {
     const node = nodes[key];
     return [
       { label: t("open"), onClick: () => openItem(key) },
+      ...(node?.kind === "text"
+        ? [
+            isCode(node.name)
+              ? { label: t("openWithText"), onClick: () => launch("editor", { nodeId: key }) }
+              : { label: t("openWithCode"), onClick: () => launch("code", { nodeId: key }) },
+          ]
+        : []),
       ...(node?.kind === "folder"
         ? [{ label: t("openInTerminal"), onClick: () => launch("terminal", { cwd: key }) }]
         : []),
@@ -257,7 +281,7 @@ export default function Desktop() {
             }}
             className="absolute flex flex-col items-center"
             style={{
-              left: PAD + cell.col * CELL_W,
+              left: PAD + cell.col * colStep,
               top: PAD + cell.row * CELL_H,
               width: CELL_W - 4,
               opacity: cut ? 0.5 : 1,

@@ -212,9 +212,10 @@ export default function Terminal() {
         if (existing) {
           const node = fs.nodes[existing];
           if (node.kind === "folder") return err(`bash: ${target}: Is a directory`);
-          if (node.system || node.kind !== "text") return err(`bash: ${target}: Permission denied`);
+          if (node.kind !== "text") return err(`bash: ${target}: Permission denied`);
           fs.patch(existing, {
-            content: tokens[redirect] === ">>" ? (node.content ?? "") + text + "\n" : text + "\n",
+            content: tokens[redirect] === ">>" ? textContent(node, lang) + text + "\n" : text + "\n",
+            contentI18n: undefined,
             modifiedAt: Date.now(),
           });
           return;
@@ -245,6 +246,7 @@ export default function Terminal() {
               ["mv <src> <dst>", "move / rename"],
               ["rm [-r] <path>", "remove (permanently!)"],
               ["open <path>", "open with the default app"],
+              ["code [file]", "open the Code Editor"],
               ["play [n|name] / pause", "control the music player"],
               ["neofetch", "show system info"],
               ["chess / mines", "play a game"],
@@ -310,8 +312,8 @@ export default function Terminal() {
                 total {list.length * 4}
                 {"\n"}
                 {list.map((n) => {
-                  const perm = n.kind === "folder" ? (n.system && !n.writable ? "dr-xr-xr-x" : "drwxr-xr-x") : n.system ? "-r--r--r--" : "-rw-rw-r--";
-                  const owner = n.system ? "root  root " : `${USER} ${USER}`;
+                  const perm = n.kind === "folder" ? "drwxr-xr-x" : "-rw-rw-r--";
+                  const owner = `${USER} ${USER}`;
                   const size = n.kind === "folder" ? 4096 : n.kind === "text" ? (n.content ?? textContent(n, lang)).length : 245760;
                   const date = new Date(n.modifiedAt).toDateString().slice(4, 10);
                   return (
@@ -375,11 +377,11 @@ export default function Terminal() {
             continue;
           }
           if (!canWriteInto(fs.nodes[parent])) {
-            err(`mkdir: cannot create directory ‘${target}’: Permission denied`);
+            err(`mkdir: cannot create directory ‘${target}’: Not a directory`);
             continue;
           }
           const now = Date.now();
-          fs.put({ id: newId(), name, kind: "folder", parentId: parent, system: false, writable: true, createdAt: now, modifiedAt: now });
+          fs.put({ id: newId(), name, kind: "folder", parentId: parent, system: false, createdAt: now, modifiedAt: now });
         }
         return;
       }
@@ -389,13 +391,12 @@ export default function Terminal() {
           const existing = resolve(target);
           const fs = useFs.getState();
           if (existing) {
-            if (fs.nodes[existing].system) err(`touch: cannot touch '${target}': Permission denied`);
-            else fs.patch(existing, { modifiedAt: Date.now() });
+            fs.patch(existing, { modifiedAt: Date.now() });
             continue;
           }
           const [parent, name] = splitParent(target);
           if (!parent) err(`touch: cannot touch '${target}': No such file or directory`);
-          else if (!canWriteInto(fs.nodes[parent])) err(`touch: cannot touch '${target}': Permission denied`);
+          else if (!canWriteInto(fs.nodes[parent])) err(`touch: cannot touch '${target}': Not a directory`);
           else createText(parent, name, "");
         }
         return;
@@ -412,7 +413,9 @@ export default function Terminal() {
           const node = fsNodes()[id];
           if (node.kind === "folder" && cmd === "rm" && !has("r") && !has("R"))
             err(`rm: cannot remove '${target}': Is a directory`);
-          else if (node.system || id === ROOT_ID) err(`${cmd}: cannot remove '${target}': Permission denied`);
+          else if (id === ROOT_ID)
+            err(`${cmd}: it is dangerous to operate recursively on '/'\n${cmd}: use --no-preserve-root to override this failsafe`);
+          else if (!node.parentId) err(`${cmd}: cannot remove '${target}': Device or resource busy`);
           else if (cmd === "rmdir" && childrenOf(fsNodes(), id, lang).length) err(`rmdir: failed to remove '${target}': Directory not empty`);
           else useFs.getState().remove([id]);
         }
@@ -424,7 +427,7 @@ export default function Terminal() {
         const id = resolve(src);
         if (!id) return err(`mv: cannot stat '${src}': No such file or directory`);
         const node = fsNodes()[id];
-        if (node.system) return err(`mv: cannot move '${src}': Permission denied`);
+        if (!node.parentId) return err(`mv: cannot move '${src}': Device or resource busy`);
         const fs = useFs.getState();
         const dstId = resolve(dst);
         let parent: string | null;
@@ -436,7 +439,7 @@ export default function Terminal() {
           [parent, name] = splitParent(dst);
         }
         if (!parent) return err(`mv: cannot move '${src}' to '${dst}': No such file or directory`);
-        if (!canWriteInto(fs.nodes[parent])) return err(`mv: cannot move '${src}' to '${dst}': Permission denied`);
+        if (!canWriteInto(fs.nodes[parent])) return err(`mv: cannot move '${src}' to '${dst}': Not a directory`);
         let p: FsNode | undefined = fs.nodes[parent];
         while (p) {
           if (p.id === id) return err(`mv: cannot move '${src}' to a subdirectory of itself`);
@@ -444,7 +447,12 @@ export default function Terminal() {
         }
         const clash = findChild(parent, name, lang);
         if (clash && clash.id !== id) return err(`mv: cannot overwrite '${dst}': File exists`);
-        fs.patch(id, { parentId: parent, name, modifiedAt: Date.now() });
+        fs.patch(id, {
+          parentId: parent,
+          name,
+          ...(name !== node.name && { i18n: undefined }),
+          modifiedAt: Date.now(),
+        });
         fs.setDesktopPos(id, null);
         return;
       }
@@ -455,6 +463,18 @@ export default function Terminal() {
       case "gnome-mines":
       case "minesweeper":
         return launch("mines");
+      case "code": {
+        const target = params[0];
+        if (!target) return launch("code");
+        let id = resolve(target);
+        if (!id) {
+          const [parent, name] = splitParent(target);
+          if (parent && canWriteInto(fsNodes()[parent])) id = createText(parent, name, "");
+        }
+        if (!id) return err(`code: ${target}: No such file or directory`);
+        if (fsNodes()[id].kind === "folder") return err(`code: ${target}: Is a directory`);
+        return launch("code", { nodeId: id }, { newWindow: true });
+      }
       case "cp":
         return err("cp: copying is easier in Files (Ctrl+C / Ctrl+V) :)");
       case "open":

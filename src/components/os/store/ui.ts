@@ -22,7 +22,6 @@ export type DialogButton = {
 };
 
 export type Dialog =
-  | { type: "auth"; message: string }
   | {
       type: "name";
       title: string;

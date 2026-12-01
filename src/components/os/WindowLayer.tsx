@@ -3,6 +3,7 @@
 import { useEffect, type ComponentType } from "react";
 import Browser from "./apps/Browser";
 import Chess from "./apps/Chess";
+import CodeEditor from "./apps/CodeEditor";
 import Mines from "./apps/Mines";
 import DocViewer from "./apps/DocViewer";
 import Files from "./apps/Files";
@@ -21,6 +22,7 @@ const APPS: Record<AppId, { Comp: ComponentType; customHeader?: boolean }> = {
   terminal: { Comp: Terminal },
   music: { Comp: MusicPlayer },
   editor: { Comp: TextEditor, customHeader: true },
+  code: { Comp: CodeEditor, customHeader: true },
   docs: { Comp: DocViewer, customHeader: true },
   images: { Comp: ImageViewer, customHeader: true },
   browser: { Comp: Browser, customHeader: true },

@@ -90,6 +90,7 @@ export const WALLPAPERS: Wallpaper[] = [
 /** Hosts that refuse to be shown inside an iframe (X-Frame-Options / CSP). */
 export const FRAME_BLOCKED_HOSTS = [
   "github.com",
+  "npmjs.com",
   "apps.apple.com",
   "play.google.com",
   "duckduckgo.com",
