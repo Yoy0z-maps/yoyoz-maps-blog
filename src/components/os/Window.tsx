@@ -13,6 +13,8 @@ import {
 import { createPortal } from "react-dom";
 import { MdClose, MdCropSquare, MdFilterNone, MdMinimize } from "react-icons/md";
 import { DOCK_W, TOPBAR_H } from "./constants";
+import { useMobile } from "./mobile";
+import { useT } from "./i18n";
 import styles from "./os.module.css";
 import { APP_META, tileRect, useWm } from "./store/wm";
 import type { Rect, WinState } from "./types";
@@ -77,9 +79,20 @@ export default function Window({
   customHeader?: boolean;
   children: ReactNode;
 }) {
+  const mobile = useMobile();
+  const t = useT();
   const [slot, setSlot] = useState<HTMLElement | null>(null);
   const wm = useWm;
   const viewport = useViewport();
+  useEffect(() => {
+    if (mobile || win.maximized || win.tile) return;
+    const meta = APP_META[win.app];
+    if (win.w >= meta.minW && win.h >= meta.minH) return;
+    const w = Math.min(meta.w, viewport.w - DOCK_W - 24);
+    const h = Math.min(meta.h, viewport.h - TOPBAR_H - 24);
+    if (w === win.w && h === win.h) return;
+    wm.getState().update(win.id, { w, h, x: DOCK_W + 12, y: TOPBAR_H + 12 });
+  }, [mobile, win.app, win.id, win.w, win.h, win.maximized, win.tile, viewport.w, viewport.h, wm]);
 
   const rect: Rect = useMemo(
     () =>
@@ -197,6 +210,15 @@ export default function Window({
     window.addEventListener("pointerup", up);
   };
 
+  if (mobile) return (
+    <Ctx.Provider value={{ win, active, slot }}>
+      <section role="dialog" aria-label={title} data-mobile-app={win.app} className="os-mobile-window" hidden={!active || win.minimized}>
+        <div className="os-mobile-navigation"><button onClick={() => useWm.setState({ focusedId: null })}>‹ {t("home")}</button><strong>{t(`app.${win.app}`)}</strong><button aria-label={t("close")} onClick={() => wm.getState().close(win.id)}>×</button></div>
+        {customHeader && <header className="os-mobile-toolbar"><div ref={setSlot} className="flex min-w-0 flex-1 items-center gap-1.5" /></header>}
+        <div className="os-mobile-content">{children}</div>
+      </section>
+    </Ctx.Provider>
+  );
   if (win.minimized) return null;
 
   const animClass =

@@ -184,7 +184,7 @@ function AppearancePanel() {
           {(["light", "dark"] as const).map((mode) => (
             <button key={mode} onClick={() => set({ theme: mode })} className="flex flex-col items-center gap-2">
               <span
-                className={`relative flex h-[110px] w-[180px] overflow-hidden rounded-[12px] border-[3px] ${
+                className={`os-theme-preview relative flex h-[110px] w-[180px] overflow-hidden rounded-[12px] border-[3px] ${
                   theme === mode ? "border-[#E95420]" : "border-transparent"
                 }`}
                 style={{ background: WALLPAPERS[0].css }}

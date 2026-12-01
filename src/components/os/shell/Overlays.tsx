@@ -87,7 +87,7 @@ export function Notifications() {
   const dismiss = useUi((s) => s.dismiss);
   return (
     <div
-      className="pointer-events-none absolute left-1/2 z-[99992] flex w-[400px] -translate-x-1/2 flex-col gap-2"
+      className="pointer-events-none absolute left-1/2 z-[99992] flex w-[400px] max-w-[calc(100vw-24px)] -translate-x-1/2 flex-col gap-2"
       style={{ top: TOPBAR_H + 8 }}
     >
       {banners.map((n) => (

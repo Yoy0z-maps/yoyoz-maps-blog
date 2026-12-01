@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   description: "John Han's blog, reimagined as an Ubuntu-style desktop.",
 };
 
-export const viewport: Viewport = { themeColor: "#000000" };
+export const viewport: Viewport = { themeColor: "#000000", width: "device-width", initialScale: 1, viewportFit: "cover", interactiveWidget: "resizes-content" };
 
 async function getPosts(): Promise<BlogPost[]> {
   try {

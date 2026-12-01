@@ -560,3 +560,42 @@
 .markdown thead:not(:has(th:not(:empty))) {
   display: none;
 }
+
+/* Mobile shell: edge-to-edge apps, safe areas and touch-sized controls. */
+.root[data-mobile="true"] { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif; height: var(--mobile-height, 100dvh); bottom: auto; --accent: #0a84ff; }
+.root[data-mobile="true"] :global(.os-mobile-window) { position: absolute; inset: calc(44px + env(safe-area-inset-top)) 0 calc(44px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; background: var(--view); z-index: 100; overflow: hidden; }
+.root[data-mobile="true"] :global(.os-mobile-window[hidden]) { display: none; }
+.root[data-mobile="true"] :global(.os-mobile-navigation) { display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 0 10px; background: var(--win); border-bottom: 1px solid var(--line); gap: 8px; }
+.root[data-mobile="true"] :global(.os-mobile-navigation button) { color: #0a84ff; min-width: 44px; min-height: 44px; font-size: 16px; }
+.root[data-mobile="true"] :global(.os-mobile-navigation strong) { font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.root[data-mobile="true"] :global(.os-mobile-toolbar) { flex-shrink: 0; background: var(--header); padding: 4px; overflow-x: auto; }
+.root[data-mobile="true"] :global(.os-mobile-toolbar > div) { min-width: max-content; }
+.root[data-mobile="true"] :global(.os-mobile-toolbar button) { min-height: 44px; }
+.root[data-mobile="true"] :global(.os-mobile-content) { flex: 1; min-height: 0; overflow: auto; }
+.root[data-mobile="true"] :global(input), .root[data-mobile="true"] :global(textarea), .root[data-mobile="true"] :global(select) { font-size: 16px !important; }
+.root[data-mobile="true"] :global(.os-mobile-content > div > aside) { width: 100%; max-height: 130px; flex-shrink: 0; display: flex; flex-wrap: wrap; overflow: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+.root[data-mobile="true"] :global([data-mobile-app="files"] .os-mobile-content > div), .root[data-mobile="true"] :global([data-mobile-app="settings"] .os-mobile-content > div), .root[data-mobile="true"] :global([data-mobile-app="chess"] .os-mobile-content > div) { flex-direction: column; }
+.root[data-mobile="true"] :global([data-mobile-app="settings"] aside > button) { width: auto; flex: 1 0 40%; min-height: 44px; }
+.root[data-mobile="true"] :global([data-mobile-app="settings"] main > div) { padding: 20px 16px; }
+.root[data-mobile="true"] :global([data-mobile-app="settings"] main .flex.gap-6) { flex-wrap: wrap; }
+.root[data-mobile="true"] :global([data-mobile-app="settings"] input[type="range"]) { max-width: 50vw; }
+.root[data-mobile="true"] :global([data-mobile-app="files"] aside) { max-height: 110px; }
+.root[data-mobile="true"] :global([data-mobile-app="files"] aside > button) { width: auto; }
+.root[data-mobile="true"] :global([data-mobile-app="files"] table) { min-width: 580px; }
+.root[data-mobile="true"] :global([data-mobile-app="music"] .os-mobile-content > div > div) { flex-direction: column; overflow-y: auto; }
+.root[data-mobile="true"] :global([data-mobile-app="music"] aside) { width: 100%; max-height: 180px; flex-shrink: 0; }
+.root[data-mobile="true"] :global([data-mobile-app="music"] section) { flex: none; padding: 20px 16px; overflow: visible; }
+.root[data-mobile="true"] :global([data-mobile-app="music"] footer) { height: auto; min-height: 76px; flex-wrap: wrap; gap: 8px; padding: 8px 12px; }
+.root[data-mobile="true"] :global([data-mobile-app="chess"] .os-chess-board) { min-height: min(90vw, 420px); flex-shrink: 0; }
+.root[data-mobile="true"] :global([data-mobile-app="chess"] aside) { width: 100%; min-height: 100px; }
+.root[data-mobile="true"] :global([data-mobile-app="chess"] .os-mobile-content > div) { overflow-y: auto; }
+.root[data-mobile="true"] :global([data-mobile-app="mines"] .os-mine-field) { justify-content: flex-start; align-items: flex-start; }
+.root[data-mobile="true"] :global([data-mobile-app="browser"] .os-mobile-toolbar > div) { min-width: 480px; }
+.root[data-mobile="true"] :global([data-mobile-app="code"] .os-mobile-content > div) { min-height: 420px; }
+.root[data-mobile="true"] :global([data-mobile-app="files"] aside) { flex-wrap: nowrap; max-height: none; overflow-x: auto; overflow-y: hidden; }
+.root[data-mobile="true"] :global([data-mobile-app="files"] aside > div) { display: flex; flex-shrink: 0; margin: 0; padding: 0; border: 0; }
+.root[data-mobile="true"] :global([data-mobile-app="files"] aside button) { width: auto; min-height: 44px; white-space: nowrap; }
+.root[data-mobile="true"] :global([data-mobile-app="settings"] .os-theme-preview) { width: min(37vw, 180px); height: 100px; }
+.root[data-mobile="true"] :global([data-mobile-app="settings"] .os-mobile-toolbar span:first-child) { display: none; }
+.root[data-mobile="true"] :global([data-mobile-app="chess"] aside) { flex-wrap: nowrap; max-height: none; overflow: visible; }
+.root[data-mobile="true"] :global([data-mobile-app="chess"] .os-chess-board) { flex: none; height: min(95vw, 440px); }

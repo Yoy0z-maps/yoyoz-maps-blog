@@ -39,6 +39,7 @@ import {
   trashNodes,
 } from "../fsops";
 import { localeOf, useLang, useT, type TKey } from "../i18n";
+import { useMobile } from "../mobile";
 import { FileIcon } from "../icons";
 import styles from "../os.module.css";
 import { DND_TYPE, hasDrag, readDrag, writeDrag } from "../shell/dnd";
@@ -68,6 +69,7 @@ const CONTENT_PLACES: Place[] = [
 ];
 
 export default function Files() {
+  const mobile = useMobile();
   const t = useT();
   const lang = useLang();
   const locale = localeOf(lang);
@@ -470,7 +472,8 @@ export default function Files() {
                       writeDrag(e, { ids: [node.id], source: "files" });
                     }}
                     onPointerDown={() => setSelected(node.id)}
-                    onDoubleClick={() => (inTrash ? undefined : open(node))}
+                    onClick={() => mobile && !inTrash && open(node)}
+                    onDoubleClick={() => (!mobile && !inTrash ? open(node) : undefined)}
                     onContextMenu={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
@@ -523,7 +526,8 @@ export default function Files() {
                         writeDrag(e, { ids: [node.id], source: "files" });
                       }}
                       onPointerDown={() => setSelected(node.id)}
-                      onDoubleClick={() => (inTrash ? undefined : open(node))}
+                      onClick={() => mobile && !inTrash && open(node)}
+                    onDoubleClick={() => (!mobile && !inTrash ? open(node) : undefined)}
                       onContextMenu={(e) => {
                         e.preventDefault();
                         e.stopPropagation();

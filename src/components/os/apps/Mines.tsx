@@ -6,6 +6,7 @@ import { MdEmojiEvents, MdFlag, MdTimer } from "react-icons/md";
 import { useT, type TKey } from "../i18n";
 import styles from "../os.module.css";
 import { useWm, workArea } from "../store/wm";
+import { useMobile } from "../mobile";
 import { WindowHeader, useWin } from "../Window";
 import { useWindowTitle } from "../WindowLayer";
 import { sfx } from "./sfx";
@@ -33,6 +34,8 @@ function loadBest(): Partial<Record<Level, number>> {
 }
 
 export default function Mines() {
+  const mobile = useMobile();
+  const [flagMode, setFlagMode] = useState(false);
   const t = useT();
   const { win } = useWin();
   useWindowTitle(t("app.mines"));
@@ -204,6 +207,7 @@ export default function Mines() {
           ))}
         </div>
         <span className="min-w-0 flex-1 truncate text-center text-[14px] font-bold">{t("app.mines")}</span>
+        {mobile && <button aria-label={t("app.mines") + " flag"} aria-pressed={flagMode} onClick={() => setFlagMode(!flagMode)} className="rounded-lg bg-[var(--btn)] p-3"><MdFlag />{flagMode ? "✓" : ""}</button>}
       </WindowHeader>
 
       <div className="flex shrink-0 items-center justify-between border-b border-[var(--line)] px-5 py-2.5">
@@ -222,7 +226,7 @@ export default function Mines() {
         </span>
       </div>
 
-      <div className="os-scroll relative flex min-h-0 flex-1 items-center justify-center overflow-auto p-4">
+      <div className="os-mine-field os-scroll relative flex min-h-0 flex-1 items-center justify-center overflow-auto p-4">
         <div
           className="grid gap-[3px]"
           style={{ gridTemplateColumns: `repeat(${cfg.cols}, ${cfg.cell}px)` }}
@@ -238,7 +242,7 @@ export default function Mines() {
                 key={i}
                 type="button"
                 onPointerDown={(e) => e.button === 0 && setPressing(true)}
-                onClick={() => reveal(i)}
+                onClick={() => mobile && flagMode ? toggleFlag(i) : reveal(i)}
                 onContextMenu={(e) => {
                   e.preventDefault();
                   toggleFlag(i);

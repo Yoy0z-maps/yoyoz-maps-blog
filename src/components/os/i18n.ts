@@ -56,6 +56,7 @@ const S = {
   gameHelpBody: ["연결이 느리거나 사이트에서 실행을 제한할 수 있습니다. 다시 불러오거나 새 탭에서 실행해 주세요.", "The connection may be slow or the site may restrict embedding. Reload or play in a new tab.", "网络可能较慢，或网站限制了嵌入。请重新加载或在新标签页中打开。"],
   framePolicy: ["사이트 임베드 제한 (X-Frame-Options / CSP)", "Site embedding restrictions (X-Frame-Options / CSP)", "网站嵌入限制（X-Frame-Options / CSP）"],
   "app.chess": ["체스", "Chess", "国际象棋"],
+  close: ["닫기", "Close", "关闭"],
   "app.guestbook": ["방명록", "Guestbook", "留言簿"],
   "app.mines": ["지뢰 찾기", "Mines", "扫雷"],
   // file actions

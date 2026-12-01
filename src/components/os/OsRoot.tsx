@@ -18,6 +18,8 @@ import { disposeMusic, probeTracks } from "./store/music";
 import { loadSettings, persistSettings, useSettings } from "./store/settings";
 import { useUi } from "./store/ui";
 import { useWm } from "./store/wm";
+import { MOBILE_QUERY, useMobile } from "./mobile";
+import MobileShell, { MobileSession } from "./shell/MobileShell";
 import WindowLayer from "./WindowLayer";
 
 function Wallpaper() {
@@ -47,6 +49,7 @@ function Wallpaper() {
 }
 
 export default function OsRoot({ posts }: { posts: BlogPost[] }) {
+  const mobile = useMobile();
   const phase = useUi((s) => s.phase);
   const locked = useUi((s) => s.locked);
   const busy = useUi((s) => s.busy);
@@ -55,11 +58,21 @@ export default function OsRoot({ posts }: { posts: BlogPost[] }) {
   const nightLight = useSettings((s) => s.nightLight);
   const ready = useFs((s) => s.ready);
   const superDown = useRef(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!mobile) return;
+    const viewport = window.visualViewport;
+    const resize = () => rootRef.current?.style.setProperty("--mobile-height", `${viewport?.height ?? window.innerHeight}px`);
+    resize();
+    viewport?.addEventListener("resize", resize);
+    window.addEventListener("resize", resize);
+    return () => { viewport?.removeEventListener("resize", resize); window.removeEventListener("resize", resize); };
+  }, [mobile]);
 
   useEffect(() => {
     loadSettings();
     useFs.getState().init(posts);
-    useUi.setState({ phase: "grub", locked: false, dialog: null, menu: null, overview: null, banners: [] });
+    useUi.setState({ phase: window.matchMedia(MOBILE_QUERY).matches ? "desktop" : "grub", loginAt: Date.now(), locked: false, dialog: null, menu: null, overview: null, banners: [] });
     useWm.getState().closeAll();
     const offFs = persistFs();
     const offSettings = persistSettings();
@@ -77,6 +90,7 @@ export default function OsRoot({ posts }: { posts: BlogPost[] }) {
   useEffect(() => {
     if (phase !== "desktop") return;
     probeTracks();
+    if (window.matchMedia(MOBILE_QUERY).matches) return;
     const id = window.setTimeout(() => {
       useUi.getState().notify({
         title: tr("welcomeTitle", { os: OS_NAME }),
@@ -124,7 +138,9 @@ export default function OsRoot({ posts }: { posts: BlogPost[] }) {
 
   return (
     <div
+      ref={rootRef}
       className={styles.root}
+      data-mobile={mobile}
       data-theme={theme}
       data-busy={busy > 0}
       lang={locale}
@@ -133,22 +149,21 @@ export default function OsRoot({ posts }: { posts: BlogPost[] }) {
         if (!target.closest("input, textarea, .os-selectable")) e.preventDefault();
       }}
     >
-      {phase === "grub" && <Grub />}
-      {phase === "boot" && <Boot />}
-      {phase === "login" && <Login />}
-      {(phase === "shutdown" || phase === "reboot") && <Shutdown reboot={phase === "reboot"} />}
+      {!mobile && phase === "grub" && <Grub />}
+      {!mobile && phase === "boot" && <Boot />}
+      {!mobile && phase === "login" && <Login />}
+      {!mobile && (phase === "shutdown" || phase === "reboot") && <Shutdown reboot={phase === "reboot"} />}
+      {mobile && phase !== "desktop" && <MobileSession />}
       {phase === "desktop" && ready && (
         <>
           <Wallpaper />
-          <Desktop />
+          {!mobile && <Desktop />}
           <WindowLayer />
-          <Overview />
-          <Dock />
-          <TopBar />
+          {mobile ? <MobileShell /> : <><Overview /><Dock /><TopBar /></>}
           <Notifications />
           <ContextMenu />
           <Dialogs />
-          {locked && <LockScreen />}
+          {locked && !mobile && <LockScreen />}
         </>
       )}
       {nightLight && <div className={styles.nightLight} />}

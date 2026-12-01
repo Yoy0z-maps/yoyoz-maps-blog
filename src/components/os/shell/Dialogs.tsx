@@ -61,7 +61,7 @@ function ShellModal({
     return () => window.removeEventListener("keydown", onKey);
   }, [close]);
   return (
-    <div className={`w-[440px] overflow-hidden rounded-[22px] bg-[#333] text-white shadow-[0_12px_48px_rgba(0,0,0,0.6)] ${styles.popIn}`}>
+    <div className={`w-[440px] max-w-[calc(100vw-24px)] overflow-hidden rounded-[22px] bg-[#333] text-white shadow-[0_12px_48px_rgba(0,0,0,0.6)] ${styles.popIn}`}>
       <div className="px-8 pb-6 pt-7 text-center">
         <h2 className="text-[18px] font-bold">{title}</h2>
         {message && <p className="mt-3 text-[14px] leading-relaxed text-white/80">{message}</p>}
@@ -122,7 +122,7 @@ function NameDialog({ dialog }: { dialog: Extract<Dialog, { type: "name" }> }) {
     <form
       onSubmit={submit}
       onKeyDown={(e) => e.key === "Escape" && close()}
-      className={`w-[400px] rounded-[14px] border border-[var(--border)] bg-[var(--win)] text-[var(--fg)] shadow-[var(--shadow)] ${styles.popIn}`}
+      className={`w-[400px] max-w-[calc(100vw-24px)] rounded-[14px] border border-[var(--border)] bg-[var(--win)] text-[var(--fg)] shadow-[var(--shadow)] ${styles.popIn}`}
     >
       <div className="flex h-[46px] items-center justify-between border-b border-[var(--line)] bg-[var(--header)] px-2 rounded-t-[14px]">
         <button type="button" onClick={close} className="rounded-[8px] px-3 py-1.5 text-[14px] hover:bg-[var(--btn)]">

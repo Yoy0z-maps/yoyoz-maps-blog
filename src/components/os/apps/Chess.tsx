@@ -250,7 +250,7 @@ export default function Chess() {
         </HeaderButton>
       </WindowHeader>
 
-      <div className="relative min-w-0 flex-1 [container-type:size]">
+      <div className="os-chess-board relative min-w-0 flex-1 [container-type:size]">
         <div className="absolute inset-0 flex items-center justify-center">
           <div
             className="relative grid grid-cols-8 overflow-hidden rounded-[6px] shadow-[0_8px_30px_rgba(0,0,0,0.35)] [grid-template-rows:repeat(8,minmax(0,1fr))]"
