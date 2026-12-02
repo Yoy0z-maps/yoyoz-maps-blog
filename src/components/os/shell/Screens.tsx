@@ -297,9 +297,7 @@ function playLoginSound() {
 }
 
 export function Login() {
-  const t = useT();
   const setPhase = useUi((s) => s.setPhase);
-  const [picked, setPicked] = useState(false);
 
   const login = () => {
     playLoginSound();
@@ -313,31 +311,18 @@ export function Login() {
     >
       <GdmBar />
       <div className="flex flex-col items-center">
-        {!picked ? (
-          <>
-            <button
-              type="button"
-              onClick={() => setPicked(true)}
-              className="flex w-[300px] items-center gap-4 rounded-[16px] px-5 py-4 text-left transition-colors hover:bg-white/10 focus:bg-white/10"
-              autoFocus
-            >
-              <img src={AVATAR} alt="" className="h-14 w-14 rounded-full object-cover" />
-              <span>
-                <span className="block text-[16px] font-bold">{FULL_NAME}</span>
-                <span className="block text-[13px] text-white/50">{USER}</span>
-              </span>
-            </button>
-            <button type="button" className="mt-6 text-[13px] text-white/50 hover:text-white/80 hover:underline">
-              {t("notListed")}
-            </button>
-          </>
-        ) : (
-          <>
-            <img src={AVATAR} alt="" className={`h-[120px] w-[120px] rounded-full object-cover ${styles.popIn}`} />
-            <p className="mb-6 mt-4 text-[20px] font-bold">{FULL_NAME}</p>
-            <PasswordEntry onDone={login} onBack={() => setPicked(false)} label={t("signIn")} />
-          </>
-        )}
+        <button
+          type="button"
+          onClick={login}
+          className="flex w-[300px] items-center gap-4 rounded-[16px] px-5 py-4 text-left transition-colors hover:bg-white/10 focus:bg-white/10"
+          autoFocus
+        >
+          <img src={AVATAR} alt="" className="h-14 w-14 rounded-full object-cover" />
+          <span>
+            <span className="block text-[16px] font-bold">{FULL_NAME}</span>
+            <span className="block text-[13px] text-white/50">{USER}</span>
+          </span>
+        </button>
       </div>
       <div className="absolute bottom-10 flex items-center gap-3 text-white/90">
         <Logo size={34} />
