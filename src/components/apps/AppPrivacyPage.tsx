@@ -19,14 +19,34 @@ export function privacyMetadata(app: AppInfo): Metadata {
   };
 }
 
+export function termsMetadata(app: AppInfo, path: string): Metadata {
+  const title = `${app.name} — 이용약관`;
+  const description = `${app.name}의 서비스 이용 조건과 운영자 및 이용자의 권리·의무 안내.`;
+  return {
+    title,
+    description,
+    alternates: { canonical: `https://www.yoy0z-maps.com${path}` },
+    openGraph: { title, description, locale: "ko_KR", type: "website" },
+  };
+}
+
+// Also used for terms: pass title, label and description; the privacy defaults stay for other apps.
 export function AppPrivacyPage({
   app,
   effectiveDate,
+  announcedDate,
+  title = "개인정보처리방침",
+  label = "PRIVACY POLICY",
+  description = "개인정보의 이용과 보호에 관한 안내입니다.",
   contentLang = "ko",
   children,
 }: {
   app: AppInfo;
   effectiveDate: string;
+  announcedDate?: string;
+  title?: string;
+  label?: string;
+  description?: string;
   contentLang?: string;
   children: ReactNode;
 }) {
@@ -47,11 +67,16 @@ export function AppPrivacyPage({
           />
           <div>
             <strong>{app.name}</strong>
-            <span>PRIVACY POLICY</span>
+            <span>{label}</span>
           </div>
         </div>
-        <h1>개인정보처리방침</h1>
-        <p>개인정보의 이용과 보호에 관한 안내입니다.</p>
+        <h1>{title}</h1>
+        <p>{description}</p>
+        {announcedDate && (
+          <span className={styles.privacyDate}>
+            공고일 <time dateTime={announcedDate}>{announcedDate}</time>
+          </span>
+        )}{" "}
         <span className={styles.privacyDate}>
           시행일 <time dateTime={effectiveDate}>{effectiveDate}</time>
         </span>

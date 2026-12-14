@@ -14,6 +14,7 @@ export type AppInfo = {
   features: string[][];
   faqs: string[][];
   privacy: string | null;
+  terms?: string | null;
 };
 
 export const apps: AppInfo[] = [
@@ -122,6 +123,7 @@ export const apps: AppInfo[] = [
       ],
     ],
     privacy: "/apps/daily-english-sentence/privacy",
+    terms: "/apps/daily-english-sentence/terms-of-use",
     screenLabels: [
       "오늘의 표현",
       "저장한 문장 라이브러리",
@@ -179,6 +181,7 @@ export const apps: AppInfo[] = [
       ],
     ],
     privacy: "/apps/fine-studio/privacy",
+    terms: "/apps/fine-studio/terms-of-use",
     screenLabels: [
       "기타 연습의 시작",
       "정밀 튜너",

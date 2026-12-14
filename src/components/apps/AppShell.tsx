@@ -77,9 +77,7 @@ export function AppShell({
             <Link href={`/apps/${app.slug}/support`}>{labels.support}</Link>
             <Link href={`/apps/${app.slug}/feedback`}>{labels.feedback}</Link>
             {app.privacy && <Link href={app.privacy}>{labels.privacy}</Link>}
-            {app.slug === "fine-studio" && (
-              <Link href="/apps/fine-studio/terms-of-use">{labels.terms}</Link>
-            )}
+            {app.terms && <Link href={app.terms}>{labels.terms}</Link>}
           </div>
         </footer>
       )}
