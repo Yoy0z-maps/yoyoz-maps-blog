@@ -131,6 +131,8 @@ export const apps: AppInfo[] = [
     ],
     icon: "/assets/apps/daily-english-sentence/icon.png",
     storeUrl: "https://apps.apple.com/kr/app/id6809145944",
+    playStoreUrl:
+      "https://play.google.com/store/apps/details?id=com.dailyenglish.sentences",
     screens: [
       "/assets/apps/daily-english-sentence/home.png",
       "/assets/apps/daily-english-sentence/saved.png",

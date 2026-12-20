@@ -14,22 +14,30 @@ import {
 } from "react-icons/md";
 import { useRouter } from "next/navigation";
 import { useSwipe } from "./useSwipe";
-import { AppIcon } from "../icons";
+import { AppIcon, StoreAppIcon } from "../icons";
 import { useLang, useT } from "../i18n";
 import { launch } from "../fsops";
 import { APP_META, useWm } from "../store/wm";
 import { useUi } from "../store/ui";
 import { useSettings } from "../store/settings";
+import { STORE_APPS, storeHref, useDevice } from "../storeApps";
 import type { AppId, WinState } from "../types";
 import styles from "./MobileShell.module.css";
 
-const APPS: AppId[] = [
+/** A built-in app, or `store:<slug>` for one of my published apps. */
+type HomeItem = AppId | `store:${string}`;
+const storeAppOf = (item: HomeItem) =>
+  STORE_APPS.find((app) => `store:${app.slug}` === item);
+
+// My apps take the first home screen; the document and image viewers open the second.
+const APPS: HomeItem[] = [
   "guestbook",
   "files",
-  "docs",
-  "images",
+  ...STORE_APPS.map((app) => `store:${app.slug}` as const),
   "music",
   "browser",
+  "docs",
+  "images",
   "editor",
   "code",
   "terminal",
@@ -55,6 +63,7 @@ export default function MobileShell() {
   const overview = useUi((s) => s.overview);
   const notices = useUi((s) => s.history);
   const theme = useSettings((s) => s.theme);
+  const device = useDevice();
   const [panel, setPanel] = useState(false);
   const [power, setPower] = useState(false);
   const [exitProgress, setExitProgress] = useState(0);
@@ -105,11 +114,12 @@ export default function MobileShell() {
     Math.min(6, Math.floor((pageHeight - (showWidgets ? 148 : 0)) / 100) * 4),
   );
   const otherSize = Math.max(4, Math.min(12, Math.floor(pageHeight / 100) * 4));
-  const matches = APPS.filter(
-    (app) =>
-      t(`app.${app}`).toLowerCase().includes(query.toLowerCase()) ||
-      app.includes(query.toLowerCase()),
-  );
+  const matches = APPS.filter((item) => {
+    const q = query.toLowerCase();
+    const store = storeAppOf(item);
+    if (store) return store.name.toLowerCase().includes(q) || store.slug.includes(q);
+    return t(`app.${item as AppId}`).toLowerCase().includes(q) || item.includes(q);
+  });
   const pages = [matches.slice(0, firstSize)];
   for (let i = firstSize; i < matches.length; i += otherSize)
     pages.push(matches.slice(i, i + otherSize));
@@ -141,6 +151,23 @@ export default function MobileShell() {
     setPanel(false);
     if (existing) useWm.getState().focus(existing.id);
     else if (!launching.includes(app)) launch(app);
+  };
+  const homeIcon = (item: HomeItem) => {
+    const store = storeAppOf(item);
+    if (!store) return icon(item as AppId);
+    // A real link, so the tap itself hands off to the App Store / Play Store app.
+    return (
+      <a
+        key={item}
+        className={styles.app}
+        href={storeHref(store, device)}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <StoreAppIcon app={store} size={58} />
+        <span>{store.name}</span>
+      </a>
+    );
   };
   const icon = (app: AppId, dock = false) => (
     <button
@@ -243,7 +270,7 @@ export default function MobileShell() {
                   </>
                 )}
                 <div className={styles.grid}>
-                  {apps.map((app) => icon(app))}
+                  {apps.map(homeIcon)}
                 </div>
                 {!matches.length && (
                   <p className={styles.empty}>

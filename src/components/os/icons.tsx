@@ -27,6 +27,7 @@ import {
 } from "react-icons/md";
 import { FaBomb, FaChessKnight, FaGithub } from "react-icons/fa";
 import { fileTypeOf } from "./filetypes";
+import type { AppInfo } from "@/constant/apps";
 import type { AppId, FolderGlyph, FsNode } from "./types";
 
 export function Logo({ size = 64, ring = false }: { size?: number; ring?: boolean }) {
@@ -306,6 +307,18 @@ export function AppIcon({ app, size = 48 }: { app: AppId; size?: number }) {
       style={{ width: size, height: size, background: visual.bg, color: visual.color, fontSize: size * 0.62 }}
     >
       {visual.glyph}
+    </span>
+  );
+}
+
+/** Icon of one of my published apps, shaped like the built-in app icons. */
+export function StoreAppIcon({ app, size = 48 }: { app: AppInfo; size?: number }) {
+  return (
+    <span
+      className="relative inline-flex shrink-0 overflow-hidden rounded-[24%] shadow-[0_2px_6px_rgba(0,0,0,0.35)]"
+      style={{ width: size, height: size }}
+    >
+      <img src={app.icon} alt="" draggable={false} className="h-full w-full object-cover" />
     </span>
   );
 }

@@ -19,9 +19,10 @@ import {
   trashNodes,
 } from "../fsops";
 import { useLang, useT } from "../i18n";
-import { AppIcon, FileIcon } from "../icons";
+import { AppIcon, FileIcon, StoreAppIcon } from "../icons";
 import { useFs, type Cell } from "../store/fs";
 import { useUi, type MenuItem } from "../store/ui";
+import { STORE_APPS, storeHref, useDevice } from "../storeApps";
 import { useViewport } from "../Window";
 import { DND_TYPE, hasDrag } from "./dnd";
 
@@ -34,6 +35,9 @@ const PAD = 10;
 
 type DeskDrag = { ids: string[]; source: "desktop"; key: string };
 
+const storeKey = (slug: string) => `special:app:${slug}`;
+const storeAppOf = (key: string) => STORE_APPS.find((app) => storeKey(app.slug) === key);
+
 export default function Desktop() {
   const t = useT();
   const lang = useLang();
@@ -41,6 +45,7 @@ export default function Desktop() {
   const positions = useFs((s) => s.desktopPos);
   const clipboard = useUi((s) => s.clipboard);
   const vp = useViewport();
+  const device = useDevice();
   const [selected, setSelected] = useState<string | null>(null);
   const [dropTarget, setDropTarget] = useState<string | null>(null);
   const ref = useRef<HTMLDivElement>(null);
@@ -62,6 +67,7 @@ export default function Desktop() {
       { key: "special:trash", node: null },
       { key: "special:guestbook", node: null },
       { key: "special:github", node: null },
+      ...STORE_APPS.map((app) => ({ key: storeKey(app.slug), node: null })),
       ...files.map((node) => ({ key: node.id, node })),
     ];
   }, [nodes]);
@@ -120,8 +126,16 @@ export default function Desktop() {
     useFs.getState().setDesktopPos(key, cell);
   };
 
+  /** Shortcuts that leave the OS: GitHub, and my apps (store or intro page, by device). */
+  const linkOf = (key: string) => {
+    if (key === "special:github") return GITHUB_URL;
+    const app = storeAppOf(key);
+    return app ? storeHref(app, device) : null;
+  };
+
   const openItem = (key: string) => {
-    if (key === "special:github") return window.open(GITHUB_URL, "_blank", "noopener,noreferrer");
+    const href = linkOf(key);
+    if (href) return window.open(href, "_blank", "noopener,noreferrer");
     if (key === "special:home") return launch("files", { folderId: HOME_ID });
     if (key === "special:trash") return launch("files", { folderId: TRASH_ID });
     if (key === "special:guestbook") return launch("guestbook");
@@ -142,7 +156,7 @@ export default function Desktop() {
         { label: t("open"), onClick: () => openItem(key) },
         { label: t("emptyTrash"), disabled: !trashFull, onClick: emptyTrash },
       ];
-    if (key === "special:github") return [{ label: t("openExternal"), onClick: () => openItem(key) }];
+    if (linkOf(key)) return [{ label: t("openExternal"), onClick: () => openItem(key) }];
     if (key === "special:guestbook") return [{ label: t("open"), onClick: () => openItem(key) }];
     const node = nodes[key];
     return [
@@ -238,9 +252,11 @@ export default function Desktop() {
       {items.map((item) => {
         const cell = layout.get(item.key)!;
         const node = item.node;
+        const storeApp = storeAppOf(item.key);
+        const href = linkOf(item.key);
         const isSelected = selected === item.key;
         const target = dropTargetId(item.key);
-        const label = item.key === "special:github" ? GITHUB_NAME : item.key === "special:guestbook" ? t("app.guestbook") :
+        const label = item.key === "special:github" ? GITHUB_NAME : storeApp ? storeApp.name : item.key === "special:guestbook" ? t("app.guestbook") :
           item.key === "special:home"
             ? t("home")
             : item.key === "special:trash"
@@ -264,7 +280,7 @@ export default function Desktop() {
               e.dataTransfer.effectAllowed = "move";
             }}
             onPointerDown={() => setSelected(item.key)}
-            onDoubleClick={() => item.key !== "special:github" && openItem(item.key)}
+            onDoubleClick={() => !href && openItem(item.key)}
             onContextMenu={(e) => {
               e.preventDefault();
               e.stopPropagation();
@@ -307,7 +323,7 @@ export default function Desktop() {
                 <span className="flex h-[58px] w-[58px] items-center justify-center rounded-[24%] bg-[#24292f] text-white shadow-md">
                   <FaGithub size={42} aria-hidden />
                 </span>
-              ) : item.key === "special:guestbook" ? <AppIcon app="guestbook" size={58} /> : node ? (
+              ) : storeApp ? <StoreAppIcon app={storeApp} size={58} /> : item.key === "special:guestbook" ? <AppIcon app="guestbook" size={58} /> : node ? (
                 <FileIcon node={node} size={58} />
               ) : (
                 <FileIcon node={{ id: item.key as "special:home" }} size={58} trashFull={trashFull} />
@@ -320,12 +336,12 @@ export default function Desktop() {
             >
               {label}
             </span>
-            {item.key === "special:github" && (
+            {href && (
               <a
-                href={GITHUB_URL}
+                href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${GITHUB_NAME} — ${t("openExternal")}`}
+                aria-label={`${label} — ${t("openExternal")}`}
                 draggable={false}
                 onKeyDown={(e) => e.stopPropagation()}
                 className="absolute inset-0 rounded-[10px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
