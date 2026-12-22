@@ -562,16 +562,33 @@
 }
 
 /* Mobile shell: edge-to-edge apps, safe areas and touch-sized controls. */
-.root[data-mobile="true"] { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif; height: var(--mobile-height, 100dvh); bottom: auto; --accent: #0a84ff; }
-.root[data-mobile="true"] :global(.os-mobile-window) { position: absolute; inset: calc(44px + env(safe-area-inset-top)) 0 calc(44px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; background: var(--view); z-index: 100; overflow: hidden; }
-.root[data-mobile="true"] :global(.os-mobile-window[hidden]) { display: none; }
+/* Clipped, not hidden: focusing a field in an app that is still sliding in must not scroll the screen. */
+.root[data-mobile="true"] { font-family: -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif; height: var(--mobile-height, 100dvh); bottom: auto; overflow: clip; --accent: #0a84ff; }
+/* A window fills the screen, under the status bar and the home bar, so all of it can become a card. */
+.root[data-mobile="true"] :global(.os-mobile-card) { position: absolute; inset: 0; z-index: 100; pointer-events: none; }
+.root[data-mobile="true"] :global(.os-mobile-card[hidden]) { display: none; }
+.root[data-mobile="true"] :global(.os-mobile-card[data-on]) { display: block; will-change: transform; }
+.root[data-mobile="true"] :global(.os-mobile-window) { position: absolute; inset: 0; padding: calc(44px + env(safe-area-inset-top)) 0 calc(44px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; background: var(--win); overflow: hidden; pointer-events: auto; }
+.root[data-mobile="true"] :global(.os-mobile-card[hidden] .os-mobile-window) { pointer-events: none; }
+.root[data-mobile="true"] :global(.os-mobile-card[data-on] .os-mobile-window) { box-shadow: 0 10px 44px #00000073; }
+/* The home bar of an app that is moving. At rest it is the one of the shell, in the same place. */
+.root[data-mobile="true"] :global(.os-mobile-card[data-on] .os-mobile-window)::after { content: ""; position: absolute; left: calc(50% - 55px); bottom: calc(19.5px + env(safe-area-inset-bottom)); width: 110px; height: 5px; border-radius: 10px; background: var(--fg); opacity: var(--bar, 0); }
+.root[data-mobile="true"] :global(.os-mobile-glyph) { position: absolute; inset: 0; margin: auto; width: fit-content; height: fit-content; line-height: 0; opacity: 0; }
+/* The card is scaled down, so its name and buttons are scaled up by as much. */
+.root[data-mobile="true"] :global(.os-mobile-label) { position: absolute; left: 0; bottom: 100%; width: calc(100% * var(--card, 1)); height: 44px; padding: 0 8px 0 22px; display: flex; align-items: center; gap: 8px; transform: scale(calc(1 / var(--card, 1))); transform-origin: left bottom; color: #fff; font-size: 15px; opacity: var(--label, 0); }
+.root[data-mobile="true"] :global(.os-mobile-label strong) { font-weight: 600; opacity: var(--name, 0); }
+.root[data-mobile="true"] :global(.os-mobile-cover) { position: absolute; inset: calc(-44px / var(--card, 1)) 0 0; border-radius: 40px; touch-action: none; pointer-events: auto; }
+.root[data-mobile="true"] :global(.os-mobile-cover:focus-visible) { outline: 4px solid var(--accent); }
+/* Cards are thrown out by hand, as on iOS. This is for keyboards and screen readers. */
+.root[data-mobile="true"] :global(.os-mobile-close) { position: absolute; left: 14px; top: 14px; width: 44px; height: 44px; display: grid; place-items: center; transform: scale(calc(1 / var(--card, 1))); transform-origin: left top; border-radius: 50%; background: #000c; color: #fff; font-size: 20px; opacity: 0; pointer-events: none; }
+.root[data-mobile="true"] :global(.os-mobile-close:focus-visible) { opacity: 1; outline: 3px solid var(--accent); }
 .root[data-mobile="true"] :global(.os-mobile-navigation) { display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 0 10px; background: var(--win); border-bottom: 1px solid var(--line); gap: 8px; }
 .root[data-mobile="true"] :global(.os-mobile-navigation button) { color: #0a84ff; min-width: 44px; min-height: 44px; font-size: 16px; }
 .root[data-mobile="true"] :global(.os-mobile-navigation strong) { font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .root[data-mobile="true"] :global(.os-mobile-toolbar) { flex-shrink: 0; background: var(--header); padding: 4px; overflow-x: auto; }
 .root[data-mobile="true"] :global(.os-mobile-toolbar > div) { min-width: max-content; }
 .root[data-mobile="true"] :global(.os-mobile-toolbar button) { min-height: 44px; }
-.root[data-mobile="true"] :global(.os-mobile-content) { flex: 1; min-height: 0; overflow: auto; }
+.root[data-mobile="true"] :global(.os-mobile-content) { flex: 1; min-height: 0; overflow: auto; background: var(--view); }
 .root[data-mobile="true"] :global(input), .root[data-mobile="true"] :global(textarea), .root[data-mobile="true"] :global(select) { font-size: 16px !important; }
 .root[data-mobile="true"] :global(.os-mobile-content > div > aside) { width: 100%; max-height: 130px; flex-shrink: 0; display: flex; flex-wrap: wrap; overflow: auto; border-right: 0; border-bottom: 1px solid var(--line); }
 .root[data-mobile="true"] :global([data-mobile-app="files"] .os-mobile-content > div), .root[data-mobile="true"] :global([data-mobile-app="settings"] .os-mobile-content > div), .root[data-mobile="true"] :global([data-mobile-app="chess"] .os-mobile-content > div) { flex-direction: column; }

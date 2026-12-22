@@ -16,6 +16,8 @@ import { DOCK_W, TOPBAR_H } from "./constants";
 import { useMobile } from "./mobile";
 import { useT } from "./i18n";
 import styles from "./os.module.css";
+import AppCard from "./shell/AppCard";
+import { stage } from "./shell/mobileStage";
 import { APP_META, tileRect, useWm } from "./store/wm";
 import type { Rect, WinState } from "./types";
 
@@ -212,11 +214,11 @@ export default function Window({
 
   if (mobile) return (
     <Ctx.Provider value={{ win, active, slot }}>
-      <section role="dialog" aria-label={title} data-mobile-app={win.app} className="os-mobile-window" hidden={!active || win.minimized}>
-        <div className="os-mobile-navigation"><button onClick={() => useWm.setState({ focusedId: null })}>‹ {t("home")}</button><strong>{t(`app.${win.app}`)}</strong><button aria-label={t("close")} onClick={() => wm.getState().close(win.id)}>×</button></div>
+      <AppCard win={win} active={active} title={title}>
+        <div className="os-mobile-navigation"><button onClick={() => stage?.goHome()}>‹ {t("home")}</button><strong>{t(`app.${win.app}`)}</strong><button aria-label={t("close")} onClick={() => wm.getState().close(win.id)}>×</button></div>
         {customHeader && <header className="os-mobile-toolbar"><div ref={setSlot} className="flex min-w-0 flex-1 items-center gap-1.5" /></header>}
         <div className="os-mobile-content">{children}</div>
-      </section>
+      </AppCard>
     </Ctx.Provider>
   );
   if (win.minimized) return null;

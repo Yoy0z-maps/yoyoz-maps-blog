@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   MdBatteryFull,
   MdWifi,
@@ -13,6 +13,7 @@ import {
   MdPowerSettingsNew,
 } from "react-icons/md";
 import { useRouter } from "next/navigation";
+import { mountStage, stage, swipeHandlers } from "./mobileStage";
 import { useSwipe } from "./useSwipe";
 import { AppIcon, StoreAppIcon } from "../icons";
 import { useLang, useT } from "../i18n";
@@ -21,7 +22,7 @@ import { APP_META, useWm } from "../store/wm";
 import { useUi } from "../store/ui";
 import { useSettings } from "../store/settings";
 import { STORE_APPS, storeHref, useDevice } from "../storeApps";
-import type { AppId, WinState } from "../types";
+import type { AppId } from "../types";
 import styles from "./MobileShell.module.css";
 
 /** A built-in app, or `store:<slug>` for one of my published apps. */
@@ -71,6 +72,10 @@ export default function MobileShell() {
   const [page, setPage] = useState(0);
   const [pageHeight, setPageHeight] = useState(400);
   const pager = useRef<HTMLDivElement>(null);
+  const homeRef = useRef<HTMLElement>(null);
+  const scrim = useRef<HTMLDivElement>(null);
+  const statusRef = useRef<HTMLDivElement>(null);
+  const bottom = useRef<HTMLElement>(null);
   const [query, setQuery] = useState("");
   const [now, setNow] = useState<Date | null>(null);
   useEffect(() => {
@@ -90,18 +95,14 @@ export default function MobileShell() {
     setPanel(true);
     useUi.getState().setOverview(null);
   });
-  const indicatorSwipe = useSwipe(
-    "up",
-    () => {
-      setPanel(false);
-      useUi.getState().setOverview("windows");
-    },
-    40,
-  );
+  const panelSwipe = useSwipe("up", () => setPanel(false), 24);
+  const covered = Boolean(active || overview);
+  useLayoutEffect(() => {
+    if (homeRef.current) homeRef.current.inert = covered;
+  }, [covered]);
   useEffect(() => {
+    // Behind an app the size may only be off because of its keyboard.
     if (active || !pager.current) return;
-    setPage(0);
-    pager.current.scrollLeft = 0;
     const observer = new ResizeObserver(([entry]) =>
       setPageHeight(entry.contentRect.height),
     );
@@ -138,11 +139,22 @@ export default function MobileShell() {
     setPage(0);
     if (pager.current) pager.current.scrollLeft = 0;
   }, [query, firstSize, otherSize]);
-  const home = () => {
-    useWm.setState({ focusedId: null });
-    useUi.getState().setOverview(null);
-    setPanel(false);
+  const firstPage = useRef(() => {});
+  firstPage.current = () => {
+    homeRef.current?.querySelector("input")?.blur();
+    setQuery("");
+    goPage(0);
   };
+  useEffect(() => {
+    if (!homeRef.current || !scrim.current || !statusRef.current || !bottom.current) return;
+    return mountStage({
+      home: homeRef.current,
+      scrim: scrim.current,
+      top: statusRef.current,
+      bottom: bottom.current,
+      onHome: () => firstPage.current(),
+    });
+  }, []);
   const open = (app: AppId) => {
     const existing = [...wins]
       .reverse()
@@ -173,6 +185,7 @@ export default function MobileShell() {
     <button
       key={app}
       className={styles.app}
+      data-icon={app}
       onClick={() => open(app)}
       disabled={launching.includes(app)}
       aria-label={t(`app.${app}`)}
@@ -183,7 +196,7 @@ export default function MobileShell() {
   );
   return (
     <>
-      <div className={`${styles.status} ${active ? styles.inApp : ""}`}>
+      <div ref={statusRef} className={`${styles.status} ${active ? styles.inApp : ""}`}>
         <span>{clock}</span>
         <span className={styles.island} aria-hidden />
         <button
@@ -200,177 +213,157 @@ export default function MobileShell() {
           <MdBatteryFull />
         </button>
       </div>
-      {!active && (
-        <main className={styles.home}>
-          <label className={styles.search}>
-            <MdSearch />
-            <input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={label("앱 검색", "Search apps", "搜索应用")}
-            />
-          </label>
-          <div
-            ref={pager}
-            className={styles.pager}
-            onScroll={(event) =>
-              setPage(
-                Math.round(
-                  event.currentTarget.scrollLeft /
-                    event.currentTarget.clientWidth,
-                ),
-              )
-            }
-          >
-            {pages.map((apps, index) => (
-              <section
-                key={index}
-                className={styles.page}
-                aria-label={label(
-                  `홈 화면 ${index + 1}`,
-                  `Home screen ${index + 1}`,
-                  `主屏幕 ${index + 1}`,
-                )}
-                aria-hidden={index !== page}
-                ref={element => { if (element) element.inert = index !== page; }}
-              >
-                {index === 0 && showWidgets && (
-                  <>
-                    {" "}
-                    <div className={styles.widgets}>
-                      <div className={styles.calendar}>
-                        <span>
-                          {now?.toLocaleDateString(locale, { weekday: "long" })}
-                        </span>
-                        <strong>{now?.getDate()}</strong>
-                        <small>
-                          {now?.toLocaleDateString(locale, {
-                            month: "long",
-                            year: "numeric",
-                          })}
-                        </small>
-                      </div>
-                      <button
-                        className={styles.welcome}
-                        onClick={() => open("guestbook")}
-                      >
-                        <span>Yoy0z OS</span>
-                        <strong>
-                          {label("반가워요!", "Hello there!", "你好！")}
-                        </strong>
-                        <small>
-                          {label(
-                            "방명록에 인사를 남겨주세요",
-                            "Leave a hello in the guestbook",
-                            "在留言簿打个招呼",
-                          )}
-                        </small>
-                      </button>
+      <main ref={homeRef} className={styles.home}>
+        <label className={styles.search}>
+          <MdSearch />
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={label("앱 검색", "Search apps", "搜索应用")}
+          />
+        </label>
+        <div
+          ref={pager}
+          className={styles.pager}
+          onScroll={(event) =>
+            setPage(
+              Math.round(
+                event.currentTarget.scrollLeft /
+                  event.currentTarget.clientWidth,
+              ),
+            )
+          }
+        >
+          {pages.map((apps, index) => (
+            <section
+              key={index}
+              className={styles.page}
+              aria-label={label(
+                `홈 화면 ${index + 1}`,
+                `Home screen ${index + 1}`,
+                `主屏幕 ${index + 1}`,
+              )}
+              aria-hidden={index !== page}
+              ref={element => { if (element) element.inert = index !== page; }}
+            >
+              {index === 0 && showWidgets && (
+                <>
+                  {" "}
+                  <div className={styles.widgets}>
+                    <div className={styles.calendar}>
+                      <span>
+                        {now?.toLocaleDateString(locale, { weekday: "long" })}
+                      </span>
+                      <strong>{now?.getDate()}</strong>
+                      <small>
+                        {now?.toLocaleDateString(locale, {
+                          month: "long",
+                          year: "numeric",
+                        })}
+                      </small>
                     </div>
-                  </>
-                )}
-                <div className={styles.grid}>
-                  {apps.map(homeIcon)}
-                </div>
-                {!matches.length && (
-                  <p className={styles.empty}>
-                    {label(
-                      "검색 결과가 없습니다",
-                      "No apps found",
-                      "未找到应用",
-                    )}
-                  </p>
-                )}
-              </section>
-            ))}
-          </div>
-          <div
-            className={styles.pageDots}
-            aria-label={label("홈 화면 페이지", "Home pages", "主屏幕页面")}
-          >
-            {pages.map((_, index) => (
-              <button
-                key={index}
-                aria-label={label(
-                  `${index + 1}페이지`,
-                  `Page ${index + 1}`,
-                  `第${index + 1}页`,
-                )}
-                aria-current={page === index ? "page" : undefined}
-                onClick={() => goPage(index)}
-              >
-                <span />
-              </button>
-            ))}
-          </div>
-          <div className={styles.dock}>
-            {PINNED.map((app) => icon(app, true))}
-          </div>
-        </main>
-      )}
-      <nav className={`${styles.bottom} ${active ? styles.inApp : ""}`}>
+                    <button
+                      className={styles.welcome}
+                      onClick={() => open("guestbook")}
+                    >
+                      <span>Yoy0z OS</span>
+                      <strong>
+                        {label("반가워요!", "Hello there!", "你好！")}
+                      </strong>
+                      <small>
+                        {label(
+                          "방명록에 인사를 남겨주세요",
+                          "Leave a hello in the guestbook",
+                          "在留言簿打个招呼",
+                        )}
+                      </small>
+                    </button>
+                  </div>
+                </>
+              )}
+              <div className={styles.grid}>
+                {apps.map(homeIcon)}
+              </div>
+              {!matches.length && (
+                <p className={styles.empty}>
+                  {label(
+                    "검색 결과가 없습니다",
+                    "No apps found",
+                    "未找到应用",
+                  )}
+                </p>
+              )}
+            </section>
+          ))}
+        </div>
+        <div
+          className={styles.pageDots}
+          aria-label={label("홈 화면 페이지", "Home pages", "主屏幕页面")}
+        >
+          {pages.map((_, index) => (
+            <button
+              key={index}
+              aria-label={label(
+                `${index + 1}페이지`,
+                `Page ${index + 1}`,
+                `第${index + 1}页`,
+              )}
+              aria-current={page === index ? "page" : undefined}
+              onClick={() => goPage(index)}
+            >
+              <span />
+            </button>
+          ))}
+        </div>
+        <div className={styles.dock}>
+          {PINNED.map((app) => icon(app, true))}
+        </div>
+      </main>
+      <div
+        ref={scrim}
+        className={styles.scrim}
+        {...swipeHandlers}
+        onClick={(e) => stage?.clickBackdrop(e)}
+      />
+      <nav ref={bottom} className={`${styles.bottom} ${active ? styles.inApp : ""}`}>
         <button
-          {...indicatorSwipe.handlers}
+          {...(panel ? panelSwipe.handlers : swipeHandlers)}
           className={styles.homeButton}
           aria-label={label(
-            "홈 · 위로 밀어 앱 전환",
-            "Home · swipe up for running apps",
-            "主屏幕 · 上滑切换应用",
+            "홈으로 · 위쪽 화살표는 앱 전환, 좌우 화살표는 이전·다음 앱",
+            "Home · arrow up for running apps, left and right for the previous and next app",
+            "主屏幕 · 上箭头切换应用，左右箭头切换到上一个或下一个应用",
           )}
-          onClick={home}
+          onClick={(e) => (panel ? setPanel(false) : stage?.clickBar(e))}
           onKeyDown={(event) => {
             if (event.key === "ArrowUp") {
-              event.preventDefault();
-              setPanel(false);
-              useUi.getState().setOverview("windows");
-            }
+              stage?.openSwitcher();
+              // Go on with the keyboard from the card in the middle.
+              requestAnimationFrame(() => stage?.focusCard());
+            } else if (event.key === "ArrowLeft") stage?.step(-1);
+            else if (event.key === "ArrowRight") stage?.step(1);
+            else return;
+            event.preventDefault();
+            setPanel(false);
           }}
         >
-          <span
-            style={{
-              transform: `translateY(-${Math.min(indicatorSwipe.distance, 24)}px)`,
-            }}
-          />
+          <span />
         </button>
       </nav>
       {overview && (
-        <section
-          className={styles.switcher}
-          aria-label={label("실행 중인 앱", "Running apps", "运行中的应用")}
-        >
-          <header>
-            <h2>{label("실행 중인 앱", "Running apps", "运行中的应用")}</h2>
-            <button
-              aria-label={t("close")}
-              onClick={() => useUi.getState().setOverview(null)}
-            >
-              <MdClose />
-            </button>
-          </header>
-          <p className={styles.gestureHint}>
-            {label(
-              "앱을 위로 밀어 종료",
-              "Swipe an app up to close",
-              "上滑应用以关闭",
-            )}
-          </p>
-          <div className={styles.cards}>
-            {wins
-              .filter((w) => w.anim !== "close")
-              .map((w) => (
-                <RunningCard key={w.id} win={w} />
-              ))}
-          </div>
-          {!wins.length && (
-            <p className={styles.empty}>
-              {label(
+        <p className={wins.length ? styles.switcherHint : styles.switcherEmpty}>
+          {wins.length
+            ? label(
+                "앱을 위로 밀어 종료",
+                "Swipe an app up to close",
+                "上滑应用以关闭",
+              )
+            : label(
                 "열려 있는 앱이 없습니다",
                 "No open apps",
                 "没有打开的应用",
               )}
-            </p>
-          )}
-        </section>
+        </p>
       )}
       {panel && (
         <section className={styles.control}>
@@ -525,36 +518,6 @@ export default function MobileShell() {
         </div>
       )}
     </>
-  );
-}
-
-function RunningCard({ win }: { win: WinState }) {
-  const t = useT();
-  const swipe = useSwipe("up", () => useWm.getState().close(win.id), 90);
-  return (
-    <article
-      {...swipe.handlers}
-      style={{
-        transform: `translateY(-${swipe.distance}px)`,
-        opacity: Math.max(0.25, 1 - swipe.distance / 400),
-      }}
-    >
-      <button
-        className={styles.cardOpen}
-        onClick={() => useWm.getState().focus(win.id)}
-      >
-        <AppIcon app={win.app} size={80} />
-        <strong>{t(`app.${win.app}`)}</strong>
-        <small>{win.title}</small>
-      </button>
-      <button
-        className={styles.cardClose}
-        aria-label={`${t(`app.${win.app}`)} ${t("close")}`}
-        onClick={() => useWm.getState().close(win.id)}
-      >
-        <MdClose />
-      </button>
-    </article>
   );
 }
 
