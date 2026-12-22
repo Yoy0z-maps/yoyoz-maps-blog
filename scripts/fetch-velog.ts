@@ -12,7 +12,7 @@ import * as cheerio from "cheerio";
 import Parser from "rss-parser";
 import { z } from "zod";
 
-const VELOG_RSS_URL = "https://v2.velog.io/rss/yoy0z-maps";
+const VELOG_RSS_URL = "https://v3.velog.io/rss/@yoy0z-maps";
 const POST_LIMIT = 5;
 
 const TagSchema = z.enum(TAG_CANDIDATES);
