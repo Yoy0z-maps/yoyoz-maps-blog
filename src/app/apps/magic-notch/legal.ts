@@ -1,6 +1,6 @@
 import type { LegalDocument } from "@/components/apps/LegalSections";
 
-// Describes release 1.0.0 and its plugins (capture, windowsnap, compress, menubartidy, magic).
+// Describes release 1.1.0 and its plugins (capture, windowsnap, compress, menubartidy 1.1.0, magic).
 // Plugins are released separately from the app: update this when either one adds a network request,
 // a permission or stored data.
 export const privacyPolicy: LegalDocument = {
@@ -19,13 +19,13 @@ export const privacyPolicy: LegalDocument = {
     {
       title: "2. Mac 안에 저장되는 데이터",
       paragraphs: [
-        "아래 데이터는 기능 제공을 위해 이용자의 Mac에만 저장되며, 개발자는 볼 수 없습니다.",
+        "아래 데이터는 기능 제공을 위해 이용자의 Mac에만 저장되며, 개발자는 볼 수 없습니다. 재생 중인 곡의 정보와 앨범 아트는 macOS의 지금 재생 중에서 읽어 노치에 보여 주기만 하고 저장하지 않습니다.",
       ],
       bullets: [
         "클립보드 기록: 복사한 텍스트·이미지·파일 정보와 이미지에서 인식한 글자. AES-256-GCM으로 암호화해 저장하고, 암호화 키는 macOS 키체인에 보관합니다.",
         "파일 트레이: 올려 둔 파일의 위치. 파일 자체를 복사하거나 옮기지 않습니다.",
         "캡처와 화면 녹화(캡처 플러그인): 이용자가 지정한 폴더에 일반 파일로 저장합니다. 기본 폴더는 데스크탑입니다. 캡처한 이미지는 기본 설정에서 클립보드에도 복사되므로 클립보드 기록에 남을 수 있습니다.",
-        "설정: 화면 모양, 단축키, 제외한 앱, 매직 플러그인에 등록한 iPhone 등 앱과 플러그인의 설정값",
+        "설정: 화면 모양, 단축키, 제외한 앱, 메뉴 막대 정리에서 고른 숨길 앱, 매직 플러그인에 등록한 iPhone 등 앱과 플러그인의 설정값",
       ],
     },
     {
@@ -40,8 +40,8 @@ export const privacyPolicy: LegalDocument = {
         "각 권한은 해당 기능에만 사용하며, 시스템 설정에서 언제든지 철회할 수 있습니다. 화면 기록, 마이크, 카메라, 블루투스는 플러그인에서만 사용합니다.",
       ],
       bullets: [
-        "손쉬운 사용: 앞에 있는 앱에 붙여넣기, 볼륨·밝기를 노치에 표시, 창 정렬, 캡처의 자동 스크롤과 녹화 중 키 입력 표시. 키 입력 표시는 기본으로 꺼져 있으며, 켜면 누른 키가 녹화 영상에 담깁니다.",
-        "자동화: Music·Spotify의 재생 정보와 앨범 아트 읽기, 재생 조작, 매직의 창 배치",
+        "손쉬운 사용: 앞에 있는 앱에 붙여넣기, 볼륨·밝기를 노치에 표시, 창 정렬, 메뉴 막대 정리의 아이콘 위치 읽기(macOS 27), 캡처의 자동 스크롤과 녹화 중 키 입력 표시. 키 입력 표시는 기본으로 꺼져 있으며, 켜면 누른 키가 녹화 영상에 담깁니다.",
+        "자동화: 매직의 창 배치. macOS의 지금 재생 중을 읽을 수 없을 때만 Music·Spotify의 재생 정보와 앨범 아트 읽기, 재생 조작",
         "화면 기록: 캡처 플러그인의 화면 캡처와 녹화, 글자 인식, 색상 추출. 글자 인식은 Mac 안에서 처리합니다.",
         "마이크: 화면 녹화에 마이크 소리 넣기(캡처), 박수 감지를 위한 소리 크기 확인(매직). 박수 감지는 소리를 녹음하거나 저장하지 않습니다.",
         "카메라: 화면 녹화에 웹캠 화면 넣기(캡처), 손 제스처를 위한 손 위치 확인(매직). 손 제스처는 영상을 저장하지 않습니다.",
@@ -55,7 +55,7 @@ export const privacyPolicy: LegalDocument = {
       ],
       bullets: [
         "GitHub: 하루 한 번 새 버전과 플러그인 목록 확인, 플러그인 스토어의 스크린샷 표시, 플러그인과 업데이트 내려받기. 앱의 자동 확인은 설정 → 정보에서, 플러그인 업데이트의 자동 내려받기는 설정 → 플러그인에서 끌 수 있습니다. 플러그인 목록은 자동 내려받기를 꺼도 확인합니다.",
-        "Spotify: Spotify로 음악을 재생할 때 앨범 아트 내려받기. 앨범 아트를 찾기 위해 재생 중인 곡의 ID를 보낼 수 있습니다.",
+        "Spotify: macOS의 지금 재생 중을 읽을 수 없어 Spotify에서 직접 재생 정보를 읽을 때만 앨범 아트 내려받기. 앨범 아트를 찾기 위해 재생 중인 곡의 ID를 보낼 수 있습니다.",
       ],
       links: [
         {
@@ -71,13 +71,14 @@ export const privacyPolicy: LegalDocument = {
     {
       title: "6. 데이터 삭제",
       paragraphs: [
-        "앱을 휴지통으로 옮겨도 저장된 데이터는 Mac에 남습니다. 모두 지우려면 앱을 종료한 뒤 아래 항목을 삭제해 주세요. 캡처와 녹화 파일은 저장한 폴더에서 직접 지워 주세요.",
+        "앱을 휴지통으로 옮겨도 저장된 데이터는 Mac에 남습니다. 모두 지우려면 앱을 종료한 뒤 아래 항목을 삭제해 주세요. GitHub README의 삭제 항목에 있는 명령을 터미널에서 실행하면 한 번에 지워집니다. 캡처와 녹화 파일은 저장한 폴더에서 직접 지워 주세요.",
       ],
       bullets: [
         "~/Library/Application Support/MagicNotch 폴더: 클립보드 기록, 파일 트레이, 설치한 플러그인",
         "앱과 플러그인 설정: 터미널에서 defaults delete app.magicnotch.MagicNotch 실행",
         "키체인 접근의 “Magic Notch 클립보드 암호화 키” 항목",
-        "~/Library/Caches와 ~/Library/HTTPStorages에서 이름이 app.magicnotch.MagicNotch로 시작하는 항목: 외부 서버에 연결할 때 macOS가 보관한 임시 파일과 쿠키",
+        "권한 기록: 터미널에서 tccutil reset All app.magicnotch.MagicNotch 실행",
+        "~/Library/Caches, ~/Library/HTTPStorages, ~/Library/WebKit에서 이름이 app.magicnotch.MagicNotch로 시작하는 항목: 외부 서버에 연결할 때 macOS가 보관한 임시 파일과 쿠키",
       ],
     },
     {
