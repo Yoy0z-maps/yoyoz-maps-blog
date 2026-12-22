@@ -9,9 +9,16 @@ export type AppInfo = {
   icon: string;
   storeUrl: string | null;
   playStoreUrl?: string;
+  /** Direct download of a Mac app that is not on the App Store. Its screenshots are landscape. */
+  macUrl?: string;
+  /** Shown under the download buttons in place of the iPhone / Android line. */
+  requirements?: string;
+  repoUrl?: string;
   screens: string[];
   screenLabels: string[];
   features: string[][];
+  /** Add-ons that are installed separately, inside the app. The pictures are 8:5. */
+  plugins?: { name: string; description: string; image: string }[];
   faqs: string[][];
   privacy: string | null;
   terms?: string | null;
@@ -206,6 +213,117 @@ export const apps: AppInfo[] = [
       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/0a/d7/41/0ad7411d-0bae-4683-cb1b-31ec5182ffa2/6.5_U00286_U0029-kr.png/320x480bb.jpg",
       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/bc/15/36/bc153606-5ff1-22c3-0630-fdbc883fd150/6.5_U00287_U0029-kr.png/320x480bb.jpg",
       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e6/b9/97/e6b99732-c3a7-7b26-9c0e-26d278cd6d0b/6.5_U00288_U0029-kr.png/320x480bb.jpg",
+    ],
+  },
+  {
+    slug: "magic-notch",
+    name: "Magic Notch",
+    eyebrow: "YOUR NOTCH, AT WORK",
+    headline: "맥북 노치를,\n가장 가까운 작업 공간으로.",
+    description:
+      "늘 보던 노치에 마우스를 올리면 음악, 클립보드 기록, 파일 트레이가 바로 펼쳐집니다. 창 정렬, 화면 캡처, Windows 호환 압축은 필요한 것만 플러그인으로 더하세요. 무료 오픈 소스 Mac 앱입니다.",
+    accent: "#7040d8",
+    soft: "#f0eaff",
+    features: [
+      [
+        "복사한 것을 다시 찾기",
+        "⇧⌘V로 클립보드 기록을 열고, 이미지 속 글자까지 검색하세요. 고정과 태그로 정리하고 ⌘1–⌘9로 바로 붙여넣을 수 있어요. 기록은 Mac 안에 암호화해 저장합니다.",
+      ],
+      [
+        "음악과 상태를 한눈에",
+        "Music과 Spotify의 재생 정보를 노치에서 보고 조작하세요. 볼륨과 밝기, AirPods 배터리, Wi-Fi 변화도 노치 옆에 잠깐 나타납니다.",
+      ],
+      [
+        "파일은 잠시 노치에",
+        "파일을 노치에 끌어다 놓았다가 필요한 앱으로 옮기세요. 노치가 없는 외장 모니터에서는 다이내믹 아일랜드 모양으로 쓸 수 있어요.",
+      ],
+    ],
+    plugins: [
+      {
+        name: "캡처",
+        description:
+          "영역·창·전체 화면은 물론 스크롤되는 긴 페이지까지 찍고, 화살표·번호·흐리게로 바로 편집하세요. 소리와 웹캠을 담는 화면 녹화, 글자 인식(OCR), 색상 추출도 됩니다.",
+        image: "/assets/apps/magic-notch/plugin-capture.jpg",
+      },
+      {
+        name: "창 정렬",
+        description:
+          "창을 화면 가장자리나 모서리로 끌면 절반, 4분의 1 크기로 맞춰집니다. ⌃⌥ + 화살표 같은 단축키로 나란히 놓고, 최대화하거나 다른 디스플레이로 보낼 수도 있어요.",
+        image: "/assets/apps/magic-notch/plugin-window-snap.jpg",
+      },
+      {
+        name: "압축",
+        description:
+          "Windows에서도 이름이 깨지지 않는 zip을 만들고, Windows에서 받은 zip의 한글 이름도 제대로 풉니다. 이미 깨진 이름도 되돌려요.",
+        image: "/assets/apps/magic-notch/plugin-compress.jpg",
+      },
+      {
+        name: "메뉴 막대 정리",
+        description:
+          "잘 안 쓰는 메뉴 막대 아이콘을 화살표 하나로 숨기고 다시 꺼내세요. 정해 둔 시간이 지나면 자동으로 다시 숨깁니다.",
+        image: "/assets/apps/magic-notch/plugin-menu-bar-tidy.jpg",
+      },
+      {
+        name: "매직",
+        description:
+          "박수를 두 번 치거나 iPhone을 가까이 가져오면 앱 창이 정해 둔 자리에 놓입니다. 충전기를 연결할 때 나는 소리도 고를 수 있어요.",
+        image: "/assets/apps/magic-notch/plugin-magic.jpg",
+      },
+    ],
+    faqs: [
+      [
+        "어떤 Mac에서 사용할 수 있나요?",
+        "macOS 26 Tahoe 이상과 Apple Silicon Mac이 필요합니다. 노치가 있는 맥북에 맞춰 만들었고, 노치가 없는 화면에서는 다이내믹 아일랜드 모양으로 나옵니다.",
+      ],
+      [
+        "어떻게 설치하나요?",
+        "내려받은 DMG를 열고 Magic Notch를 응용 프로그램 폴더로 끌어 놓은 뒤 실행하세요. Dock이 아니라 메뉴 막대의 마법봉 아이콘에서 실행되고, 처음 켜면 직접 해 보며 배우는 안내가 나옵니다. Developer ID로 서명하고 Apple 공증을 받은 앱입니다.",
+      ],
+      [
+        "플러그인은 어떻게 설치하나요?",
+        "메뉴 막대 아이콘의 플러그인 스토어…에서 소개와 스크린샷을 보고 확장 프로그램 설치를 누르세요. 앱을 업데이트하지 않아도 바로 설치되고, Magic Notch 개발자가 서명한 플러그인만 설치됩니다. 끄거나 제거할 때는 설정 → 플러그인을 이용하세요.",
+      ],
+      [
+        "어떤 권한이 필요한가요?",
+        "붙여넣기와 볼륨·밝기 표시에는 손쉬운 사용 권한을, Music·Spotify 재생 정보에는 자동화 권한을 사용합니다. 화면 기록, 마이크, 카메라, 블루투스는 설치한 플러그인에서 그 기능을 쓸 때만 요청합니다. 손쉬운 사용을 허용하지 않아도 클립보드 항목을 고르면 복사되므로 직접 ⌘V로 붙여넣을 수 있습니다.",
+      ],
+      [
+        "예전 버전에서 업데이트하려면 어떻게 하나요?",
+        "0.3.0은 메뉴 막대 아이콘의 업데이트 확인…으로 바로 업데이트할 수 있습니다. 0.1.0이나 0.2.0은 앱을 종료하고 새 DMG의 앱으로 한 번 바꿔 넣어 주세요. 설정과 기록은 그대로 남고, 매직 기능을 쓰고 있었다면 매직 플러그인이 자동으로 설치됩니다.",
+      ],
+      [
+        "플러그인을 설치한 뒤 문제가 생겼어요.",
+        "⌥ 키를 누른 채 Magic Notch를 실행하면 플러그인 없이 시작합니다. 설정 → 플러그인에서 문제가 되는 플러그인을 끄거나 제거한 뒤 다시 실행해 보세요.",
+      ],
+      [
+        "복사한 비밀번호도 저장되나요?",
+        "비밀번호 관리자가 숨김으로 표시한 항목과 API 키·개인 키로 보이는 내용은 기본 설정에서 저장하지 않습니다. 다만 일반 텍스트로 복사한 비밀번호는 구분하지 못할 수 있으니, 설정에서 앱을 제외하거나 메뉴 막대에서 기록을 일시정지하세요.",
+      ],
+      [
+        "앱과 데이터를 모두 지우고 싶어요.",
+        "메뉴 막대에서 Magic Notch를 종료하고 앱을 휴지통으로 옮기세요. 데이터까지 지우려면 ~/Library/Application Support/MagicNotch 폴더를 삭제하고, 터미널에서 defaults delete app.magicnotch.MagicNotch를 실행한 뒤, 키체인 접근에서 Magic Notch 클립보드 암호화 키를 삭제하세요. 설치한 플러그인은 함께 지워지지만, 캡처한 파일은 저장한 폴더에 그대로 남습니다.",
+      ],
+    ],
+    privacy: "/apps/magic-notch/privacy",
+    screenLabels: [
+      "홈",
+      "클립보드 기록",
+      "노치 옆 상태 표시",
+      "다이내믹 아일랜드와 파일 트레이",
+      "음악만 보기",
+    ],
+    icon: "/assets/apps/magic-notch/icon.png",
+    storeUrl: null,
+    macUrl:
+      "https://github.com/Yoy0z-maps/MagicNotch/releases/latest/download/MagicNotch.dmg",
+    repoUrl: "https://github.com/Yoy0z-maps/MagicNotch",
+    requirements: "macOS 26 이상 · Apple Silicon Mac 전용 · 무료",
+    screens: [
+      "/assets/apps/magic-notch/home.jpg",
+      "/assets/apps/magic-notch/clipboard.jpg",
+      "/assets/apps/magic-notch/activities.jpg",
+      "/assets/apps/magic-notch/island-tray.jpg",
+      "/assets/apps/magic-notch/music-only.jpg",
     ],
   },
 ];

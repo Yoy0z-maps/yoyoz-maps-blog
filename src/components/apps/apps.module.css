@@ -247,15 +247,34 @@
   font-size: 14px;
   font-weight: 600;
 }
-.featureGrid h3 {
+.featureGrid h3,
+.pluginGrid h3 {
   font-size: 22px;
   font-weight: 700;
   margin: 15px 0 12px;
   letter-spacing: -0.5px;
 }
-.featureGrid p {
+.featureGrid p,
+.pluginGrid p {
   color: #68716a;
   word-break: keep-all;
+}
+/* Two wide cards, then three narrow ones */
+.pluginGrid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 48px 30px;
+}
+.pluginGrid article {
+  grid-column: span 2;
+}
+.pluginGrid article:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+.pluginGrid img {
+  width: 100%;
+  height: auto;
+  border-radius: 15px;
 }
 .gallery {
   padding: 64px 0;
@@ -302,6 +321,18 @@
 .screenTrack figcaption span {
   color: var(--app-accent);
   margin-right: 10px;
+}
+/* Mac screenshots (9:5). Doubled classes outrank the phone sizes in the media queries below. */
+.heroScreen.landscape {
+  width: 100%;
+  height: auto;
+}
+.screenTrack.landscape figure {
+  flex-basis: min(560px, 84vw);
+}
+.screenTrack.landscape a {
+  height: auto;
+  aspect-ratio: 9 / 5;
 }
 .support {
   padding: 80px 0;
@@ -522,10 +553,19 @@
   .sectionHeading h2 {
     font-size: 28px;
   }
-  .featureGrid h3 {
+  .pluginGrid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .pluginGrid article:nth-child(n) {
+    grid-column: auto;
+  }
+  .featureGrid h3,
+  .pluginGrid h3 {
     font-size: 21px;
   }
-  .featureGrid p {
+  .featureGrid p,
+  .pluginGrid p {
     font-size: 16px;
   }
   .screenTrack figure {

@@ -40,6 +40,12 @@ function Download({ app }: { app: AppInfo }) {
       caption: "GET IT ON",
       Icon: FaGooglePlay,
     },
+    {
+      url: app.macUrl,
+      name: "macOS",
+      caption: "Download for",
+      Icon: FaApple,
+    },
   ].filter((store) => store.url);
 
   return stores.length ? (
@@ -51,7 +57,7 @@ function Download({ app }: { app: AppInfo }) {
           href={url!}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`${app.name} — ${name}에서 다운로드 (새 탭)`}
+          aria-label={`${app.name} — ${name}${url === app.macUrl ? "용" : "에서"} 다운로드 (새 탭)`}
         >
           <Icon size={29} aria-hidden />
           <span>
@@ -134,6 +140,9 @@ export function AppPage({
   app: AppInfo;
   supportOnly?: boolean;
 }) {
+  // Mac screenshots are landscape; phone ones are portrait.
+  const landscape = Boolean(app.macUrl);
+  const [width, height] = landscape ? [1440, 800] : [320, 640];
   return (
     <AppShell app={app}>
       {supportOnly ? (
@@ -175,13 +184,24 @@ export function AppPage({
                 <a href="#features" className={styles.textLink}>
                   더 알아보기 ↓
                 </a>
+                {app.repoUrl && (
+                  <a
+                    href={app.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.textLink}
+                  >
+                    GitHub ↗
+                  </a>
+                )}
               </div>
               <span className={styles.heroNote}>
-                {app.playStoreUrl
-                  ? "iPhone과 Android에서 만나보세요"
-                  : app.storeUrl
-                    ? "iPhone에서 만나보세요"
-                    : "곧 iPhone에서 만나요. 아래에서 앱을 미리 살펴보세요."}
+                {app.requirements ??
+                  (app.playStoreUrl
+                    ? "iPhone과 Android에서 만나보세요"
+                    : app.storeUrl
+                      ? "iPhone에서 만나보세요"
+                      : "곧 iPhone에서 만나요. 아래에서 앱을 미리 살펴보세요.")}
               </span>
             </div>
             <div className={styles.heroVisual}>
@@ -193,9 +213,9 @@ export function AppPage({
                 priority
                 src={app.screens[0]}
                 alt={`${app.name} ${app.screenLabels[0]} 스크린샷`}
-                width={320}
-                height={640}
-                className={styles.heroScreen}
+                width={width}
+                height={height}
+                className={`${styles.heroScreen} ${landscape ? styles.landscape : ""}`}
               />
               <span className={styles.visualFoot}>
                 작은 순간이 쌓이는, 나만의 일상.
@@ -221,18 +241,50 @@ export function AppPage({
               ))}
             </div>
           </section>
+          {app.plugins && (
+            <section
+              className={styles.features}
+              aria-labelledby="plugins-title"
+            >
+              <div className={styles.sectionHeading}>
+                <span className={styles.eyebrow}>ADD ONLY WHAT YOU NEED</span>
+                <h2 id="plugins-title">필요한 기능만, 플러그인으로.</h2>
+                <p>
+                  앱 안의 플러그인 스토어에서 골라 설치하세요. 새 플러그인도 앱
+                  업데이트 없이 바로 쓸 수 있어요.
+                </p>
+              </div>
+              <div className={styles.pluginGrid}>
+                {app.plugins.map(({ name, description, image }) => (
+                  <article key={name}>
+                    <Image
+                      unoptimized
+                      src={image}
+                      alt={`${name} 플러그인 화면`}
+                      width={1200}
+                      height={750}
+                    />
+                    <h3>{name}</h3>
+                    <p>{description}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
           <section className={styles.gallery} aria-labelledby="gallery-title">
             <div className={styles.sectionHeading}>
               <span className={styles.eyebrow}>A CLOSER LOOK</span>
               <h2 id="gallery-title">미리 만나는 {app.name}.</h2>
               <p>
-                {app.storeUrl
+                {app.storeUrl || app.macUrl
                   ? "앱의 주요 화면을 미리 살펴보세요."
                   : "출시를 준비 중인 앱의 미리보기입니다. 실제 출시 화면은 달라질 수 있습니다."}{" "}
                 이미지를 선택하면 크게 볼 수 있어요.
               </p>
             </div>
-            <div className={styles.screenTrack}>
+            <div
+              className={`${styles.screenTrack} ${landscape ? styles.landscape : ""}`}
+            >
               {app.screens.map((src, i) => (
                 <figure key={src}>
                   <a
@@ -245,8 +297,8 @@ export function AppPage({
                       unoptimized
                       src={src}
                       alt={`${app.name} 앱 스크린샷 ${i + 1}`}
-                      width={320}
-                      height={640}
+                      width={width}
+                      height={height}
                       className={styles.galleryScreen}
                     />
                   </a>
