@@ -69,9 +69,11 @@ function Visualizer({ playing, colors }: { playing: boolean; colors: [string, st
     const data = new Uint8Array(64);
     const levels = new Float32Array(40);
     const draw = (time: number) => {
+      raf = requestAnimationFrame(draw);
       const dpr = window.devicePixelRatio || 1;
       const w = canvas.clientWidth;
       const h = canvas.clientHeight;
+      if (!w) return; // Behind another app on mobile.
       if (canvas.width !== w * dpr) {
         canvas.width = w * dpr;
         canvas.height = h * dpr;
@@ -101,7 +103,6 @@ function Visualizer({ playing, colors }: { playing: boolean; colors: [string, st
         g.roundRect(x, h - bh, bw, bh, Math.min(3, bw / 2));
         g.fill();
       }
-      raf = requestAnimationFrame(draw);
     };
     raf = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(raf);
