@@ -3,7 +3,11 @@ import { useSyncExternalStore } from "react";
 import { apps, type AppInfo } from "@/constant/apps";
 
 /** My published apps, shown on the desktop and on the first mobile home screen. */
-const STORE_APP_SLUGS = ["daily-english-sentence", "fine-studio"];
+const STORE_APP_SLUGS = [
+  "daily-english-sentence",
+  "fine-studio",
+  "magic-notch",
+];
 export const STORE_APPS: AppInfo[] = apps.filter((app) =>
   STORE_APP_SLUGS.includes(app.slug),
 );
@@ -24,7 +28,7 @@ const subscribe = () => () => {};
 export const useDevice = () =>
   useSyncExternalStore<Device>(subscribe, detectDevice, () => "desktop");
 
-/** App Store on iOS, Google Play on Android, the app's intro page everywhere else. */
+/** App Store on iOS, Google Play on Android, the app's intro page everywhere else (Mac apps always). */
 export function storeHref(app: AppInfo, device: Device) {
   if (device === "ios" && app.storeUrl) return app.storeUrl;
   if (device === "android" && app.playStoreUrl) return app.playStoreUrl;

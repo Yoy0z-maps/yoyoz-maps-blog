@@ -29,11 +29,11 @@ type HomeItem = AppId | `store:${string}`;
 const storeAppOf = (item: HomeItem) =>
   STORE_APPS.find((app) => `store:${app.slug}` === item);
 
-// My apps take the first home screen; the document and image viewers open the second.
+// My apps come right after the guestbook so they fit the first home screen even on short phones.
 const APPS: HomeItem[] = [
   "guestbook",
-  "files",
   ...STORE_APPS.map((app) => `store:${app.slug}` as const),
+  "files",
   "music",
   "browser",
   "docs",

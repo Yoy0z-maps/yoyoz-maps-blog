@@ -392,6 +392,16 @@ export function buildSystemTree(posts: BlogPost[]): FsNode[] {
     if (app.storeUrl) add(link(`${dir}:appstore`, dir, "App Store", app.storeUrl));
     if (app.playStoreUrl)
       add(link(`${dir}:playstore`, dir, "Google Play", app.playStoreUrl));
+    if (app.macUrl)
+      add(
+        link(
+          `${dir}:download`,
+          dir,
+          l3("Mac용 다운로드", "Download for Mac", "下载 Mac 版"),
+          app.macUrl,
+        ),
+      );
+    if (app.repoUrl) add(link(`${dir}:github`, dir, "GitHub", app.repoUrl));
     if (app.slug === "fine-studio")
       add(
         link(

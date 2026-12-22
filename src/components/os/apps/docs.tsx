@@ -27,6 +27,7 @@ const T = {
   contact: l3("연락처", "Contact", "联系方式"),
   thesis: l3("졸업 논문", "Thesis", "毕业论文"),
   features: l3("주요 기능", "Features", "主要功能"),
+  plugins: l3("플러그인", "Plugins", "插件"),
   faq: l3("자주 묻는 질문", "FAQ", "常见问题"),
   screenshots: l3("스크린샷", "Screenshots", "截图"),
   store: l3("다운로드", "Download", "下载"),
@@ -225,6 +226,12 @@ function appDoc(slug: string, lang: Lang) {
           </LinkButton>
         )}
         {app.playStoreUrl && <LinkButton href={app.playStoreUrl}>Google Play</LinkButton>}
+        {app.macUrl && (
+          <LinkButton href={app.macUrl} primary>
+            macOS
+          </LinkButton>
+        )}
+        {app.repoUrl && <LinkButton href={app.repoUrl}>GitHub</LinkButton>}
         <LinkButton href={`/apps/${app.slug}`}>{pick(T.website, lang)}</LinkButton>
         {app.privacy && <LinkButton href={app.privacy}>{pick(T.privacy, lang)}</LinkButton>}
       </div>
@@ -270,7 +277,23 @@ function appDoc(slug: string, lang: Lang) {
       </div>
     </>
   );
-  return withFooters([page1, page2], app.name);
+  const pluginPage = app.plugins && (
+    <>
+      <H>{pick(T.plugins, lang)}</H>
+      <div className="space-y-4">
+        {app.plugins.map(({ name, description, image }) => (
+          <div key={name} className="flex items-center gap-4">
+            <img src={image} alt="" className="w-[208px] shrink-0 rounded-[10px]" />
+            <div>
+              <p className="font-bold text-[#111]">{name}</p>
+              <p className="text-[12.5px] text-[#555]">{description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </>
+  );
+  return withFooters(pluginPage ? [page1, pluginPage, page2] : [page1, page2], app.name);
 }
 
 function projectDoc(id: string, lang: Lang) {
