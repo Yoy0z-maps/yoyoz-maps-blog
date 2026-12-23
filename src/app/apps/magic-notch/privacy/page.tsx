@@ -13,8 +13,8 @@ export default function PrivacyPage() {
   return (
     <AppPrivacyPage
       app={app}
-      announcedDate="2026-12-22"
-      effectiveDate="2026-12-22"
+      announcedDate="2026-12-23"
+      effectiveDate="2026-12-23"
     >
       <LegalSections document={privacyPolicy} />
       <hr />
