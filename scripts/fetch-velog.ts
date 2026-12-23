@@ -15,6 +15,19 @@ import { z } from "zod";
 const VELOG_RSS_URL = "https://v3.velog.io/rss/@yoy0z-maps";
 const POST_LIMIT = 5;
 
+/**
+ * Velog를 가져오지 못했을 때 대신 쓸, 지금 배포된 사이트의 글 목록.
+ * (Velog가 Vercel 빌드 서버의 요청을 403으로 막는 일이 있어, 그때도 배포가 멈추지 않게 한다.)
+ */
+const FALLBACK_POSTS_URL =
+  process.env.VELOG_FALLBACK_POSTS_URL ??
+  "https://www.yoy0z-maps.com/posts.json";
+
+const OUTPUT_PATH = path.join(process.cwd(), "public", "posts.json");
+
+const USER_AGENT =
+  "Mozilla/5.0 (compatible; YoyozMapsBlog/1.0; +https://yoyoz-maps-blog.vercel.app)";
+
 const TagSchema = z.enum(TAG_CANDIDATES);
 
 /**
@@ -53,8 +66,7 @@ async function fetchOgImage(postUrl: string): Promise<string> {
   try {
     const response = await fetch(postUrl, {
       headers: {
-        "User-Agent":
-          "Mozilla/5.0 (compatible; YoyozMapsBlog/1.0; +https://yoyoz-maps-blog.vercel.app)",
+        "User-Agent": USER_AGENT,
       },
     });
 
@@ -204,7 +216,7 @@ async function main() {
     thumbnail: post.thumbnail,
   }));
 
-  const outputPath = path.join(process.cwd(), "public", "posts.json");
+  const outputPath = OUTPUT_PATH;
 
   await fs.mkdir(path.dirname(outputPath), {
     recursive: true,
@@ -219,13 +231,80 @@ async function main() {
   }
 }
 
-main().catch((error: unknown) => {
-  console.error("Velog 게시글 생성 실패");
+function errorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
 
-  if (error instanceof Error) {
-    console.error(error.message);
-  } else {
-    console.error(error);
+function isPostList(value: unknown): value is BlogPost[] {
+  return (
+    Array.isArray(value) &&
+    value.length > 0 &&
+    value.every(
+      (post) =>
+        typeof post === "object" &&
+        post !== null &&
+        typeof (post as BlogPost).title === "string" &&
+        typeof (post as BlogPost).link === "string",
+    )
+  );
+}
+
+/**
+ * Velog 대신 쓸 글 목록을 준비한다.
+ * 1. 지금 배포된 사이트의 posts.json
+ * 2. 이미 있는 public/posts.json (로컬 빌드)
+ * 둘 다 없으면 false를 돌려준다.
+ */
+async function useFallbackPosts(): Promise<boolean> {
+  try {
+    const response = await fetch(FALLBACK_POSTS_URL, {
+      headers: { "User-Agent": USER_AGENT },
+    });
+
+    if (!response.ok) {
+      throw new Error(`${response.status} ${response.statusText}`);
+    }
+
+    const posts: unknown = await response.json();
+
+    if (!isPostList(posts)) {
+      throw new Error("글 목록 형식이 맞지 않습니다.");
+    }
+
+    await fs.mkdir(path.dirname(OUTPUT_PATH), { recursive: true });
+    await fs.writeFile(OUTPUT_PATH, JSON.stringify(posts, null, 2), "utf-8");
+
+    console.warn(
+      `지금 사이트의 글 목록 ${posts.length}개를 그대로 씁니다: ${FALLBACK_POSTS_URL}`,
+    );
+    return true;
+  } catch (error) {
+    console.warn(
+      `지금 사이트의 글 목록도 가져오지 못했습니다: ${errorMessage(error)}`,
+    );
+  }
+
+  try {
+    const existing: unknown = JSON.parse(await fs.readFile(OUTPUT_PATH, "utf-8"));
+
+    if (isPostList(existing)) {
+      console.warn(`이미 있는 글 목록 ${existing.length}개를 그대로 씁니다.`);
+      return true;
+    }
+  } catch {
+    // 파일이 없거나 읽을 수 없다
+  }
+
+  return false;
+}
+
+main().catch(async (error: unknown) => {
+  console.error("Velog 게시글 생성 실패");
+  console.error(errorMessage(error));
+
+  if (await useFallbackPosts()) {
+    console.warn("새 Velog 글은 다음 배포 때 다시 가져옵니다.");
+    return;
   }
 
   process.exit(1);
