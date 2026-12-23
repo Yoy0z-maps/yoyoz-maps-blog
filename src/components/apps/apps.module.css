@@ -461,6 +461,43 @@
 .supportIntro > p {
   color: #69716b;
 }
+.licenses {
+  border-top: 1px solid #e1e5de;
+  padding: 40px 0 56px;
+  scroll-margin-top: 20px;
+  font-size: 14px;
+  color: #646d66;
+}
+.licenses h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #202321;
+}
+.licenses article {
+  margin-top: 24px;
+}
+.licenses h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #202321;
+  margin-bottom: 6px;
+}
+.licenses a {
+  color: var(--app-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+.licenses pre {
+  margin-top: 18px;
+  padding: 24px;
+  background: #f1f3ef;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 @media (min-width: 1500px) {
   .hero {
     padding-top: 85px;

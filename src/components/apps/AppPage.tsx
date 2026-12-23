@@ -133,6 +133,31 @@ function Support({ app }: { app: AppInfo }) {
   );
 }
 
+function Licenses({ licenses }: { licenses: AppInfo["licenses"] }) {
+  if (!licenses?.length) return null;
+  return (
+    <section
+      id="licenses"
+      className={styles.licenses}
+      aria-labelledby="licenses-title"
+    >
+      <h2 id="licenses-title">Open Source Licenses</h2>
+      {licenses.map(({ name, description, copyright, license, url, text }) => (
+        <article key={name} lang="en">
+          <h3>{name}</h3>
+          <p>{copyright}</p>
+          <p>{license}</p>
+          <p>{description}</p>
+          <a href={url} target="_blank" rel="noopener noreferrer">
+            {url.replace("https://", "")} ↗
+          </a>
+          <pre>{text}</pre>
+        </article>
+      ))}
+    </section>
+  );
+}
+
 export function AppPage({
   app,
   supportOnly = false,
@@ -321,6 +346,7 @@ export function AppPage({
           <Download app={app} />
         </section>
       )}
+      {!supportOnly && <Licenses licenses={app.licenses} />}
     </AppShell>
   );
 }
