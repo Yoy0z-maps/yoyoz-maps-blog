@@ -1,14 +1,14 @@
 import type { LegalDocument } from "@/components/apps/LegalSections";
 
-// Describes release 1.1.0 and its plugins (capture, windowsnap, compress, menubartidy 1.1.0, magic).
+// Describes release 1.2.0 and its plugins (capture 1.0.1, windowsnap, compress, menubartidy 1.1.0, memo, magic).
 // Plugins are released separately from the app: update this when either one adds a network request,
 // a permission or stored data.
 export const privacyPolicy: LegalDocument = {
   title: "개인정보처리방침",
   summary:
     "Magic Notch는 이용자의 개인정보를 수집하지 않습니다. 계정, 광고, 사용 통계 수집이 없으며, 앱과 플러그인이 다루는 데이터는 이용자의 Mac 안에만 저장됩니다.",
-  announcedAt: "2026년 12월 22일",
-  effectiveAt: "2026년 12월 22일",
+  announcedAt: "2026년 12월 23일",
+  effectiveAt: "2026년 12월 23일",
   sections: [
     {
       title: "1. 수집하는 개인정보",
@@ -25,6 +25,7 @@ export const privacyPolicy: LegalDocument = {
         "클립보드 기록: 복사한 텍스트·이미지·파일 정보와 이미지에서 인식한 글자. AES-256-GCM으로 암호화해 저장하고, 암호화 키는 macOS 키체인에 보관합니다.",
         "파일 트레이: 올려 둔 파일의 위치. 파일 자체를 복사하거나 옮기지 않습니다.",
         "캡처와 화면 녹화(캡처 플러그인): 이용자가 지정한 폴더에 일반 파일로 저장합니다. 기본 폴더는 데스크탑입니다. 캡처한 이미지는 기본 설정에서 클립보드에도 복사되므로 클립보드 기록에 남을 수 있습니다.",
+        "메모(메모 플러그인): 이용자가 적은 메모와 작성·수정 시각. ~/Library/Application Support/MagicNotch/Memo 폴더에 이용자 계정만 읽을 수 있는 파일로 저장하며, 암호화하지 않으므로 비밀번호 같은 민감한 내용은 적지 않기를 권합니다. 텍스트 파일로 내보내면 이용자가 고른 위치에 저장됩니다.",
         "설정: 화면 모양, 단축키, 제외한 앱, 메뉴 막대 정리에서 고른 숨길 앱, 매직 플러그인에 등록한 iPhone 등 앱과 플러그인의 설정값",
       ],
     },
@@ -74,7 +75,7 @@ export const privacyPolicy: LegalDocument = {
         "앱을 휴지통으로 옮겨도 저장된 데이터는 Mac에 남습니다. 모두 지우려면 앱을 종료한 뒤 아래 항목을 삭제해 주세요. GitHub README의 삭제 항목에 있는 명령을 터미널에서 실행하면 한 번에 지워집니다. 캡처와 녹화 파일은 저장한 폴더에서 직접 지워 주세요.",
       ],
       bullets: [
-        "~/Library/Application Support/MagicNotch 폴더: 클립보드 기록, 파일 트레이, 설치한 플러그인",
+        "~/Library/Application Support/MagicNotch 폴더: 클립보드 기록, 파일 트레이, 메모, 설치한 플러그인",
         "앱과 플러그인 설정: 터미널에서 defaults delete app.magicnotch.MagicNotch 실행",
         "키체인 접근의 “Magic Notch 클립보드 암호화 키” 항목",
         "권한 기록: 터미널에서 tccutil reset All app.magicnotch.MagicNotch 실행",
