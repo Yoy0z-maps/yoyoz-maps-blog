@@ -16,37 +16,34 @@ function legalMetadata(
   app: AppInfo,
   kind: LegalKind,
   path: string,
-  locale?: LegalLocale,
+  locale: LegalLocale,
 ): Metadata {
-  const t = legalCopy[locale ?? "ko"];
-  const name = appName(app, locale ?? "ko");
+  const t = legalCopy[locale];
+  const name = appName(app, locale);
   const title = `${name} — ${t[kind].title}`;
   const description = t[kind].meta(name);
   const url = `https://www.yoy0z-maps.com${path}`;
   return {
     title,
     description,
-    alternates: locale
-      ? {
-          canonical: `${url}?lang=${locale}`,
-          languages: {
-            ko: `${url}?lang=ko`,
-            en: `${url}?lang=en`,
-            "x-default": url,
-          },
-        }
-      : { canonical: url },
+    alternates: {
+      canonical: `${url}?lang=${locale}`,
+      languages: {
+        ko: `${url}?lang=ko`,
+        en: `${url}?lang=en`,
+        "x-default": url,
+      },
+    },
     openGraph: { title, description, locale: t.ogLocale, type: "website" },
   };
 }
 
-// Pass a locale only for pages that have both languages.
-export const privacyMetadata = (app: AppInfo, locale?: LegalLocale) =>
+export const privacyMetadata = (app: AppInfo, locale: LegalLocale) =>
   legalMetadata(app, "privacy", `/apps/${app.slug}/privacy`, locale);
 export const termsMetadata = (
   app: AppInfo,
   path: string,
-  locale?: LegalLocale,
+  locale: LegalLocale,
 ) => legalMetadata(app, "terms", path, locale);
 export const deletionMetadata = (app: AppInfo, locale: LegalLocale) =>
   legalMetadata(app, "deletion", `/apps/${app.slug}/delete-account`, locale);
@@ -57,51 +54,65 @@ const LABELS: Record<LegalKind, string> = {
   deletion: "ACCOUNT DELETION",
 };
 
-// With a locale, the page has a Korean / English switch. Without one it has a single language.
+// Shown on the version that is not the original.
+const TRANSLATION_NOTE: Record<LegalLocale, ReactNode> = {
+  ko: (
+    <>
+      이 문서는 <Link href="?lang=en">영어 원문</Link>을 한국어로 옮긴 것입니다.
+      두 문서의 내용이 다르면 영어판이 우선합니다.
+    </>
+  ),
+  en: (
+    <>
+      This is an English translation of the{" "}
+      <Link href="?lang=ko">Korean original</Link>. If the two differ, the
+      Korean version prevails.
+    </>
+  ),
+};
+
 export function AppPrivacyPage({
   app,
   effectiveDate,
   announcedDate,
   kind = "privacy",
   locale,
-  contentLang = locale ?? "ko",
+  original = "ko",
   children,
 }: {
   app: AppInfo;
   effectiveDate: string;
   announcedDate?: string;
   kind?: LegalKind;
-  locale?: LegalLocale;
-  contentLang?: string;
+  locale: LegalLocale;
+  /** The language that was written first and prevails. */
+  original?: LegalLocale;
   children: ReactNode;
 }) {
-  const lang = locale ?? "ko";
-  const t = legalCopy[lang];
-  const name = appName(app, lang);
+  const t = legalCopy[locale];
+  const name = appName(app, locale);
   return (
-    <AppShell app={app} lang={lang} labels={feedbackCopy[lang].shell}>
+    <AppShell app={app} lang={locale} labels={feedbackCopy[locale].shell}>
       <header className={styles.privacyIntro}>
         <div className={styles.legalTopline}>
           <Link className={styles.textLink} href={`/apps/${app.slug}`}>
             {t.back(name)}
           </Link>
-          {locale && (
-            <nav className={styles.legalLanguages} aria-label={t.language}>
-              {(["ko", "en"] as const).map((l) => (
-                <Link
-                  key={l}
-                  href={`?lang=${l}`}
-                  lang={l}
-                  hrefLang={l}
-                  aria-current={l === locale ? "true" : undefined}
-                  replace
-                  scroll={false}
-                >
-                  {FEEDBACK_LOCALE_NAMES[l]}
-                </Link>
-              ))}
-            </nav>
-          )}
+          <nav className={styles.legalLanguages} aria-label={t.language}>
+            {(["ko", "en"] as const).map((l) => (
+              <Link
+                key={l}
+                href={`?lang=${l}`}
+                lang={l}
+                hrefLang={l}
+                aria-current={l === locale ? "true" : undefined}
+                replace
+                scroll={false}
+              >
+                {FEEDBACK_LOCALE_NAMES[l]}
+              </Link>
+            ))}
+          </nav>
         </div>
         <div className={styles.appIdentity}>
           <Image
@@ -129,14 +140,8 @@ export function AppPrivacyPage({
         </span>
       </header>
       <div className={styles.privacyLayout}>
-        <article className={styles.privacyContent} lang={contentLang}>
-          {locale === "en" && (
-            <p>
-              This is an English translation of the{" "}
-              <Link href="?lang=ko">Korean original</Link>. If the two differ,
-              the Korean version prevails.
-            </p>
-          )}
+        <article className={styles.privacyContent} lang={locale}>
+          {locale !== original && <p>{TRANSLATION_NOTE[locale]}</p>}
           {children}
         </article>
         <aside className={styles.contact}>

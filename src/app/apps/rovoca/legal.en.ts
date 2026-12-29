@@ -67,7 +67,7 @@ export const termsOfServiceEn: LegalDocument = {
     {
       title: "9. Deleting your account and restrictions on use",
       paragraphs: [
-        "You can delete your account at any time by choosing “회원탈퇴” (Delete account) in your profile in the app. A deleted account and the wordbooks stored in the cloud cannot be recovered.",
+        "You can delete your account at any time by choosing “Withdraw” (회원탈퇴) in your profile in the app. A deleted account and the wordbooks stored in the cloud cannot be recovered.",
         "If you seriously violate these terms or the law, the Operator may restrict your use to the extent necessary.",
       ],
     },
