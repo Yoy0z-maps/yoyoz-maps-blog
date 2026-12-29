@@ -233,15 +233,27 @@ export function AppPage({
               <span className={styles.visualLabel}>
                 {app.name} <span>IN YOUR EVERYDAY</span>
               </span>
-              <Image
-                unoptimized
-                priority
-                src={app.screens[0]}
-                alt={`${app.name} ${app.screenLabels[0]} 스크린샷`}
-                width={width}
-                height={height}
-                className={`${styles.heroScreen} ${landscape ? styles.landscape : ""}`}
-              />
+              {app.hero ? (
+                <Image
+                  unoptimized
+                  priority
+                  src={app.hero.src}
+                  alt={app.hero.alt}
+                  width={1500}
+                  height={1440}
+                  className={styles.heroOverview}
+                />
+              ) : (
+                <Image
+                  unoptimized
+                  priority
+                  src={app.screens[0]}
+                  alt={`${app.name} ${app.screenLabels[0]} 스크린샷`}
+                  width={width}
+                  height={height}
+                  className={`${styles.heroScreen} ${landscape ? styles.landscape : ""}`}
+                />
+              )}
               <span className={styles.visualFoot}>
                 작은 순간이 쌓이는, 나만의 일상.
               </span>

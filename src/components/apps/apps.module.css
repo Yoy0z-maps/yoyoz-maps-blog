@@ -200,6 +200,14 @@
   filter: drop-shadow(0 14px 15px #16231922);
   border-radius: 12px;
 }
+/* Wider than the padding, so the phones use the whole card. */
+.heroOverview {
+  display: block;
+  width: calc(100% + 32px);
+  max-width: none;
+  height: auto;
+  margin: 0 -16px;
+}
 .visualFoot {
   font-size: 12px;
   color: #59645d;

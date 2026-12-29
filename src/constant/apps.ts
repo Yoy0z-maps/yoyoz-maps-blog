@@ -18,6 +18,8 @@ export type AppInfo = {
   /** Shown under the download buttons in place of the iPhone / Android line. */
   requirements?: string;
   repoUrl?: string;
+  /** Overview picture at the top of the page (25:24, transparent). Without it, the first screenshot is shown. */
+  hero?: { src: string; alt: string };
   screens: string[];
   screenLabels: string[];
   features: string[][];
@@ -112,6 +114,10 @@ export const apps: AppInfo[] = [
     ],
     icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/de/90/d7/de90d7a5-ad58-b4d8-5d07-2732b956830c/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg",
     storeUrl: "https://apps.apple.com/kr/app/rovoca/id6748971202?uo=4",
+    hero: {
+      src: "/assets/apps/rovoca/hero.webp",
+      alt: "ROVOCA의 단어장, 퀴즈, 학습 달력 화면",
+    },
     screens: [
       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f3/23/ba/f323ba60-1b72-0373-78ee-77aec32dbcfe/6.7__U00281_U0029.png/320x480bb.jpg",
       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a6/aa/6d/a6aa6d2c-b6e4-7843-f848-247e2e4a5b91/6.7__U00282_U0029.png/320x480bb.jpg",
@@ -177,6 +183,10 @@ export const apps: AppInfo[] = [
     storeUrl: "https://apps.apple.com/kr/app/id6809145944",
     playStoreUrl:
       "https://play.google.com/store/apps/details?id=com.dailyenglish.sentences",
+    hero: {
+      src: "/assets/apps/daily-english-sentence/hero.webp",
+      alt: "오늘의 문장, 말하기 연습, 복습 퀴즈 화면과 위젯",
+    },
     screens: [
       "/assets/apps/daily-english-sentence/home.png",
       "/assets/apps/daily-english-sentence/saved.png",
@@ -251,6 +261,10 @@ export const apps: AppInfo[] = [
     icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/4a/bb/91/4abb912b-06a0-00c3-90fb-aa7f869de013/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
     storeUrl:
       "https://apps.apple.com/kr/app/fine-studio-%ED%8A%9C%EB%8B%9D%EA%B8%B0-%EB%A9%94%ED%8A%B8%EB%A1%9C%EB%86%88-%EC%BD%94%EB%93%9C%EC%82%AC%EC%A0%84/id6758371923?uo=4",
+    hero: {
+      src: "/assets/apps/fine-studio/hero.webp",
+      alt: "Fine Studio의 튜너, 메트로놈, 코드 사전 화면",
+    },
     screens: [
       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/8f/d1/0e/8fd10e49-051c-d561-89b7-dea06f1fed00/6.5_U00281_U0029-kr.png/320x480bb.jpg",
       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fb/1c/7b/fb1c7b8c-ffff-ce7a-349f-b3bdf37b1825/6.5__U00282_U0029-kr.png/320x480bb.jpg",
