@@ -1,7 +1,7 @@
 import type { LegalDocument } from "@/components/apps/LegalSections";
 
-// Describes release 1.3.0 and its plugins (capture, windowsnap, compress, menubartidy, memo, keepawake, stopwatch,
-// systemmonitor, battery, convert, keyclean, workspace, proximity, eventsounds). magic is retired in 1.3.
+// Describes release 1.4.0 and its plugins (capture, windowsnap, compress, menubartidy, memo, keepawake, stopwatch,
+// systemmonitor, buddy, battery, convert, keyclean, workspace, proximity, eventsounds). magic is retired in 1.3.
 // Plugins are released separately from the app: update this when either one adds a network request,
 // a permission or stored data.
 export const privacyPolicy: LegalDocument = {
@@ -28,8 +28,8 @@ export const privacyPolicy: LegalDocument = {
         "캡처와 화면 녹화(캡처 플러그인): 이용자가 지정한 폴더에 일반 파일로 저장합니다. 기본 폴더는 데스크탑입니다. 캡처한 이미지는 기본 설정에서 클립보드에도 복사되므로 클립보드 기록에 남을 수 있습니다.",
         "메모(메모 플러그인): 이용자가 적은 메모와 작성·수정 시각. ~/Library/Application Support/MagicNotch/Memo 폴더에 이용자 계정만 읽을 수 있는 파일로 저장하며, 암호화하지 않으므로 비밀번호 같은 민감한 내용은 적지 않기를 권합니다. 텍스트 파일로 내보내면 이용자가 고른 위치에 저장됩니다.",
         "파일 변환(파일 변환 플러그인): 바꾼 파일을 원본 옆이나 이용자가 고른 폴더에 새로 만듭니다. 원본은 바꾸지 않고, 사진의 위치 정보는 기본 설정에서 지웁니다.",
-        "시스템 모니터와 배터리 플러그인이 읽는 사용량·배터리 정보는 화면에 보여 주기만 하고 저장하지 않습니다.",
-        "설정: 화면 모양, 단축키, 제외한 앱, 위쪽 막대에 넣은 앱, 메뉴 막대 정리에서 고른 숨길 앱, 잠자기 방지의 앱 조건, 작업 공간의 앱 배치, iPhone 근접 감지에 등록한 iPhone 등 앱과 플러그인의 설정값",
+        "시스템 모니터, 메뉴 막대 친구, 배터리 플러그인이 읽는 사용량·배터리 정보는 화면에 보여 주기만 하고 저장하지 않습니다.",
+        "설정: 화면 모양, 앱 언어, 단축키, 제외한 앱, 위쪽 막대에 넣은 앱, 메뉴 막대 정리에서 고른 숨길 앱, 잠자기 방지의 앱 조건, 작업 공간의 앱 배치, iPhone 근접 감지에 등록한 iPhone 등 앱과 플러그인의 설정값",
         "이벤트 사운드 플러그인에서 macOS 기본 충전음 끄기를 켜면 macOS의 충전음 설정(com.apple.PowerChime)을 바꿉니다. 이 설정을 끄거나 플러그인을 끄면 되돌립니다.",
       ],
     },
