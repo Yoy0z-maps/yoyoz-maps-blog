@@ -21,9 +21,10 @@ export default function English() {
           <tbody>
             <tr>
               <td>
-                The identifier and email of your Kakao, Google or Apple sign-in
-                account, and the name and profile photo address the sign-in
-                provider passes along with them
+                The identifier of your Kakao, Google or Apple sign-in account
+                (for Google and Apple, also your email), and the name and
+                profile photo address the sign-in provider passes along with
+                them
               </td>
               <td>Signing up, signing in and confirming your identity</td>
             </tr>

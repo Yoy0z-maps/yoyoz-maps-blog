@@ -49,8 +49,8 @@ function Korean() {
           <tbody>
             <tr>
               <td>
-                카카오, Google, Apple 로그인 계정의 식별 번호와 이메일. 로그인
-                제공자가 함께 주는 이름과 프로필 사진 주소
+                카카오, Google, Apple 로그인 계정의 식별 번호. Google과 Apple은
+                이메일도 포함. 로그인 제공자가 함께 주는 이름과 프로필 사진 주소
               </td>
               <td>가입과 로그인, 본인 확인</td>
             </tr>
