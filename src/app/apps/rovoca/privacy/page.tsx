@@ -9,14 +9,18 @@ export const metadata = privacyMetadata(app);
 
 export default function PrivacyPage() {
   return (
-    <AppPrivacyPage app={app} effectiveDate="2025-06-03" contentLang="en">
+    <AppPrivacyPage
+      app={app}
+      announcedDate="2026-12-29"
+      effectiveDate="2027-01-06"
+      contentLang="en"
+    >
       <div>
         <p>
           This privacy policy applies to the ROVOCA app (hereby referred to as
           &quot;Application&quot;) for mobile devices that was created by
-          Yoy0z-maps (hereby referred to as &quot;Service Provider&quot;) as an
-          Ad Supported service. This service is intended for use &quot;AS
-          IS&quot;.
+          Yoy0z-maps (hereby referred to as &quot;Service Provider&quot;) as a
+          free service. This service is intended for use &quot;AS IS&quot;.
         </p>
 
         <h2>Information Collection and Use</h2>
@@ -28,13 +32,41 @@ export default function PrivacyPage() {
           <li>
             Your device&apos;s Internet Protocol address (e.g. IP address)
           </li>
+          <li>The time and date of requests to our server</li>
           <li>
-            The pages of the Application that you visit, the time and date of
-            your visit, the time spent on those pages
+            The app or operating system information sent with those requests
           </li>
-          <li>The time spent on the Application</li>
-          <li>The operating system you use on your mobile device</li>
         </ul>
+        <p>
+          When you sign in, the following is stored on our server to provide
+          your account and cloud sync:
+        </p>
+        <ul>
+          <li>
+            The sign-in provider (Apple, Google or Kakao) and your user ID with
+            that provider, and the nickname and profile image of your account,
+            if set
+          </li>
+          <li>
+            Your wordbooks and words: names, descriptions, cover images,
+            meanings, examples and favorites
+          </li>
+          <li>
+            Study information: score, streak, last active date and daily game
+            count
+          </li>
+          <li>A push notification token, if you allow notifications</li>
+        </ul>
+        <h2>Data on Your Device</h2>
+        <p>
+          Your sign-in information is kept in secure storage on your device. In
+          versions that work without signing in, your words, review history,
+          wrong-answer notes, study dates and settings are saved on your device.
+          Review history and wrong-answer notes are not sent to our server.
+          Study reminders and widgets in these versions also use data on your
+          device. The Application only receives the photos you choose as
+          wordbook covers.
+        </p>
         <p>
           The Application does not gather precise information about the location
           of your mobile device.
@@ -47,62 +79,98 @@ export default function PrivacyPage() {
 
         <p>
           For a better experience, while using the Application, the Service
-          Provider may require you to provide us with certain personally
-          identifiable information, including but not limited to Email, UserId.
-          The information that the Service Provider request will be retained by
-          them and used as described in this privacy policy.
+          Provider may require you to provide us with a user ID from your
+          sign-in provider. The sign-in information from Apple or Google may
+          include your email address; our server uses it only to verify the
+          sign-in and does not store the address. The information that the
+          Service Provider request will be retained by them and used as
+          described in this privacy policy.
         </p>
 
         <h2>Third Party Access</h2>
         <p>
-          Only aggregated, anonymized data is periodically transmitted to
-          external services to aid the Service Provider in improving the
-          Application and their service. The Service Provider may share your
-          information with third parties in the ways that are described in this
-          privacy statement.
+          The Application does not show ads or use third-party analytics. The
+          Service Provider may share your information with third parties in the
+          ways that are described in this privacy statement.
         </p>
         <p>
           Please note that the Application utilizes third-party services that
-          have their own Privacy Policy about handling data. Below are the links
-          to the Privacy Policy of the third-party service providers used by the
-          Application:
+          have their own Privacy Policy about handling data. These are the
+          services used by the Application and what they handle:
         </p>
         <ul>
           <li>
+            <a
+              href="https://cloud.google.com/terms/cloud-privacy-notice"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Google Cloud
+            </a>
+            : runs our server, database and image storage in the United States
+            (us-west1). Everything stored for your account is sent there over an
+            encrypted connection when you sign in and sync, and is kept as
+            described in the Data Retention Policy below.
+          </li>
+          <li>
+            <a
+              href="https://expo.dev/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Expo (650 Industries, Inc., United States)
+            </a>
+            : delivers push notifications through Apple and Google, using your
+            push token and the notification text, which may include a word you
+            saved. It also provides app updates.
+          </li>
+          <li>
+            Sign-in:{" "}
+            <a
+              href="https://www.apple.com/legal/privacy/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Apple
+            </a>
+            ,{" "}
             <a
               href="https://www.google.com/policies/privacy/"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Google Play Services
-            </a>
-          </li>
-          <li>
+              Google (Google Play Services)
+            </a>{" "}
+            and{" "}
             <a
-              href="https://support.google.com/admob/answer/6128543?hl=en"
+              href="https://www.kakao.com/policy/privacy"
               target="_blank"
               rel="noopener noreferrer"
             >
-              AdMob
+              Kakao
             </a>
+            .
           </li>
           <li>
             <a
-              href="https://firebase.google.com/support/privacy"
+              href="https://dictionaryapi.dev/"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Google Analytics for Firebase
+              Free Dictionary API
             </a>
+            : receives the word you look up in the dictionary and your IP
+            address.
           </li>
           <li>
             <a
-              href="https://firebase.google.com/support/privacy/"
+              href="https://www.buymeacoffee.com/privacy-policy"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Firebase Crashlytics
+              Buy Me a Coffee
             </a>
+            : only if you open the support link in the Application.
           </li>
         </ul>
         <p>
@@ -132,7 +200,10 @@ export default function PrivacyPage() {
           You can stop all collection of information by the Application easily
           by uninstalling it. You may use the standard uninstall processes as
           may be available as part of your mobile device or via the mobile
-          application marketplace or network.
+          application marketplace or network. Uninstalling does not delete your
+          account or the data saved on our server; see Account Deletion below.
+          You can turn off notifications and photo access in your device
+          settings.
         </p>
 
         <h2>Data Retention Policy</h2>
@@ -143,17 +214,21 @@ export default function PrivacyPage() {
           provided via the Application, please contact them at
           work.johnhan@gmail.com and they will respond in a reasonable time.
         </p>
+        <p>
+          Database backups are deleted after 14 days, so data you delete may
+          remain in a backup until then.
+        </p>
 
         <h2>Children</h2>
         <p>
           The Service Provider does not use the Application to knowingly solicit
-          data from or market to children under the age of 13.
+          data from or market to children under the age of 14.
         </p>
         <p>
-          The Application does not address anyone under the age of 13. The
+          The Application does not address anyone under the age of 14. The
           Service Provider does not knowingly collect personally identifiable
-          information from children under 13 years of age. In the case the
-          Service Provider discover that a child under 13 has provided personal
+          information from children under 14 years of age. In the case the
+          Service Provider discover that a child under 14 has provided personal
           information, the Service Provider will immediately delete this from
           their servers. If you are a parent or guardian and you are aware that
           your child has provided us with personal information, please contact
@@ -178,7 +253,7 @@ export default function PrivacyPage() {
           continued use is deemed approval of all changes.
         </p>
 
-        <p>This privacy policy is effective as of 2025-06-03</p>
+        <p>This privacy policy is effective as of 2027-01-06</p>
 
         <h2>Your Consent</h2>
         <p>
@@ -190,17 +265,34 @@ export default function PrivacyPage() {
         <h2>Account Deletion</h2>
         <p>
           If you wish to delete your account and the data associated with it,
-          you can do so directly within the Application. Go to the &quot;My
-          Page&quot; section and tap the &quot;Delete Account&quot; button. This
-          will permanently remove your account and all related data from our
-          servers.
+          you can do so directly within the Application. Open your profile in
+          the Application and choose the account deletion menu
+          (&quot;Withdraw&quot;). This permanently removes your account,
+          wordbooks, words, study information and push token from our database.
+          Cover images you uploaded are stored as separate files; email
+          work.johnhan@gmail.com to have them deleted as well. Words saved on
+          your device stay until you delete them or uninstall the Application.
         </p>
 
+        <h2>Feedback and Inquiries</h2>
+        <p>
+          If you email us or send the feedback form on this website, we receive
+          what you write, your email address (optional in the form), any
+          screenshots you attach, and browser, app and device information. We
+          use it to reply and to fix problems. Feedback forms are delivered to
+          us through Discord. To have a message deleted, email
+          work.johnhan@gmail.com.
+        </p>
         <h2>Contact Us</h2>
         <p>
           If you have any questions regarding privacy while using the
           Application, or have questions about the practices, please contact the
-          Service Provider via email at work.johnhan@gmail.com.
+          Service Provider via email at work.johnhan@gmail.com.{" "}
+        </p>
+        <p>
+          Users in Korea can also get help with a privacy complaint from the
+          Personal Information Infringement Report Center (118) or the Personal
+          Information Dispute Mediation Committee (1833-6972).
         </p>
         <hr />
         <p>

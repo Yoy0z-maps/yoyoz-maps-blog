@@ -9,7 +9,7 @@ export const metadata = privacyMetadata(app);
 
 export default function PrivacyPage() {
   return (
-    <AppPrivacyPage app={app} effectiveDate="2026-01-30" contentLang="en">
+    <AppPrivacyPage app={app} announcedDate="2026-12-29" effectiveDate="2027-01-06" contentLang="en">
       <div>
         <section>
           <div>
@@ -28,19 +28,24 @@ export default function PrivacyPage() {
             <h2>Information Collection and Use</h2>
             <p>
               The Application collects certain information to provide a better
-              user experience, especially when using features like Google
-              Sign-in:
+              user experience, especially when you sign in with Apple or Google.
+              Signing in is optional and is needed only for the chord and scale
+              library and its games:
             </p>
             <ul>
               <li>
                 <span>Personal Information:</span>
-                {` When you use Google Sign-in, we collect your `}
+                {` When you sign in with Apple (iOS) or Google (Android), we collect your `}
                 <span>Name, Email Address, and unique User ID</span>
                 {` to provide account-based features and synchronization.`}
               </li>
               <li>
-                <span>Usage Data:</span>
-                {` Information about how you use the Application, such as pages visited and time spent on the Application.`}
+                <span>Account Records:</span>
+                {` Your sign-in method and its user ID, plan, and the times your account was created and last signed in.`}
+              </li>
+              <li>
+                <span>Advertising Data:</span>
+                {` Google AdMob may process your advertising identifier, IP address (which can indicate a general location), ad views and taps, and diagnostic information to show ads and prevent fraud.`}
               </li>
               <li>
                 <span>Device Information:</span>
@@ -49,6 +54,33 @@ export default function PrivacyPage() {
             </ul>
           </div>
 
+          <div>
+            <h2>Microphone and Data on Your Device</h2>
+            <ul>
+              <li>
+                Microphone: the tuner uses it to detect pitch. Sound is analyzed
+                on your device in real time and is not recorded, saved or sent
+                anywhere.
+              </li>
+              <li>
+                Saved on your device only: settings, favorite chords and scales,
+                metronome tempos, and game records. Uninstalling the Application
+                removes them.
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h2>Ads and Your Choices</h2>
+            <p>
+              On iOS, the Application asks for permission before your
+              device&apos;s advertising identifier is used for tracking. You can
+              refuse and still use every feature, and change your choice in
+              Settings &gt; Privacy &amp; Security &gt; Tracking. On Android,
+              you can reset or delete the advertising ID in your device&apos;s
+              Google settings. You can turn off microphone access in your device
+              settings; the tuner will then not work.
+            </p>
+          </div>
           <div>
             <h2>User Data Deletion Rights</h2>
             <p>
@@ -76,17 +108,60 @@ export default function PrivacyPage() {
             <h2>Third Party Access</h2>
             <p>
               The Application utilizes third-party services that have their own
-              Privacy Policies to monitor usage and display advertisements:
+              Privacy Policies. Information may be processed on their servers
+              outside your country, including in the United States:
             </p>
-            <div>
-              <a
-                href="https://support.google.com/admob/answer/6128543?hl=ko"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                AdMob Privacy Policy &rarr;
-              </a>
-            </div>
+            <ul>
+              <li>
+                <a
+                  href="https://firebase.google.com/support/privacy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Firebase (Google)
+                </a>
+                : sign-in and storage of your account records.
+              </li>
+              <li>
+                <a
+                  href="https://support.google.com/admob/answer/6128543?hl=ko"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  AdMob Privacy Policy
+                </a>
+                : banner ads.
+              </li>
+              <li>
+                Sign-in:{" "}
+                <a
+                  href="https://www.apple.com/legal/privacy/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Apple
+                </a>{" "}
+                on iOS and{" "}
+                <a
+                  href="https://policies.google.com/privacy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Google
+                </a>{" "}
+                on Android.
+              </li>
+              <li>
+                <a
+                  href="https://expo.dev/privacy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Expo (650 Industries, Inc.)
+                </a>
+                : checks for and delivers app updates.
+              </li>
+            </ul>
           </div>
 
           <div>
@@ -100,7 +175,7 @@ export default function PrivacyPage() {
             <h2>Children</h2>
             <p>
               The Service Provider does not knowingly collect data from children
-              under the age of 13. If we discover that a child under 13 has
+              under the age of 14. If we discover that a child under 14 has
               provided personal information, we will immediately delete it from
               our servers.
             </p>
@@ -117,12 +192,28 @@ export default function PrivacyPage() {
           </div>
 
           <div>
+            <h2>Feedback and Inquiries</h2>
+            <p>
+              If you email us or send the feedback form on this website, we
+              receive what you write, your email address (optional in the form),
+              any screenshots you attach, and browser, app and device
+              information. We use it to reply and to fix problems. Feedback
+              forms are delivered to us through Discord. To have a message
+              deleted, email work.johnhan@gmail.com.
+            </p>
+          </div>
+          <div>
             <h2>Contact Us</h2>
             <p>
               If you have any questions or suggestions about this Privacy
               Policy, please contact:
             </p>
             <a href="mailto:work.johnhan@gmail.com">work.johnhan@gmail.com</a>
+            <p>
+              Users in Korea can also get help with a privacy complaint from the
+              Personal Information Infringement Report Center (118) or the
+              Personal Information Dispute Mediation Committee (1833-6972).
+            </p>
           </div>
         </section>
       </div>

@@ -1,27 +1,37 @@
+import type { Metadata } from "next";
 import {
   AppPrivacyPage,
   privacyMetadata,
 } from "@/components/apps/AppPrivacyPage";
 import { LegalSections } from "@/components/apps/LegalSections";
 import { apps } from "@/constant/apps";
+import { legalLocale, type LegalPageProps } from "@/constant/legal";
 import { privacyPolicy } from "../legal";
+import { privacyPolicyEn } from "../legal.en";
 
 const app = apps.find((app) => app.slug === "magic-notch")!;
-export const metadata = privacyMetadata(app);
 
-export default function PrivacyPage() {
+export function generateMetadata({ searchParams }: LegalPageProps): Metadata {
+  return privacyMetadata(app, legalLocale(searchParams));
+}
+
+export default function PrivacyPage({ searchParams }: LegalPageProps) {
+  const locale = legalLocale(searchParams);
   return (
     <AppPrivacyPage
       app={app}
       announcedDate="2026-12-23"
       effectiveDate="2026-12-23"
+      locale={locale}
     >
-      <LegalSections document={privacyPolicy} />
+      <LegalSections
+        document={locale === "en" ? privacyPolicyEn : privacyPolicy}
+      />
       <hr />
       <p>
-        운영자: YOHAN HAN (Yoy0z-maps)
+        {locale === "ko" ? "운영자" : "Operator"}: YOHAN HAN (Yoy0z-maps)
         <br />
-        이메일:{" "}
+        {locale === "ko" ? "이메일" : "Email"}:{" "}
         <a href="mailto:work.johnhan@gmail.com">work.johnhan@gmail.com</a>
       </p>
     </AppPrivacyPage>

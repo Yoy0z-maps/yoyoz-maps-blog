@@ -3,59 +3,106 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { AppInfo } from "@/constant/apps";
+import { FEEDBACK_LOCALE_NAMES } from "@/constant/feedback";
+import { feedbackCopy } from "@/constant/feedbackCopy";
+import { legalCopy, type LegalKind, type LegalLocale } from "@/constant/legal";
 import { AppShell } from "./AppShell";
 import styles from "./apps.module.css";
 
-export function privacyMetadata(app: AppInfo): Metadata {
-  const title = `${app.name} — 개인정보처리방침`;
-  const description = `${app.name}의 개인정보 처리, 보관 및 삭제, 외부 서비스와 문의 안내.`;
+const appName = (app: AppInfo, locale: LegalLocale) =>
+  locale === "en" ? (app.nameEn ?? app.name) : app.name;
+
+function legalMetadata(
+  app: AppInfo,
+  kind: LegalKind,
+  path: string,
+  locale?: LegalLocale,
+): Metadata {
+  const t = legalCopy[locale ?? "ko"];
+  const name = appName(app, locale ?? "ko");
+  const title = `${name} — ${t[kind].title}`;
+  const description = t[kind].meta(name);
+  const url = `https://www.yoy0z-maps.com${path}`;
   return {
     title,
     description,
-    alternates: {
-      canonical: `https://www.yoy0z-maps.com/apps/${app.slug}/privacy`,
-    },
-    openGraph: { title, description, locale: "ko_KR", type: "website" },
+    alternates: locale
+      ? {
+          canonical: `${url}?lang=${locale}`,
+          languages: {
+            ko: `${url}?lang=ko`,
+            en: `${url}?lang=en`,
+            "x-default": url,
+          },
+        }
+      : { canonical: url },
+    openGraph: { title, description, locale: t.ogLocale, type: "website" },
   };
 }
 
-export function termsMetadata(app: AppInfo, path: string): Metadata {
-  const title = `${app.name} — 이용약관`;
-  const description = `${app.name}의 서비스 이용 조건과 운영자 및 이용자의 권리·의무 안내.`;
-  return {
-    title,
-    description,
-    alternates: { canonical: `https://www.yoy0z-maps.com${path}` },
-    openGraph: { title, description, locale: "ko_KR", type: "website" },
-  };
-}
+// Pass a locale only for pages that have both languages.
+export const privacyMetadata = (app: AppInfo, locale?: LegalLocale) =>
+  legalMetadata(app, "privacy", `/apps/${app.slug}/privacy`, locale);
+export const termsMetadata = (
+  app: AppInfo,
+  path: string,
+  locale?: LegalLocale,
+) => legalMetadata(app, "terms", path, locale);
+export const deletionMetadata = (app: AppInfo, locale: LegalLocale) =>
+  legalMetadata(app, "deletion", `/apps/${app.slug}/delete-account`, locale);
 
-// Also used for terms: pass title, label and description; the privacy defaults stay for other apps.
+const LABELS: Record<LegalKind, string> = {
+  privacy: "PRIVACY POLICY",
+  terms: "TERMS OF USE",
+  deletion: "ACCOUNT DELETION",
+};
+
+// With a locale, the page has a Korean / English switch. Without one it has a single language.
 export function AppPrivacyPage({
   app,
   effectiveDate,
   announcedDate,
-  title = "개인정보처리방침",
-  label = "PRIVACY POLICY",
-  description = "개인정보의 이용과 보호에 관한 안내입니다.",
-  contentLang = "ko",
+  kind = "privacy",
+  locale,
+  contentLang = locale ?? "ko",
   children,
 }: {
   app: AppInfo;
   effectiveDate: string;
   announcedDate?: string;
-  title?: string;
-  label?: string;
-  description?: string;
+  kind?: LegalKind;
+  locale?: LegalLocale;
   contentLang?: string;
   children: ReactNode;
 }) {
+  const lang = locale ?? "ko";
+  const t = legalCopy[lang];
+  const name = appName(app, lang);
   return (
-    <AppShell app={app}>
+    <AppShell app={app} lang={lang} labels={feedbackCopy[lang].shell}>
       <header className={styles.privacyIntro}>
-        <Link className={styles.textLink} href={`/apps/${app.slug}`}>
-          ← {app.name} 소개로 돌아가기
-        </Link>
+        <div className={styles.legalTopline}>
+          <Link className={styles.textLink} href={`/apps/${app.slug}`}>
+            {t.back(name)}
+          </Link>
+          {locale && (
+            <nav className={styles.legalLanguages} aria-label={t.language}>
+              {(["ko", "en"] as const).map((l) => (
+                <Link
+                  key={l}
+                  href={`?lang=${l}`}
+                  lang={l}
+                  hrefLang={l}
+                  aria-current={l === locale ? "true" : undefined}
+                  replace
+                  scroll={false}
+                >
+                  {FEEDBACK_LOCALE_NAMES[l]}
+                </Link>
+              ))}
+            </nav>
+          )}
+        </div>
         <div className={styles.appIdentity}>
           <Image
             unoptimized
@@ -66,32 +113,39 @@ export function AppPrivacyPage({
             className={styles.icon}
           />
           <div>
-            <strong>{app.name}</strong>
-            <span>{label}</span>
+            <strong>{name}</strong>
+            <span>{LABELS[kind]}</span>
           </div>
         </div>
-        <h1>{title}</h1>
-        <p>{description}</p>
+        <h1>{t[kind].title}</h1>
+        <p>{t[kind].description}</p>
         {announcedDate && (
           <span className={styles.privacyDate}>
-            공고일 <time dateTime={announcedDate}>{announcedDate}</time>
+            {t.announced} <time dateTime={announcedDate}>{announcedDate}</time>
           </span>
         )}{" "}
         <span className={styles.privacyDate}>
-          시행일 <time dateTime={effectiveDate}>{effectiveDate}</time>
+          {t.effective} <time dateTime={effectiveDate}>{effectiveDate}</time>
         </span>
       </header>
       <div className={styles.privacyLayout}>
         <article className={styles.privacyContent} lang={contentLang}>
+          {locale === "en" && (
+            <p>
+              This is an English translation of the{" "}
+              <Link href="?lang=ko">Korean original</Link>. If the two differ,
+              the Korean version prevails.
+            </p>
+          )}
           {children}
         </article>
         <aside className={styles.contact}>
           <span className={styles.eyebrow}>PRIVACY SUPPORT</span>
-          <h2>개인정보 문의</h2>
-          <p>개인정보 처리나 계정 삭제에 관한 문의를 보내주세요.</p>
+          <h2>{t.contactTitle}</h2>
+          <p>{t.contactBody}</p>
           <a
             className={styles.email}
-            href={`mailto:work.johnhan@gmail.com?subject=${encodeURIComponent(`[${app.name}] 개인정보 문의`)}`}
+            href={`mailto:work.johnhan@gmail.com?subject=${encodeURIComponent(`[${name}] ${t.contactSubject}`)}`}
           >
             work.johnhan@gmail.com
           </a>
@@ -99,7 +153,7 @@ export function AppPrivacyPage({
             className={styles.contactLink}
             href={`/apps/${app.slug}/support`}
           >
-            고객 지원 ↗
+            {t.support}
           </Link>
         </aside>
       </div>

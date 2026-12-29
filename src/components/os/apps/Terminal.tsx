@@ -517,7 +517,7 @@ export default function Terminal() {
           ["Host", "yoyoz-maps-blog (Next.js 14)"],
           ["Kernel", "6.12.0-yoy0z"],
           ["Uptime", `${mins} min${mins > 1 ? "s" : ""}`],
-          ["Packages", `${apps.length} apps, ${projects.length} projects`],
+          ["Packages", `${apps.filter((app) => !app.unlisted).length} apps, ${projects.length} projects`],
           ["Shell", "bash 5.2.21"],
           ["Resolution", `${window.innerWidth}x${window.innerHeight}`],
           ["DE", "Yoy0z Shell"],

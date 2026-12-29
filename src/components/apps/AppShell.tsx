@@ -31,6 +31,8 @@ export function AppShell({
   className?: string;
   children: ReactNode;
 }) {
+  // Pages with translations stay in the language being read.
+  const query = lang === "ko" ? "" : `?lang=${lang}`;
   return (
     <div
       lang={lang}
@@ -48,15 +50,17 @@ export function AppShell({
             Yoy0z-maps<span> / APPS</span>
           </Link>
           <nav aria-label={labels.nav}>
-            {apps.map((item) => (
-              <Link
-                key={item.slug}
-                href={`/apps/${item.slug}`}
-                aria-current={item.slug === app.slug ? "page" : undefined}
-              >
-                {item.name}
-              </Link>
-            ))}
+            {apps
+              .filter((item) => !item.unlisted)
+              .map((item) => (
+                <Link
+                  key={item.slug}
+                  href={`/apps/${item.slug}`}
+                  aria-current={item.slug === app.slug ? "page" : undefined}
+                >
+                  {item.name}
+                </Link>
+              ))}
           </nav>
           <Link
             className={styles.supportNav}
@@ -75,9 +79,15 @@ export function AppShell({
           <div>
             <Link href={`/apps/${app.slug}`}>{labels.about}</Link>
             <Link href={`/apps/${app.slug}/support`}>{labels.support}</Link>
-            <Link href={`/apps/${app.slug}/feedback`}>{labels.feedback}</Link>
-            {app.privacy && <Link href={app.privacy}>{labels.privacy}</Link>}
-            {app.terms && <Link href={app.terms}>{labels.terms}</Link>}
+            <Link href={`/apps/${app.slug}/feedback${query}`}>
+              {labels.feedback}
+            </Link>
+            {app.privacy && (
+              <Link href={`${app.privacy}${query}`}>{labels.privacy}</Link>
+            )}
+            {app.terms && (
+              <Link href={`${app.terms}${query}`}>{labels.terms}</Link>
+            )}
           </div>
         </footer>
       )}

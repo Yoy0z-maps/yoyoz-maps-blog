@@ -1,0 +1,143 @@
+import Link from "next/link";
+
+// Translation of the Korean text in page.tsx. Change both together.
+export default function English() {
+  return (
+    <>
+      <h2>1. Purpose of these terms</h2>
+      <p>
+        These terms set out the conditions for using the app “Took!” (툭!) (the
+        “Service”) provided by 한요한 (Yohan Han) (the “Operator”), and the
+        rights and duties of the Operator and users.
+      </p>
+      <h2>2. Signing up</h2>
+      <p>
+        If you are 14 or older, you can sign up with a Kakao, Google or Apple
+        account. You must agree to these terms when you sign up. How personal
+        information is handled is described in the{" "}
+        <Link href="/apps/took/privacy?lang=en">Privacy Policy</Link>.
+      </p>
+      <h2>3. What the Service offers</h2>
+      <ul>
+        <li>
+          You form groups with friends and play drawing relays, drawing battles,
+          the 4-second challenge and the liar game.
+        </li>
+        <li>
+          Friends in the same group can see each other&apos;s nicknames, profile
+          photos, drawings, writing and game results. Who drew what is hidden
+          until voting ends.
+        </li>
+        <li>
+          Prompts are made with AI and checked by the Operator. One vote in
+          drawing battles, and the scores and comments in the 4-second
+          challenge, are made for fun by an AI called “툭AI” (Took AI) and are
+          not a person&apos;s judgment. It takes part only in rounds where
+          everyone who drew has agreed.
+        </li>
+      </ul>
+      <h2>4. Rights to drawings and writing</h2>
+      <ul>
+        <li>
+          Copyright in drawings and writing belongs to the person who made them.
+          Rights to drawings made by several people together, as in the 4-second
+          challenge, belong to the people who made them together.
+        </li>
+        <li>
+          You allow the Operator to use your drawings and writing to the extent
+          needed to display and store them in the Service. The Operator does not
+          use your drawings in advertising.
+        </li>
+      </ul>
+      <h2>5. Share cards</h2>
+      <ul>
+        <li>
+          You can make cards from <strong>drawings you made</strong> and from{" "}
+          <strong>the final results of games</strong>, and share them outside
+          the app.
+        </li>
+        <li>
+          Final results are the winning drawing of a drawing battle, the
+          finished drawing of a 4-second challenge and the result of a liar
+          game.{" "}
+          <strong>These may include drawings made by other friends.</strong> By
+          joining a game, you agree that your drawing may be shared with friends
+          in the same group as part of the final result.
+        </li>
+        <li>
+          Cards do not include nicknames or group names by default. If someone
+          does not want a card shared, please delete the card you shared.
+        </li>
+      </ul>
+      <h2>6. What you must not do</h2>
+      <ul>
+        <li>
+          Post drawings or writing that harass or discriminate against others,
+          or that are obscene or violent
+        </li>
+        <li>
+          Write down other people&apos;s personal information or infringe their
+          rights
+        </li>
+        <li>Damage the Service or use it in an abnormal way</li>
+      </ul>
+      <p>
+        You can report such content in the app. The Operator may delete content
+        that causes problems or restrict use, and will tell you why.
+      </p>
+      <h2>7. Stopping use</h2>
+      <p>
+        You can leave a group at any time, or delete your account with “계정
+        삭제” (Delete account) at the bottom of the profile screen in the app.
+        If you cannot use the app, please ask by email as described in{" "}
+        <Link href="/apps/took/delete-account?lang=en">
+          Deleting Your Account
+        </Link>
+        .
+      </p>
+      <ul>
+        <li>
+          Deleting your account deletes your sign-in account, nickname, profile
+          photo, comments, and the drawings and writing you made. This cannot be
+          undone. Your drawings are also removed from finished games, and
+          “탈퇴한 친구” (a friend who left) is shown in place of your name.
+        </li>
+        <li>
+          Drawings in games your friends are still playing are deleted after the
+          game ends. The exact periods are in the{" "}
+          <Link href="/apps/took/privacy?lang=en">Privacy Policy</Link>.
+        </li>
+        <li>
+          Your friends&apos; drawings and game records, and voting results made
+          anonymous, remain. The Operator cannot delete cards that friends have
+          already saved or shared outside the app.
+        </li>
+      </ul>
+      <h2>8. Changes to the Service and liability</h2>
+      <p>
+        The Operator will give notice in the app before changing or stopping the
+        Service. When notice cannot be given in advance, as with a sudden
+        outage, it will be given afterward. The Service is free, and the
+        Operator is not liable for damage arising from the free Service unless
+        there is intent or gross negligence on its part. Your rights under the
+        law are not limited.
+      </p>
+      <h2>9. Changes to these terms</h2>
+      <p>
+        If these terms change, notice will be given in the app from 7 days
+        before the change takes effect, or from 30 days before if the change is
+        unfavorable to users, and you will be asked to agree again.
+      </p>
+      <h2>10. Governing law and contact</h2>
+      <p>
+        These terms are governed by the laws of the Republic of Korea. Contact:{" "}
+        <a href="mailto:work.johnhan@gmail.com">work.johnhan@gmail.com</a>
+      </p>
+      <p>
+        Business name: 한요한 (Yohan Han) · Representative: 한요한 (Yohan Han) ·
+        Business registration number: 854-75-00685 · Email:{" "}
+        <a href="mailto:work.johnhan@gmail.com">work.johnhan@gmail.com</a>
+      </p>
+    </>
+  );
+}

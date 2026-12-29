@@ -718,6 +718,30 @@
   font-weight: 650;
   color: #202321;
 }
+.legalTable {
+  overflow-x: auto;
+  margin: 16px 0;
+}
+.legalTable table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.legalTable th,
+.legalTable td {
+  border: 1px solid #e1e5de;
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+  /* Korean words stay whole in narrow columns. */
+  word-break: keep-all;
+}
+.legalTable th {
+  background: var(--app-soft);
+  color: #202321;
+}
 .privacyContent hr {
   border-color: #e1e5de;
   margin: 32px 0;
@@ -752,17 +776,20 @@
 .feedbackIntro {
   padding: 52px 0 36px;
 }
-.feedbackTopline {
+.feedbackTopline,
+.legalTopline {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px 20px;
 }
-.feedbackTopline > a {
+.feedbackTopline > a,
+.legalTopline > a {
   color: var(--app-accent);
 }
-.feedbackLanguages {
+.feedbackLanguages,
+.legalLanguages {
   display: flex;
   gap: 2px;
   margin-left: auto;
@@ -770,7 +797,8 @@
   background: #f1f3ef;
   border-radius: 999px;
 }
-.feedbackLanguages a {
+.feedbackLanguages a,
+.legalLanguages a {
   display: inline-flex;
   align-items: center;
   min-height: 34px;
@@ -780,7 +808,8 @@
   font-weight: 600;
   color: #5f6961;
 }
-.feedbackLanguages a[aria-current] {
+.feedbackLanguages a[aria-current],
+.legalLanguages a[aria-current] {
   background: #ffffff;
   color: var(--app-accent);
   box-shadow: 0 1px 4px #1f35241a;

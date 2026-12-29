@@ -1,6 +1,10 @@
 export type AppInfo = {
   slug: string;
+  /** Not released yet: legal and support pages only, left out of menus. */
+  unlisted?: boolean;
   name: string;
+  /** Used on the English legal pages. */
+  nameEn?: string;
   eyebrow: string;
   headline: string;
   description: string;
@@ -98,6 +102,7 @@ export const apps: AppInfo[] = [
       ],
     ],
     privacy: "/apps/rovoca/privacy",
+    terms: "/apps/rovoca/terms-of-use",
     screenLabels: [
       "나만의 어휘 학습",
       "단어를 기록하는 공간",
@@ -118,6 +123,7 @@ export const apps: AppInfo[] = [
   {
     slug: "daily-english-sentence",
     name: "오늘의 문장",
+    nameEn: "Daily English Sentence",
     eyebrow: "ONE SENTENCE, EVERY DAY",
     headline: "하루 한 문장,\n영어가 일상이 되는 시간.",
     description:
@@ -410,6 +416,7 @@ export const apps: AppInfo[] = [
       ],
     ],
     privacy: "/apps/magic-notch/privacy",
+    terms: "/apps/magic-notch/terms-of-use",
     screenLabels: [
       "홈",
       "클립보드 기록",
@@ -430,5 +437,34 @@ export const apps: AppInfo[] = [
       "/assets/apps/magic-notch/island-tray.jpg",
       "/assets/apps/magic-notch/music-only.jpg",
     ],
+  },
+  {
+    slug: "took",
+    unlisted: true,
+    name: "툭!",
+    nameEn: "Took!",
+    eyebrow: "DRAW, GUESS, NUDGE",
+    headline: "친구끼리 이어 그리는\n그림 릴레이.",
+    description:
+      "친구끼리 그룹을 만들어 그림 릴레이, 그림 대결, 4초 챌린지, 라이어 게임을 하는 앱입니다.",
+    accent: "#c4482a",
+    soft: "#fff1e6",
+    icon: "/assets/apps/took/icon.png",
+    storeUrl: null,
+    screens: [],
+    screenLabels: [],
+    features: [],
+    faqs: [
+      [
+        "계정을 삭제하고 싶어요.",
+        "앱의 프로필 화면 맨 아래 “계정 삭제”에서 직접 지울 수 있습니다. 앱을 쓸 수 없으면 이메일로 요청해 주세요. 가입할 때 쓴 로그인 방법과 닉네임을 함께 적어 주세요.",
+      ],
+      [
+        "툭AI에 그림을 보내고 싶지 않아요.",
+        "툭AI 동의는 선택입니다. 프로필 화면에서 언제든 거둘 수 있고, 동의하지 않아도 모든 게임을 할 수 있습니다.",
+      ],
+    ],
+    privacy: "/apps/took/privacy",
+    terms: "/apps/took/terms-of-use",
   },
 ];

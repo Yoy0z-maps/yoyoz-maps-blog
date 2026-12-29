@@ -1,7 +1,11 @@
-import React from "react";
+import { termsMetadata } from "@/components/apps/AppPrivacyPage";
+import { apps } from "@/constant/apps";
+
+const app = apps.find((app) => app.slug === "fine-studio")!;
+export const metadata = termsMetadata(app, app.terms!);
 
 const TermsAndConditions = () => {
-  const effectiveDate = "2026-01-28";
+  const effectiveDate = "2027-01-06";
 
   return (
     <div className="max-w-4xl mx-auto px-6 py-12 bg-white text-gray-800 leading-relaxed">
@@ -10,7 +14,7 @@ const TermsAndConditions = () => {
         <h1 className="text-3xl font-bold text-gray-900 mb-2">
           Terms & Conditions
         </h1>
-        <p className="text-sm text-gray-500">Last Updated: {effectiveDate}</p>
+        <p className="text-sm text-gray-500">Last Updated: 2026-12-29 · Effective: {effectiveDate}</p>
       </header>
 
       <section className="space-y-8">
@@ -19,7 +23,7 @@ const TermsAndConditions = () => {
           <p>
             {`These terms and conditions apply to the `}
             <span className="font-semibold text-primary">
-              Fine Studio (Guitar Tuner, Metronome, Chord Dictonary)
+              Fine Studio (Guitar Tuner, Metronome, Chord Dictionary)
             </span>
             {` app (hereby referred to as "Application") for mobile devices that was created by `}
             <span className="font-semibold">YOHAN HAN</span>
@@ -48,6 +52,40 @@ const TermsAndConditions = () => {
           </p>
         </div>
 
+        <div>
+          <h2 className="text-xl font-bold text-gray-900 mb-3">Accounts</h2>
+          <p className="mt-3">
+            The tuner and metronome can be used without an account. The chord
+            and scale library and its games require signing in with Apple (iOS)
+            or Google (Android). Use only an account that belongs to you and
+            keep it secure.
+          </p>
+          <p className="mt-3">
+            You can delete your account at any time in Settings &gt; Delete
+            Account. Deleted account data cannot be restored.
+          </p>
+        </div>
+        <div>
+          <h2 className="text-xl font-bold text-gray-900 mb-3">
+            Acceptable Use
+          </h2>
+          <p className="mt-3">
+            Do not use the Application unlawfully, infringe the rights of
+            others, interfere with its servers or advertisements, or use another
+            person&apos;s account.
+          </p>
+        </div>
+        <div>
+          <h2 className="text-xl font-bold text-gray-900 mb-3">
+            Practice Information
+          </h2>
+          <p className="mt-3">
+            Tuning results, chords, scales and game scores are provided to help
+            you practice. Results can vary with your device, instrument and
+            surrounding noise, and we do not guarantee that they are complete or
+            free of errors.
+          </p>
+        </div>
         {/* Modifications & Charges */}
         <div className="p-6 bg-blue-50 rounded-xl border border-blue-100">
           <h2 className="text-xl font-bold text-gray-900 mb-3">
@@ -97,7 +135,17 @@ const TermsAndConditions = () => {
                 rel="noopener noreferrer"
                 className="text-blue-600 hover:underline"
               >
-                AdMob Terms and Conditions
+                AdMob Terms and Conditions{" "}
+              </a>{" "}
+            </li>
+            <li>
+              <a
+                className="text-blue-600 hover:underline"
+                href="https://firebase.google.com/terms"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Firebase Terms of Service
               </a>
             </li>
           </ul>
@@ -131,6 +179,28 @@ const TermsAndConditions = () => {
           </p>
         </div>
 
+        <div>
+          <h2 className="text-xl font-bold text-gray-900 mb-3">
+            Limitation of Liability
+          </h2>
+          <p className="mt-3">
+            Unless caused by our intent or gross negligence, the Service
+            Provider is not liable for loss caused by temporary interruptions of
+            the free service, problems with your device or network, or outages
+            of third-party services. Nothing in these terms limits rights or
+            liability that cannot be limited by law.
+          </p>
+        </div>
+        <div>
+          <h2 className="text-xl font-bold text-gray-900 mb-3">
+            Governing Law
+          </h2>
+          <p className="mt-3">
+            These terms are governed by the laws of the Republic of Korea. This
+            does not remove any consumer protection you have under the laws of
+            the country where you live.
+          </p>
+        </div>
         {/* Changes to Terms */}
         <div>
           <h2 className="text-xl font-bold text-gray-900 mb-3">

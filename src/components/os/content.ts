@@ -351,7 +351,7 @@ export function buildSystemTree(posts: BlogPost[]): FsNode[] {
       glyph: "apps",
     }),
   );
-  for (const app of apps) {
+  for (const app of apps.filter((app) => !app.unlisted)) {
     const dir = `app:${app.slug}`;
     add(
       folder(dir, "apps", app.name, { emblem: app.icon }),
@@ -402,13 +402,13 @@ export function buildSystemTree(posts: BlogPost[]): FsNode[] {
         ),
       );
     if (app.repoUrl) add(link(`${dir}:github`, dir, "GitHub", app.repoUrl));
-    if (app.slug === "fine-studio")
+    if (app.terms)
       add(
         link(
           `${dir}:terms`,
           dir,
           l3("이용약관", "Terms of Use", "使用条款"),
-          `/apps/${app.slug}/terms-of-use`,
+          app.terms,
         ),
       );
   }

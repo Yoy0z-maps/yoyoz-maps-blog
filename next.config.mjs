@@ -5,6 +5,18 @@ const nextConfig = {
   async redirects() {
     return [
       { source: "/apps", destination: "/apps/rovoca", permanent: false },
+      // 툭! has no intro page until it is released.
+      {
+        source: "/apps/took",
+        destination: "/apps/took/support",
+        permanent: false,
+      },
+      // The ROVOCA app opens /rovoca/terms.
+      {
+        source: "/apps/rovoca/terms",
+        destination: "/apps/rovoca/terms-of-use",
+        permanent: false,
+      },
       ...["rovoca", "daily-english-sentence", "fine-studio"].map((slug) => ({
         source: `/${slug}/:path*`,
         destination: `/apps/${slug}/:path*`,
