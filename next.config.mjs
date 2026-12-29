@@ -2,6 +2,15 @@
 import withBundleAnalyzer from "@next/bundle-analyzer";
 
 const nextConfig = {
+  async headers() {
+    return [
+      {
+        // Apple reads this file to let the Took! app open its invite links.
+        source: "/.well-known/apple-app-site-association",
+        headers: [{ key: "Content-Type", value: "application/json" }],
+      },
+    ];
+  },
   async redirects() {
     return [
       { source: "/apps", destination: "/apps/rovoca", permanent: false },

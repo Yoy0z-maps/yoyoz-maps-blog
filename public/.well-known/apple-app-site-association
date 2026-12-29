@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["GQM6B63P8T.com.yoy0zmaps.took"],
+        "components": [{ "/": "/apps/took/invite/*" }]
+      }
+    ]
+  }
+}
