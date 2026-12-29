@@ -45,6 +45,23 @@ export default function English() {
               <td>Telling you about your turn and results</td>
             </tr>
             <tr>
+              <td>The language you use in the app</td>
+              <td>
+                Showing notifications, prompts, error messages and 툭AI (Took
+                AI) comments in that language
+              </td>
+            </tr>
+            <tr>
+              <td>
+                The group&apos;s time zone (the time zone set on the
+                creator&apos;s device when the group was created)
+              </td>
+              <td>
+                Setting when games open and close each day, and checking whether
+                툭AI is available in the region
+              </td>
+            </tr>
+            <tr>
               <td>
                 Whether and when you agreed to the terms and to 툭AI (Took AI)
               </td>
@@ -65,17 +82,20 @@ export default function English() {
         We keep your information until you delete your account. When you delete
         it, we immediately delete your sign-in account, nickname, profile photo,
         comments, push tokens, notifications you received, sign-in records,
-        consent records, and your drawings and writing in finished games.
-        Drawings and writing you submitted to games your friends are still
-        playing are deleted after the game ends (a relay that has not ended 14
-        days after you deleted your account is closed and they are deleted), and
-        all of it, including copies left in backups, is deleted within 30 days
-        at the latest. Voting and participation records are kept after being
-        changed so that no one can tell who they belong to. Your friends will
-        see “탈퇴한 친구” (a friend who left) in place of your name, and “지운
-        그림이에요” (this drawing was deleted) and “지운 글이에요” (this text
-        was deleted) in place of your drawings and writing. Records that the law
-        requires us to keep are stored separately, only for the required period.
+        consent records, the language you use in the app, and your drawings and
+        writing in finished games. Drawings and writing you submitted to games
+        your friends are still playing are deleted after the game ends (a relay
+        that has not ended 14 days after you deleted your account is closed and
+        they are deleted), and all of it, including copies left in backups, is
+        deleted within 30 days at the latest. Voting and participation records
+        are kept after being changed so that no one can tell who they belong to.
+        The group&apos;s time zone is a setting of the group, so it is kept
+        while the group exists even if the person who created the group deletes
+        their account. Your friends will see “탈퇴한 친구” (a friend who left)
+        in place of your name, and “지운 그림이에요” (this drawing was deleted)
+        and “지운 글이에요” (this text was deleted) in place of your drawings
+        and writing. Records that the law requires us to keep are stored
+        separately, only for the required period.
       </p>
       <h2>3. Information other users can see</h2>
       <p>
@@ -142,19 +162,24 @@ export default function English() {
                 privacy@openai.com
               </td>
               <td>
-                Letting 툭AI (Took AI) choose drawings and make scores and
-                comments
+                Letting 툭AI (Took AI) choose drawings, make scores and
+                comments, and judge whether the last answer in a relay is
+                similar to the prompt
               </td>
               <td>
-                Drawings submitted in games and their prompts.{" "}
+                Drawings submitted in games and their prompts, the last answer
+                written in a relay, and the languages to write comments in (not
+                who uses which language).{" "}
                 <strong>
                   Names, nicknames, emails, profile photos and group names are
                   not sent.
                 </strong>
               </td>
               <td>
-                Sent over an encrypted connection when a game among people who
-                all agreed ends
+                Sent over an encrypted connection after all drawings are
+                submitted (during voting in drawing battles, and at the end in
+                the 4-second challenge). Written answers are sent when they are
+                submitted
               </td>
               <td>
                 Up to 30 days, as records to prevent abuse. Not used to train
@@ -164,14 +189,18 @@ export default function English() {
           </tbody>
         </table>
       </div>
-      <h2>5. Sending drawings to 툭AI (Took AI) is optional</h2>
+      <h2>5. About sending drawings and answers to 툭AI (Took AI)</h2>
       <p>
-        We ask for this consent separately when you sign up, and you can play
-        every game without it. In that case, 툭AI does not take part in rounds
-        you drew in. You can withdraw or give consent again at any time on the
-        profile screen in the app, and after you withdraw it your drawings are
-        not sent. Please do not draw anything that can identify a person, such
-        as a name or a face.
+        The login screen tells you that drawings and the last answer written in
+        a relay are sent to OpenAI (United States), and by continuing you are
+        considered to have agreed. If you are already signed in, the app tells
+        you once, and anything you had not agreed to before is sent only after
+        that. If you do not want this, you can ask the group owner to turn off
+        툭AI for the group, or withdraw your consent through the contact below.
+        After you withdraw it, 툭AI does not take part in rounds you drew in,
+        and answers you write are not sent either. You can keep using the app
+        after withdrawing. Please do not put anything that can identify a
+        person, such as a name or a face, in your drawings or answers.
       </p>
       <p>
         If you do not want push notifications, you can turn them off in your
@@ -193,8 +222,8 @@ export default function English() {
       <p>
         You can ask at any time to see, correct or delete your personal
         information, or to have its processing stopped. You can change your
-        profile photo and 툭AI consent directly in the app and delete your
-        account there too. For anything else, please use the contact below.
+        profile photo directly in the app and delete your account there too. For
+        anything else, please use the contact below.
       </p>
       <h2>8. How we keep it safe</h2>
       <p>

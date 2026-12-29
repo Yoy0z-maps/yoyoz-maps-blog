@@ -22,20 +22,21 @@ export default function English() {
       <p>
         We delete your sign-in account, nickname, profile photo, comments, push
         tokens, notifications you received, sign-in records, consent records,
-        and the drawings and writing you made. This cannot be undone. Drawings
-        in games your friends are still playing are deleted after the game ends,
-        within 30 days at the latest. A relay that has not ended 14 days after
-        you deleted your account is closed and your drawings in it are deleted.
+        the language you use in the app, and the drawings and writing you made.
+        This cannot be undone. Drawings in games your friends are still playing
+        are deleted after the game ends, within 30 days at the latest. A relay
+        that has not ended 14 days after you deleted your account is closed and
+        your drawings in it are deleted.
       </p>
       <h2>What is kept</h2>
       <p>
-        Your friends&apos; drawings and game records, and voting and
-        participation records made anonymous, remain. Your friends will see
-        “탈퇴한 친구” (a friend who left) in place of your name, and “지운
-        그림이에요” (this drawing was deleted) and “지운 글이에요” (this text
-        was deleted) in place of your drawings and writing. See the{" "}
-        <Link href="/apps/took/privacy?lang=en">Privacy Policy</Link> for
-        details.
+        Your friends&apos; drawings and game records, voting and participation
+        records made anonymous, and the group&apos;s time zone remain. Your
+        friends will see “탈퇴한 친구” (a friend who left) in place of your
+        name, and “지운 그림이에요” (this drawing was deleted) and “지운
+        글이에요” (this text was deleted) in place of your drawings and writing.
+        See the <Link href="/apps/took/privacy?lang=en">Privacy Policy</Link>{" "}
+        for details.
       </p>
     </>
   );

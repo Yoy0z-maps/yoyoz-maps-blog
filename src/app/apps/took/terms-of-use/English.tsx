@@ -33,7 +33,10 @@ export default function English() {
           drawing battles, and the scores and comments in the 4-second
           challenge, are made for fun by an AI called “툭AI” (Took AI) and are
           not a person&apos;s judgment. It takes part only in rounds where
-          everyone who drew has agreed.
+          everyone who drew has seen this notice and agreed. The group owner can
+          turn 툭AI off for the group. Even if the last answer in a relay is not
+          exactly the same as the prompt, it may be counted as correct if 툭AI
+          finds the meaning similar.
         </li>
       </ul>
       <h2>4. Rights to drawings and writing</h2>
