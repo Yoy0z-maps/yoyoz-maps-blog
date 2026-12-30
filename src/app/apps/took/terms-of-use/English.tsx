@@ -24,9 +24,21 @@ export default function English() {
           the 4-second challenge and the liar game.
         </li>
         <li>
-          Friends in the same group can see each other&apos;s nicknames, profile
+          People in the same group can see each other&apos;s nicknames, profile
           photos, drawings, writing and game results. Who drew what is hidden
           until voting ends.
+        </li>
+        <li>
+          You can make friends, see each other&apos;s drawings and stories,
+          leave likes and comments, and draw your friends. Stories are visible
+          for 24 hours, or for as long as you keep them as highlights.
+        </li>
+        <li>
+          Drawings you make in relays and games (except the 4-second challenge)
+          are placed on your My Page when they end and are{" "}
+          <strong>shared to your friends&apos; Home tab by default.</strong>{" "}
+          Friends who are not in that group can see them too. You can turn off
+          sharing to Home for each drawing or for each group.
         </li>
         <li>
           Prompts are made with AI and checked by the Operator. One vote in
@@ -63,8 +75,8 @@ export default function English() {
           Final results are the winning drawing of a drawing battle, the
           finished drawing of a 4-second challenge and the result of a liar
           game.{" "}
-          <strong>These may include drawings made by other friends.</strong> By
-          joining a game, you agree that your drawing may be shared with friends
+          <strong>These may include drawings made by other people.</strong> By
+          joining a game, you agree that your drawing may be shared with people
           in the same group as part of the final result.
         </li>
         <li>
@@ -75,8 +87,8 @@ export default function English() {
       <h2>6. What you must not do</h2>
       <ul>
         <li>
-          Post drawings or writing that harass or discriminate against others,
-          or that are obscene or violent
+          Post drawings, stories or writing that harass or discriminate against
+          others, or that are obscene or violent
         </li>
         <li>
           Write down other people&apos;s personal information or infringe their
@@ -85,14 +97,16 @@ export default function English() {
         <li>Damage the Service or use it in an abnormal way</li>
       </ul>
       <p>
-        You can report such content in the app. The Operator may delete content
-        that causes problems or restrict use, and will tell you why.
+        You can report drawings in games in the app. For other drawings, stories
+        and comments, please tell us at the email address below. The Operator
+        may delete content that causes problems or restrict use, and will tell
+        you why.
       </p>
       <h2>7. Stopping use</h2>
       <p>
-        You can leave a group at any time, or delete your account with “계정
-        삭제” (Delete account) at the bottom of the profile screen in the app.
-        If you cannot use the app, please ask by email as described in{" "}
+        You can leave a group at any time, or delete your account with “Delete
+        account” in Settings, at the top right of My Page in the app. If you
+        cannot use the app, please ask by email as described in{" "}
         <Link href="/apps/took/delete-account?lang=en">
           Deleting Your Account
         </Link>
@@ -101,9 +115,10 @@ export default function English() {
       <ul>
         <li>
           Deleting your account deletes your sign-in account, nickname, profile
-          photo, comments, and the drawings and writing you made. This cannot be
-          undone. Your drawings are also removed from finished games, and
-          “탈퇴한 친구” (a friend who left) is shown in place of your name.
+          photo, friendships, stories, likes, comments, and the drawings and
+          writing you made. This cannot be undone. Your drawings are also
+          removed from finished games, and “탈퇴한 친구” (a friend who left) is
+          shown in place of your name.
         </li>
         <li>
           Drawings in games your friends are still playing are deleted after the

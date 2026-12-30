@@ -30,7 +30,10 @@ export default function English() {
             </tr>
             <tr>
               <td>Nickname, profile photo (optional)</td>
-              <td>Showing who you are to friends in the same group</td>
+              <td>
+                Showing who you are to people in the same group and to your
+                friends
+              </td>
             </tr>
             <tr>
               <td>
@@ -40,10 +43,46 @@ export default function English() {
               <td>Running games, showing results and handling reports</td>
             </tr>
             <tr>
+              <td>Friend code, friend requests and friendships</td>
+              <td>
+                Making friends, and showing the drawings on your My Page and
+                your stories only to friends
+              </td>
+            </tr>
+            <tr>
+              <td>Stories, and drawings you made of friends</td>
+              <td>Showing them to friends</td>
+            </tr>
+            <tr>
+              <td>
+                Likes and comments on drawings, stories and finished relays
+              </td>
+              <td>Showing reactions</td>
+            </tr>
+            <tr>
+              <td>Records of stories you viewed</td>
+              <td>
+                Telling the person who posted a story how many people viewed it,
+                and marking stories you have not seen
+              </td>
+            </tr>
+            <tr>
+              <td>
+                Settings for sharing to Home and for group notifications, and
+                when you read notices
+              </td>
+              <td>
+                Showing and notifying as you chose, and marking new notices
+              </td>
+            </tr>
+            <tr>
               <td>
                 Push token of the device that receives notifications (optional)
               </td>
-              <td>Telling you about your turn and results</td>
+              <td>
+                Telling you about your turn, results, friend requests and
+                drawings friends made of you
+              </td>
             </tr>
             <tr>
               <td>The language you use in the app</td>
@@ -83,28 +122,63 @@ export default function English() {
         We keep your information until you delete your account. When you delete
         it, we immediately delete your sign-in account, nickname, profile photo,
         comments, push tokens, notifications you received, sign-in records,
-        consent records, the language you use in the app, and your drawings and
-        writing in finished games. Drawings and writing you submitted to games
-        your friends are still playing are deleted after the game ends (a relay
-        that has not ended 14 days after you deleted your account is closed and
-        they are deleted), and all of it, including copies left in backups, is
-        deleted within 30 days at the latest. Voting and participation records
-        are kept after being changed so that no one can tell who they belong to.
-        The group&apos;s time zone is a setting of the group, so it is kept
-        while the group exists even if the person who created the group deletes
-        their account. Your friends will see “탈퇴한 친구” (a friend who left)
-        in place of your name, and “지운 그림이에요” (this drawing was deleted)
-        and “지운 글이에요” (this text was deleted) in place of your drawings
-        and writing. Records that the law requires us to keep are stored
-        separately, only for the required period.
+        consent records, the language you use in the app, friend code,
+        friendships and friend requests, stories, likes, records of stories you
+        viewed, drawings you made of friends, drawings friends made of you, and
+        your drawings and writing in finished games. Drawings and writing you
+        submitted to games your friends are still playing are deleted after the
+        game ends (a relay that has not ended 14 days after you deleted your
+        account is closed and they are deleted), and all of it, including copies
+        left in backups, is deleted within 30 days at the latest. Voting and
+        participation records are kept after being changed so that no one can
+        tell who they belong to. The group&apos;s time zone is a setting of the
+        group, so it is kept while the group exists even if the person who
+        created the group deletes their account. Other people will see “탈퇴한
+        친구” (a friend who left) in place of your name, and “지운 그림이에요”
+        (this drawing was deleted) and “지운 글이에요” (this text was deleted)
+        in place of your drawings and writing. Records that the law requires us
+        to keep are stored separately, only for the required period.
+      </p>
+      <p>
+        Friends can no longer see a story 24 hours after it is posted. Stories
+        not kept as highlights stay on our server until the year they were
+        posted in ends, and then they are all deleted (Korea time; a story
+        posted on December 31 is deleted after its 24 hours are over). This
+        means a story can stay on our server for up to about a year after it
+        disappears from the app. If you want it deleted sooner, delete it in the
+        app within 24 hours or ask us at the contact below. Stories kept as
+        highlights are stored until you remove them from highlights or delete
+        them, and friends can see them during that time. Deleting a story also
+        deletes its likes, comments and view records. You can delete drawings
+        you made in relays and games from your My Page only, or from the
+        group&apos;s records as well.
       </p>
       <h2>3. Information other users can see</h2>
       <p>
         Your nickname, profile photo, drawings, writing and game results are
-        visible to friends in the same group. Friends can make cards from the
-        final results of games and share them outside the app, and these may
-        include drawings you made. Cards do not include nicknames or group names
-        by default.
+        visible to people in the same group.
+      </p>
+      <p>
+        When a relay or game ends, the drawings you made are placed on your My
+        Page and are also shared to your friends&apos; Home tab by default
+        (except drawings from the 4-second challenge). This means friends who
+        are not in that group can see them too. You can turn off sharing to Home
+        for each drawing, or hide all drawings from a group. Friends can still
+        see drawings hidden from Home on your My Page, so if you do not want to
+        show a drawing, please delete it from your My Page.
+      </p>
+      <p>
+        Stories and highlights are visible to your friends. Comments on a
+        drawing or story are visible to everyone who can see it, which may
+        include people who are not your friends. Drawings friends made of you
+        are visible only to you. Your nickname, profile photo and number of
+        friends can be seen by people who know your friend code and people in
+        the same group, even if they are not your friends.
+      </p>
+      <p>
+        People in the same group can make cards from the final results of games
+        and share them outside the app, and these may include drawings you made.
+        Cards do not include nicknames or group names by default.
       </p>
       <h2>4. Companies that process information for us and transfers abroad</h2>
       <p>
@@ -211,8 +285,8 @@ export default function English() {
       </p>
       <h2>6. How to delete your information</h2>
       <p>
-        You can delete it yourself with “계정 삭제” (Delete account) at the
-        bottom of the profile screen in the app. If you cannot use the app, see{" "}
+        You can delete it yourself with “Delete account” in Settings, at the top
+        right of My Page in the app. If you cannot use the app, see{" "}
         <Link href="/apps/took/delete-account?lang=en">
           Deleting Your Account
         </Link>
