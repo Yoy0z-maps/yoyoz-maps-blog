@@ -97,10 +97,15 @@ export default function English() {
         <li>Damage the Service or use it in an abnormal way</li>
       </ul>
       <p>
-        You can report drawings in games in the app. For other drawings, stories
-        and comments, please tell us at the email address below. The Operator
-        may delete content that causes problems or restrict use, and will tell
-        you why.
+        You can report such drawings, stories, writing, comments and profiles in
+        the app, and block people you do not want to interact with. Reported
+        content is hidden from the person who reported it right away (except
+        profiles, drawings being voted on and drawings that must be continued).
+        The Operator checks reports and may delete content that causes problems
+        or restrict use, and will tell the person who made it why. Content in a
+        relay or game still in progress is deleted after it ends. If a profile
+        is the problem, the profile photo is deleted and the nickname is changed
+        to a random one.
       </p>
       <h2>7. Stopping use</h2>
       <p>

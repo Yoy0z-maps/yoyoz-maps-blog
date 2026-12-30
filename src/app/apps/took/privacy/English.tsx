@@ -37,10 +37,9 @@ export default function English() {
             </tr>
             <tr>
               <td>
-                Drawings, writing, comments, votes, scores, game records and
-                reports
+                Drawings, writing, comments, votes, scores and game records
               </td>
-              <td>Running games, showing results and handling reports</td>
+              <td>Running games and showing results</td>
             </tr>
             <tr>
               <td>Friend code, friend requests and friendships</td>
@@ -73,6 +72,21 @@ export default function English() {
               </td>
               <td>
                 Showing and notifying as you chose, and marking new notices
+              </td>
+            </tr>
+            <tr>
+              <td>
+                Who reported, what was reported and who made it, the reason, an
+                optional note, when it was reported and handled, and the outcome
+              </td>
+              <td>
+                Checking and handling reports, and noticing repeated problems
+              </td>
+            </tr>
+            <tr>
+              <td>Who blocked whom, and when</td>
+              <td>
+                Keeping people from seeing each other after one blocks the other
               </td>
             </tr>
             <tr>
@@ -124,8 +138,9 @@ export default function English() {
         comments, push tokens, notifications you received, sign-in records,
         consent records, the language you use in the app, friend code,
         friendships and friend requests, stories, likes, records of stories you
-        viewed, drawings you made of friends, drawings friends made of you, and
-        your drawings and writing in finished games. Drawings and writing you
+        viewed, drawings you made of friends, drawings friends made of you,
+        records of reports and blocks (both yours and those about you), and your
+        drawings and writing in finished games. Drawings and writing you
         submitted to games your friends are still playing are deleted after the
         game ends (a relay that has not ended 14 days after you deleted your
         account is closed and they are deleted), and all of it, including copies
@@ -153,6 +168,13 @@ export default function English() {
         you made in relays and games from your My Page only, or from the
         group&apos;s records as well.
       </p>
+      <p>
+        The note added to a report is deleted as soon as the Operator handles
+        the report. The rest of the report record is deleted when either the
+        person who reported or the person reported deletes their account. A
+        block record is deleted when the block is removed or either person
+        deletes their account.
+      </p>
       <h2>3. Information other users can see</h2>
       <p>
         Your nickname, profile photo, drawings, writing and game results are
@@ -179,6 +201,15 @@ export default function English() {
         People in the same group can make cards from the final results of games
         and share them outside the app, and these may include drawings you made.
         Cards do not include nicknames or group names by default.
+      </p>
+      <p>
+        When something is reported, the Operator looks at the reported content.
+        We do not tell the person reported who reported them. Blocking someone
+        ends your friendship, and you can no longer see each other&apos;s My
+        Page, stories or comments. We do not tell the other person that you
+        blocked them. If you are in the same group, relays and games continue
+        and you still see each other&apos;s nicknames, and the person you
+        blocked can still see drawings you made in the group.
       </p>
       <h2>4. Companies that process information for us and transfers abroad</h2>
       <p>

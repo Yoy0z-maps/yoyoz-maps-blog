@@ -24,11 +24,12 @@ export default function English() {
         tokens, notifications you received, sign-in records, consent records,
         the language you use in the app, friend code, friendships and friend
         requests, stories, likes, records of stories you viewed, drawings you
-        made of friends, drawings friends made of you, and the drawings and
-        writing you made. This cannot be undone. Drawings in games your friends
-        are still playing are deleted after the game ends, within 30 days at the
-        latest. A relay that has not ended 14 days after you deleted your
-        account is closed and your drawings in it are deleted.
+        made of friends, drawings friends made of you, records of reports and
+        blocks, and the drawings and writing you made. This cannot be undone.
+        Drawings in games your friends are still playing are deleted after the
+        game ends, within 30 days at the latest. A relay that has not ended 14
+        days after you deleted your account is closed and your drawings in it
+        are deleted.
       </p>
       <h2>What is kept</h2>
       <p>
