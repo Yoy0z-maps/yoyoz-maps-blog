@@ -5,8 +5,8 @@ export const privacyPolicyEn: LegalDocument = {
   title: "Privacy Policy",
   summary:
     "Magic Notch does not collect your personal information. It has no accounts, no ads and no usage analytics, and the data the app and its plugins handle is stored only on your Mac.",
-  announcedAt: "23 December 2026",
-  effectiveAt: "23 December 2026",
+  announcedAt: "30 December 2026",
+  effectiveAt: "30 December 2026",
   sections: [
     {
       title: "1. Personal information we collect",
@@ -47,7 +47,7 @@ export const privacyPolicyEn: LegalDocument = {
         "Screen Recording: screen capture and recording, text recognition and color picking in the Capture plugin. Text recognition is done on your Mac.",
         "Microphone: adding microphone sound to screen recordings (Capture), dictating memos (Memo), and checking sound levels to detect claps (Workspace). Dictation and clap detection do not record or save sound.",
         "Speech Recognition: dictating memos. What you say is turned into text on your Mac, and neither the sound nor the text is sent anywhere.",
-        "Camera: adding webcam video to screen recordings (Capture), and checking hand positions for hand gestures (Workspace). Hand gestures do not save video.",
+        "Camera: adding webcam video to screen recordings (Capture).",
         "Bluetooth: checking whether your registered iPhone is nearby (iPhone Proximity). It only checks the signal strength of nearby devices, saves no device information other than for the registered iPhone, and does not save location.",
         "Files and Folders: if you choose to add macOS screenshots to the clipboard history, the app reads the folder where screenshots are saved (the Desktop by default). It opens only screenshot files and no other files.",
       ],

@@ -375,7 +375,7 @@ export const apps: AppInfo[] = [
       {
         name: "작업 공간",
         description:
-          "박수 두 번, 손 제스처, 단축키나 메뉴로 일할 때 쓰는 앱들을 한 번에 열고, 정해 둔 화면과 자리에 놓습니다.",
+          "박수 두 번, 단축키나 메뉴로 일할 때 쓰는 앱들을 한 번에 열고, 정해 둔 화면과 자리에 놓습니다.",
         image: "/assets/apps/magic-notch/plugin-workspace.jpg",
       },
       {
