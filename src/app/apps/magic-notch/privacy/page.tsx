@@ -20,8 +20,8 @@ export default function PrivacyPage({ searchParams }: LegalPageProps) {
   return (
     <AppPrivacyPage
       app={app}
-      announcedDate="2026-12-23"
-      effectiveDate="2026-12-23"
+      announcedDate="2026-12-30"
+      effectiveDate="2026-12-30"
       locale={locale}
     >
       <LegalSections
