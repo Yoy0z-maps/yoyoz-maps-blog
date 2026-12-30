@@ -97,6 +97,12 @@ export default function English() {
         <li>Damage the Service or use it in an abnormal way</li>
       </ul>
       <p>
+        The Service may automatically block writing with banned words, and
+        drawings and profile photos that are sexual, violent or show self-harm,
+        before they are posted. Automatic checks can be wrong. If something is
+        blocked, you can change it or draw it again.
+      </p>
+      <p>
         You can report such drawings, stories, writing, comments and profiles in
         the app, and block people you do not want to interact with. Reported
         content is hidden from the person who reported it right away (except

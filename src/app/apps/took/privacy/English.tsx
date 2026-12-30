@@ -90,6 +90,13 @@ export default function English() {
               </td>
             </tr>
             <tr>
+              <td>Your phone&apos;s time zone (not stored)</td>
+              <td>
+                Checking whether drawings and photos can be sent for checking in
+                your region
+              </td>
+            </tr>
+            <tr>
               <td>
                 Push token of the device that receives notifications (optional)
               </td>
@@ -270,22 +277,26 @@ export default function English() {
               <td>
                 Letting 툭AI (Took AI) choose drawings, make scores and
                 comments, and judge whether the last answer in a relay is
-                similar to the prompt
+                similar to the prompt. Checking whether a drawing or profile
+                photo about to be posted is sexual, violent or shows self-harm
               </td>
               <td>
                 Drawings submitted in games and their prompts, the last answer
                 written in a relay, and the languages to write comments in (not
-                who uses which language).{" "}
+                who uses which language). For the check, drawings from relays,
+                games and stories, drawings of friends, and newly set profile
+                photos (including photos showing a face) are made smaller, and
+                only the drawing or photo is sent, without saying whose it is.{" "}
                 <strong>
-                  Names, nicknames, emails, profile photos and group names are
-                  not sent.
+                  Names, nicknames, emails and group names are not sent.
                 </strong>
               </td>
               <td>
                 Sent over an encrypted connection after all drawings are
                 submitted (during voting in drawing battles, and at the end in
                 the 4-second challenge). Written answers are sent when they are
-                submitted
+                submitted, and drawings and photos to be checked are sent when
+                you post them
               </td>
               <td>
                 Up to 30 days, as records to prevent abuse. Not used to train
@@ -295,18 +306,31 @@ export default function English() {
           </tbody>
         </table>
       </div>
-      <h2>5. About sending drawings and answers to 툭AI (Took AI)</h2>
+      <h2>5. About sending drawings, photos and answers to OpenAI</h2>
       <p>
-        The login screen tells you that drawings and the last answer written in
-        a relay are sent to OpenAI (United States), and by continuing you are
-        considered to have agreed. If you are already signed in, the app tells
-        you once, and anything you had not agreed to before is sent only after
-        that. If you do not want this, you can ask the group owner to turn off
-        툭AI for the group, or withdraw your consent through the contact below.
-        After you withdraw it, 툭AI does not take part in rounds you drew in,
-        and answers you write are not sent either. You can keep using the app
-        after withdrawing. Please do not put anything that can identify a
-        person, such as a name or a face, in your drawings or answers.
+        The login screen tells you that drawings, profile photos and the last
+        answer written in a relay are sent to OpenAI (United States), and by
+        continuing you are considered to have agreed. They are used for 툭AI
+        (Took AI) to judge drawings, and to block inappropriate drawings and
+        photos before they are posted. Profile photos are used only for
+        blocking. If you are already signed in, the app tells you once, and
+        anything you had not agreed to before is sent only after that. Blocked
+        drawings and photos are not saved, and we keep no record of the result.
+        In regions where 툭AI is not available, nothing is sent for checking.
+      </p>
+      <p>
+        If the group owner turns off 툭AI for the group, 툭AI stops judging, but
+        drawings and photos are still checked. If you want neither, you can
+        withdraw your consent through the contact below. After you withdraw it,
+        툭AI does not take part in rounds you drew in, and your drawings,
+        profile photo and answers are not sent. You can keep using the app after
+        withdrawing. Please do not put anything that can identify a person, such
+        as a name or a face, in your drawings or answers.
+      </p>
+      <p>
+        Nicknames, group names, comments, text on stories and answers in relays
+        are checked for banned words on our own server before they are posted.
+        They are not sent outside for this check.
       </p>
       <p>
         If you do not want push notifications, you can turn them off in your
