@@ -14,10 +14,10 @@ const nextConfig = {
   async redirects() {
     return [
       { source: "/apps", destination: "/apps/rovoca", permanent: false },
-      // 툭! has no intro page until it is released.
+      // The Took! intro page has the support section. ?lang= is kept.
       {
-        source: "/apps/took",
-        destination: "/apps/took/support",
+        source: "/apps/took/support",
+        destination: "/apps/took#support",
         permanent: false,
       },
       // The ROVOCA app opens /rovoca/terms.
