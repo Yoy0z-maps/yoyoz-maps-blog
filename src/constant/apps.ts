@@ -1,6 +1,6 @@
 export type AppInfo = {
   slug: string;
-  /** Not released yet: legal and support pages only, left out of menus. */
+  /** Not released yet, so it is left out of menus. */
   unlisted?: boolean;
   name: string;
   /** Used on the English legal pages. */
@@ -18,6 +18,14 @@ export type AppInfo = {
   /** Shown under the download buttons in place of the iPhone / Android line. */
   requirements?: string;
   repoUrl?: string;
+  /** The intro page is also the support page; /support leads to it. */
+  supportOnPage?: boolean;
+  /** Page with the open source notices, when they are not listed in `licenses`. */
+  licensesUrl?: string;
+  /** Replaces the line under the top picture. */
+  visualFoot?: string;
+  /** Replaces the heading of the last box. */
+  closing?: string;
   /** Overview picture at the top of the page (25:24, transparent). Without it, the first screenshot is shown. */
   hero?: { src: string; alt: string };
   screens: string[];
@@ -460,22 +468,70 @@ export const apps: AppInfo[] = [
     eyebrow: "DRAW, GUESS, NUDGE",
     headline: "친구끼리 이어 그리는\n그림 릴레이.",
     description:
-      "친구끼리 그룹을 만들어 그림 릴레이, 그림 대결, 4초 챌린지, 라이어 게임을 하는 앱입니다.",
+      "앞 친구의 그림을 보고, 짐작해서, 다시 그려요. 마지막 친구에게 닿을 때쯤 사자는 해바라기가 되어 있을지도 몰라요. 하루 1~2분이면 친구들과 함께 놀 수 있어요.",
+    requirements: "iPhone과 Android로 준비하고 있어요.",
+    visualFoot: "시작은 사자였어요.",
+    closing: "친구들과 그리기 시작해요.",
+    supportOnPage: true,
+    licensesUrl: "https://yoy0z-maps.github.io/Took/licenses/",
     accent: "#c4482a",
     soft: "#fff1e6",
     icon: "/assets/apps/took/icon.png",
     storeUrl: null,
-    screens: [],
-    screenLabels: [],
-    features: [],
+    hero: {
+      src: "/assets/apps/took/hero.webp",
+      alt: "스케치북을 넘길 때마다 졸린 사자가 해로, 다시 꽃으로 바뀌는 그림 릴레이",
+    },
+    screens: ["battle", "challenge", "games", "share"].map(
+      (name) => `/assets/apps/took/ko/${name}.webp`,
+    ),
+    screenLabels: ["그림 대결", "4초 챌린지", "게임 고르기", "공유 카드"],
+    features: [
+      [
+        "앞 사람의 그림만 보고",
+        "제시어는 첫 사람만 알아요. 다음 사람은 앞 그림을 보고 짐작해서 다시 그리고, 마지막 사람이 정답을 맞혀요. 끝나면 스케치북을 넘기며 어디서 달라졌는지 함께 봐요.",
+      ],
+      [
+        "골라 하는 세 가지 게임",
+        "같은 제시어로 겨루고 투표하는 그림 대결, 4초씩 이어 그리는 4초 챌린지, 제시어를 모르는 한 명을 찾는 라이어 게임이 있어요.",
+      ],
+      [
+        "기다리다 지치면, 툭!",
+        "약속을 잡지 않아도 각자 편한 때에 그리면 돼요. 차례가 멈춰 있으면 툭! 찔러 알려 주세요. 그린 그림은 마이 페이지에 모이고, 홈 화면 위젯에서도 릴레이를 볼 수 있어요.",
+      ],
+    ],
     faqs: [
       [
-        "계정을 삭제하고 싶어요.",
-        "앱의 마이 페이지 오른쪽 위 설정에 있는 “계정 삭제”에서 직접 지울 수 있습니다. 앱을 쓸 수 없으면 이메일로 요청해 주세요. 가입할 때 쓴 로그인 방법과 닉네임을 함께 적어 주세요.",
+        "몇 명부터 할 수 있나요?",
+        "릴레이는 두 명부터 시작할 수 있습니다. 4초 챌린지도 두 명, 그림 대결은 세 명, 라이어 게임은 네 명부터입니다.",
+      ],
+      [
+        "친구는 어떻게 초대하나요?",
+        "그룹을 만든 뒤 그룹 설정에서 초대 코드나 링크를 보내 주세요. 친구가 앱에서 코드를 넣으면 들어올 수 있습니다. 한 사람이 여러 그룹에 들어갈 수 있습니다.",
+      ],
+      [
+        "다음 제시어는 언제 열리나요?",
+        "릴레이를 완성한 다음 날 오전 9시에 열립니다. 시각은 그룹의 지역 시간입니다. 완성할 때까지는 같은 제시어가 이어지니, 차례인 친구를 툭! 찌르거나 오늘은 불참하기를 눌러 주세요.",
+      ],
+      [
+        "다른 언어를 쓰는 친구와도 할 수 있나요?",
+        "네. 한국어, 영어, 일본어, 중국어 간체와 번체를 지원합니다. 같은 그룹에서도 제시어는 각자의 언어로 보입니다.",
+      ],
+      [
+        "알림이 오지 않아요.",
+        "휴대폰 설정에서 툭! 알림이 켜져 있는지, 그룹 설정에서도 알림이 켜져 있는지 확인해 주세요. 알림은 그룹마다 켜고 끌 수 있습니다.",
+      ],
+      [
+        "불쾌한 그림이나 댓글을 봤어요.",
+        "그림, 스토리, 댓글, 사람을 앱에서 신고할 수 있습니다. 신고한 것은 나에게 바로 가려지고, 누가 신고했는지는 상대에게 알리지 않습니다. 상대의 페이지에서 차단할 수도 있습니다.",
       ],
       [
         "툭AI에 그림이나 답을 보내고 싶지 않아요.",
         "방장에게 그룹의 툭AI를 꺼 달라고 하거나, 이메일로 동의를 거둘 수 있습니다. 거둔 뒤에는 내가 그린 판에 툭AI가 참여하지 않고, 내가 적은 답도 보내지 않습니다. 앱은 그대로 쓸 수 있습니다.",
+      ],
+      [
+        "계정을 삭제하고 싶어요.",
+        "앱의 마이 페이지 오른쪽 위 설정에 있는 “계정 삭제”에서 직접 지울 수 있습니다. 앱을 쓸 수 없으면 이메일로 요청해 주세요. 가입할 때 쓴 로그인 방법과 닉네임을 함께 적어 주세요.",
       ],
     ],
     privacy: "/apps/took/privacy",

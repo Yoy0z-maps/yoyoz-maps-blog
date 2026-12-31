@@ -64,6 +64,60 @@
   font-size: 14px;
   font-weight: 650;
 }
+.headerTools {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.langSelect {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #dfe4db;
+  font-size: 13px;
+  font-weight: 650;
+  color: #3f4a42;
+  white-space: nowrap;
+}
+.langSelect:hover {
+  border-color: var(--app-accent);
+}
+.langSelect > svg:first-child {
+  color: var(--app-accent);
+}
+.langSelect > svg:nth-of-type(2) {
+  font-size: 9px;
+  color: #7a837b;
+}
+/* 16px keeps iOS from zooming when the picker opens. */
+.langSelect select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  font-size: 16px;
+  cursor: pointer;
+}
+.langSelect:has(select:focus-visible) {
+  outline: 3px solid var(--app-accent);
+  outline-offset: 2px;
+}
+/* Korean words stay whole; Japanese and Chinese have no spaces to break at. */
+.page:is(:lang(ja), :lang(zh)) :is(h1, h2, h3, p) {
+  word-break: normal;
+  line-break: strict;
+}
+.page:lang(ja) :is(h1, h2, h3) {
+  word-break: auto-phrase;
+}
+.page:is(:lang(ja), :lang(zh)) :is(h1, h2, h3) {
+  letter-spacing: 0;
+}
 .main {
   max-width: 1224px;
   margin: auto;

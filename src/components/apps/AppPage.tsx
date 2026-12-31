@@ -1,4 +1,4 @@
-import { AppShell } from "./AppShell";
+import { AppShell, localeQuery } from "./AppShell";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,25 +8,48 @@ import {
   FaEnvelope,
   FaGooglePlay,
 } from "react-icons/fa";
+import { appCopy } from "@/constant/appCopy";
+import {
+  APP_LOCALES,
+  isTranslated,
+  localizeApp,
+  type AppLocale,
+} from "@/constant/appLocale";
 import { type AppInfo } from "@/constant/apps";
 import styles from "./apps.module.css";
 
-export function appMetadata(app: AppInfo, support = false): Metadata {
-  const title = `${app.name} — ${support ? "고객 지원" : app.headline.replace("\n", " ")}`;
-  const description = support
-    ? `${app.name} 사용 안내, 자주 묻는 질문과 이메일 문의.`
-    : app.description;
+export function appMetadata(
+  original: AppInfo,
+  support = false,
+  locale: AppLocale = "ko",
+): Metadata {
+  const app = localizeApp(original, locale);
+  const t = appCopy[locale];
+  const title = `${app.name} — ${support ? t.shell.support : app.headline.replace("\n", t.space)}`;
+  const description = support ? t.supportMeta(app.name) : app.description;
+  const url = `https://yoy0z-maps.com/apps/${app.slug}${support ? "/support" : ""}`;
   return {
     title,
     description,
-    alternates: {
-      canonical: `https://yoy0z-maps.com/apps/${app.slug}${support ? "/support" : ""}`,
-    },
-    openGraph: { title, description, locale: "ko_KR", type: "website" },
+    alternates: isTranslated(app)
+      ? {
+          canonical: `${url}?lang=${locale}`,
+          languages: {
+            ...Object.fromEntries(
+              APP_LOCALES.map((l) => [l, `${url}?lang=${l}`]),
+            ),
+            "x-default": url,
+          },
+        }
+      : { canonical: url },
+    openGraph: { title, description, locale: t.ogLocale, type: "website" },
   };
 }
 
-function Download({ app }: { app: AppInfo }) {
+type Localized = { app: AppInfo; locale: AppLocale };
+
+function Download({ app, locale }: Localized) {
+  const t = appCopy[locale];
   const stores = [
     {
       url: app.storeUrl,
@@ -57,7 +80,7 @@ function Download({ app }: { app: AppInfo }) {
           href={url!}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`${app.name} — ${name}${url === app.macUrl ? "용" : "에서"} 다운로드 (새 탭)`}
+          aria-label={t.download(app.name, name)}
         >
           <Icon size={29} aria-hidden />
           <span>
@@ -69,12 +92,12 @@ function Download({ app }: { app: AppInfo }) {
       ))}
     </div>
   ) : (
-    <span className={styles.comingSoon}>App Store 출시 준비 중</span>
+    <span className={styles.comingSoon}>{t.comingSoon}</span>
   );
 }
 
-function Support({ app }: { app: AppInfo }) {
-  const body = `앱: ${app.name}\n기기 모델:\n운영체제 및 버전:\n앱 버전:\n문의 내용:\n\n문제가 발생한 순서와 오류 메시지를 알려주세요. 비밀번호 등 민감한 정보는 보내지 마세요.`;
+function Support({ app, locale }: Localized) {
+  const t = appCopy[locale];
   return (
     <section
       id="support"
@@ -83,10 +106,8 @@ function Support({ app }: { app: AppInfo }) {
     >
       <div className={styles.sectionHeading}>
         <span className={styles.eyebrow}>HERE TO HELP</span>
-        <h2 id="support-title">도움이 필요하신가요?</h2>
-        <p>
-          자주 묻는 질문에서 답을 찾고, 해결되지 않는 문제는 편하게 알려주세요.
-        </p>
+        <h2 id="support-title">{t.helpTitle}</h2>
+        <p>{t.helpLead}</p>
       </div>
       <div className={styles.supportGrid}>
         <div>
@@ -102,31 +123,28 @@ function Support({ app }: { app: AppInfo }) {
         </div>
         <aside className={styles.contact}>
           <FaEnvelope size={25} aria-hidden />
-          <h3>직접 문의하기</h3>
+          <h3>{t.contact}</h3>
           <p>
-            오류 제보부터 사용 방법, 기능 제안까지.
+            {t.contactLead[0]}
             <br />
-            개발자에게 이메일을 보내주세요.
+            {t.contactLead[1]}
           </p>
           <a
             className={styles.contactLink}
-            href={`mailto:work.johnhan@gmail.com?subject=${encodeURIComponent(`[${app.name}] 지원 문의`)}&body=${encodeURIComponent(body)}`}
+            href={`mailto:work.johnhan@gmail.com?subject=${encodeURIComponent(t.mailSubject(app.name))}&body=${encodeURIComponent(t.mailBody(app.name))}`}
           >
-            이메일로 문의하기 <FaArrowRight aria-hidden />
+            {t.email} <FaArrowRight aria-hidden />
           </a>
           <a className={styles.email} href="mailto:work.johnhan@gmail.com">
             work.johnhan@gmail.com
           </a>
           <Link
             className={styles.contactLink}
-            href={`/apps/${app.slug}/feedback`}
+            href={`/apps/${app.slug}/feedback${localeQuery(locale)}`}
           >
-            피드백 남기기 <FaArrowRight aria-hidden />
+            {t.feedback} <FaArrowRight aria-hidden />
           </Link>
-          <p className={styles.note}>
-            기기 모델, 운영체제·앱 버전과 문제가 발생한 상황을 함께 보내주시면
-            확인에 도움이 됩니다.
-          </p>
+          <p className={styles.note}>{t.contactNote}</p>
         </aside>
       </div>
     </section>
@@ -158,21 +176,34 @@ function Licenses({ licenses }: { licenses: AppInfo["licenses"] }) {
   );
 }
 
+/** Without `locale` the page is Korean only, with no language picker. */
 export function AppPage({
-  app,
+  app: original,
   supportOnly = false,
+  locale = "ko",
 }: {
   app: AppInfo;
   supportOnly?: boolean;
+  locale?: AppLocale;
 }) {
+  const app = localizeApp(original, locale);
+  const t = appCopy[locale];
+  const released = Boolean(app.storeUrl || app.macUrl);
   // Mac screenshots are landscape; phone ones are portrait.
   const landscape = Boolean(app.macUrl);
   const [width, height] = landscape ? [1440, 800] : [320, 640];
   return (
-    <AppShell app={app}>
+    <AppShell
+      app={app}
+      lang={locale}
+      labels={t.shell}
+      languages={isTranslated(app)}
+    >
       {supportOnly ? (
         <div className={styles.supportIntro}>
-          <Link href={`/apps/${app.slug}`}>← {app.name} 소개로 돌아가기</Link>
+          <Link href={`/apps/${app.slug}${localeQuery(locale)}`}>
+            {t.back(app.name)}
+          </Link>
           <Image
             unoptimized
             src={app.icon}
@@ -181,8 +212,8 @@ export function AppPage({
             alt=""
             className={styles.icon}
           />
-          <h1>{app.name} 고객 지원</h1>
-          <p>앱 사용 안내와 문의를 한곳에서 확인하세요.</p>
+          <h1>{t.supportTitle(app.name)}</h1>
+          <p>{t.supportLead}</p>
         </div>
       ) : (
         <>
@@ -205,9 +236,9 @@ export function AppPage({
               <h1>{app.headline}</h1>
               <p>{app.description}</p>
               <div className={styles.heroActions}>
-                <Download app={app} />
+                <Download app={app} locale={locale} />
                 <a href="#features" className={styles.textLink}>
-                  더 알아보기 ↓
+                  {t.more}
                 </a>
                 {app.repoUrl && (
                   <a
@@ -223,10 +254,10 @@ export function AppPage({
               <span className={styles.heroNote}>
                 {app.requirements ??
                   (app.playStoreUrl
-                    ? "iPhone과 Android에서 만나보세요"
+                    ? t.onBoth
                     : app.storeUrl
-                      ? "iPhone에서 만나보세요"
-                      : "곧 iPhone에서 만나요. 아래에서 앱을 미리 살펴보세요.")}
+                      ? t.onIphone
+                      : t.soon)}
               </span>
             </div>
             <div className={styles.heroVisual}>
@@ -248,14 +279,14 @@ export function AppPage({
                   unoptimized
                   priority
                   src={app.screens[0]}
-                  alt={`${app.name} ${app.screenLabels[0]} 스크린샷`}
+                  alt={t.screenAlt(app.name, 1)}
                   width={width}
                   height={height}
                   className={`${styles.heroScreen} ${landscape ? styles.landscape : ""}`}
                 />
               )}
               <span className={styles.visualFoot}>
-                작은 순간이 쌓이는, 나만의 일상.
+                {app.visualFoot ?? t.visualFoot}
               </span>
             </div>
           </section>
@@ -266,7 +297,7 @@ export function AppPage({
           >
             <div className={styles.sectionHeading}>
               <span className={styles.eyebrow}>MADE FOR YOUR EVERYDAY</span>
-              <h2 id="features-title">매일 쓰는 이유, 세 가지.</h2>
+              <h2 id="features-title">{t.features}</h2>
             </div>
             <div className={styles.featureGrid}>
               {app.features.map(([title, description], index) => (
@@ -311,12 +342,11 @@ export function AppPage({
           <section className={styles.gallery} aria-labelledby="gallery-title">
             <div className={styles.sectionHeading}>
               <span className={styles.eyebrow}>A CLOSER LOOK</span>
-              <h2 id="gallery-title">미리 만나는 {app.name}.</h2>
+              <h2 id="gallery-title">{t.gallery(app.name)}</h2>
               <p>
-                {app.storeUrl || app.macUrl
-                  ? "앱의 주요 화면을 미리 살펴보세요."
-                  : "출시를 준비 중인 앱의 미리보기입니다. 실제 출시 화면은 달라질 수 있습니다."}{" "}
-                이미지를 선택하면 크게 볼 수 있어요.
+                {released ? t.galleryReleased : t.galleryPreview}
+                {t.space}
+                {t.galleryHint}
               </p>
             </div>
             <div
@@ -328,12 +358,12 @@ export function AppPage({
                     href={src}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`${app.name} 스크린샷 ${i + 1} 크게 보기 (새 탭)`}
+                    aria-label={t.openScreen(app.name, i + 1)}
                   >
                     <Image
                       unoptimized
                       src={src}
-                      alt={`${app.name} 앱 스크린샷 ${i + 1}`}
+                      alt={t.screenAlt(app.name, i + 1)}
                       width={width}
                       height={height}
                       className={styles.galleryScreen}
@@ -348,14 +378,14 @@ export function AppPage({
           </section>
         </>
       )}
-      <Support app={app} />
+      <Support app={app} locale={locale} />
       {!supportOnly && (
         <section className={styles.closing}>
           <div>
             <span className={styles.eyebrow}>MAKE IT A DAILY THING</span>
-            <h2>{app.name}와 함께 시작하세요.</h2>
+            <h2>{app.closing ?? t.closing(app.name)}</h2>
           </div>
-          <Download app={app} />
+          <Download app={app} locale={locale} />
         </section>
       )}
       {!supportOnly && <Licenses licenses={app.licenses} />}

@@ -4,19 +4,21 @@ import { useRouter } from "next/navigation";
 import { FaChevronDown, FaGlobeAsia } from "react-icons/fa";
 import styles from "./apps.module.css";
 
-// Phone-only language picker: an invisible native <select> over a pill opens the OS picker.
+// Language picker, phone-only on the feedback page: an invisible native <select> over a pill opens the OS picker.
 export function FeedbackLanguageSelect({
   label,
   value,
   options,
+  className = styles.feedbackLangSelect,
 }: {
   label: string;
   value: string;
   options: { value: string; label: string; href: string }[];
+  className?: string;
 }) {
   const router = useRouter();
   return (
-    <span className={styles.feedbackLangSelect}>
+    <span className={className}>
       <FaGlobeAsia aria-hidden />
       <span aria-hidden>{options.find((o) => o.value === value)?.label}</span>
       <FaChevronDown aria-hidden />
