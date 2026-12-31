@@ -359,7 +359,8 @@ export default function English() {
           approximate location inferred from it), and basic app and device
           information / (added only when those who also separately agreed to ads
           search) a random number made by the app, device maker and model, OS
-          and version, screen size, and the history of ads shown and clicked
+          and version, screen size and resolution, in-app browser information,
+          and the history of ads shown and clicked
         </li>
         <li>
           Purposes of the recipient: providing GIF and sticker search results,
