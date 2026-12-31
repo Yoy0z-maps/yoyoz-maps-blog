@@ -34,6 +34,16 @@ export default function English() {
           for 24 hours, or for as long as you keep them as highlights.
         </li>
         <li>
+          You can add text, emoji and GIFs to stories. Only users aged 18 or
+          over can use and view GIFs and stickers. They are provided by KLIPY,
+          and{" "}
+          <a href="https://klipy.com/support/terms-services">
+            KLIPY&apos;s terms
+          </a>{" "}
+          also apply. Ads may be shown to users who agreed to them on the screen
+          for choosing GIFs and stickers.
+        </li>
+        <li>
           Drawings you make in relays and games (except the 4-second challenge)
           are placed on your My Page when they end and are{" "}
           <strong>shared to your friends&apos; Home tab by default.</strong>{" "}

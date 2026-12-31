@@ -49,7 +49,10 @@ export default function English() {
               </td>
             </tr>
             <tr>
-              <td>Stories, and drawings you made of friends</td>
+              <td>
+                Stories, and the text, emoji and the address and position of
+                GIFs added to them, and drawings you made of friends
+              </td>
               <td>Showing them to friends</td>
             </tr>
             <tr>
@@ -88,6 +91,13 @@ export default function English() {
               <td>
                 Keeping people from seeing each other after one blocks the other
               </td>
+            </tr>
+            <tr>
+              <td>
+                Your birth year and month (stored only on your phone and never
+                sent to our server or KLIPY)
+              </td>
+              <td>Checking whether you are old enough to use GIFs</td>
             </tr>
             <tr>
               <td>Your phone&apos;s time zone (not stored)</td>
@@ -136,7 +146,8 @@ export default function English() {
         </table>
       </div>
       <p>
-        Children under 14 cannot sign up. We do not track you for advertising.
+        Children under 14 cannot sign up. Sections 4 and 6 explain the ads shown
+        with GIFs and stickers.
       </p>
       <h2>2. How long we keep it</h2>
       <p>
@@ -171,9 +182,15 @@ export default function English() {
         app within 24 hours or ask us at the contact below. Stories kept as
         highlights are stored until you remove them from highlights or delete
         them, and friends can see them during that time. Deleting a story also
-        deletes its likes, comments and view records. You can delete drawings
-        you made in relays and games from your My Page only, or from the
-        group&apos;s records as well.
+        deletes its likes, comments and view records, and the text, emoji and
+        GIF information added to it. The Operator cannot delete information
+        already sent to KLIPY.
+      </p>
+      <p>
+        The birth year and month stored on your phone are deleted when you
+        delete your account in the app or delete the app. You can delete
+        drawings you made in relays and games from your My Page only, or from
+        the group&apos;s records as well.
       </p>
       <p>
         The note added to a report is deleted as soon as the Operator handles
@@ -218,10 +235,14 @@ export default function English() {
         and you still see each other&apos;s nicknames, and the person you
         blocked can still see drawings you made in the group.
       </p>
-      <h2>4. Companies that process information for us and transfers abroad</h2>
+      <h2>
+        4. Sharing with third parties, companies that process information for
+        us, and transfers abroad
+      </h2>
       <p>
-        The Operator does not sell personal information. It entrusts the work
-        needed to provide the Service to the companies below.
+        The information provided to KLIPY for GIFs and ads is described below
+        the table. The Operator entrusts the work needed to provide the Service
+        to the companies below.
       </p>
       <div className={styles.legalTable}>
         <table>
@@ -306,6 +327,77 @@ export default function English() {
           </tbody>
         </table>
       </div>
+      <p>
+        <strong>
+          Sharing with a third party and transfer abroad to provide external
+          content (GIFs, stickers and more) and in-app ads
+        </strong>
+      </p>
+      <p>
+        To provide search for GIFs, stickers and memes, along with related
+        sponsored content and ads, the Company connects to an external service
+        (KLIPY) as described below, and some information is transferred and
+        provided abroad in the process. Here and in section 6, &quot;the
+        Company&quot; means the Operator.
+      </p>
+      <ul>
+        <li>
+          Recipient: Kikliko, Inc. (KLIPY, legal@klipy.com) and its advertising
+          network partners
+        </li>
+        <li>
+          Country: United States (it may be moved to other countries where KLIPY
+          and its advertising partners have data centers)
+        </li>
+        <li>
+          When and how: sent over the network in real time when you search for
+          GIFs and stickers in the app or view a story with a GIF
+        </li>
+        <li>
+          Information provided: (users aged 18 or over who agreed to use GIFs)
+          search words (queries), language and country, IP address (including
+          approximate location inferred from it), and basic app and device
+          information / (added only when those who also separately agreed to ads
+          search) a random number made by the app, device maker and model, OS
+          and version, screen size, and the history of ads shown and clicked
+        </li>
+        <li>
+          Purposes of the recipient: providing GIF and sticker search results,
+          delivering in-app sponsored content and ads, measuring and settling ad
+          performance, preventing fraudulent clicks and improving service
+          quality
+        </li>
+        <li>
+          Retention: for as long as KLIPY needs it to provide its services. It
+          may be kept longer where necessary for legal obligations, resolving
+          disputes or settling fees, and some of it may be kept afterwards in a
+          form that does not identify you.
+        </li>
+        <li>
+          How to refuse, and what happens: you can refuse the transfer by not
+          using GIF and sticker search in the app and not opening stories with
+          GIFs. Those features are then not available to you, and you can still
+          use everything else.
+        </li>
+      </ul>
+      <p>
+        Only users aged 18 or over can search for and view GIFs and stickers.
+        Before you first use them, the app asks for your birth year and month,
+        explains this and asks for your consent. If you are under 18 or have not
+        agreed, your phone does not connect to KLIPY, and a GIF on a story is
+        shown only as the word &quot;GIF&quot;. You can withdraw your consent at
+        any time in the app settings, and your phone then stops connecting to
+        KLIPY. After you agree, if a friend&apos;s story or highlight has a GIF,
+        your phone connects to KLIPY when you view it, even if you never search,
+        and the address of that GIF, your IP address and device information are
+        sent. Mobile advertising identifiers (IDFA, Google ADID), your birth
+        year and month, your nickname, Took! account, drawings and the text on
+        stories are not sent. The{" "}
+        <a href="https://klipy.com/support/privacy-policy">
+          KLIPY Privacy Policy
+        </a>{" "}
+        also explains how KLIPY handles information.
+      </p>
       <h2>5. About sending drawings, photos and answers to OpenAI</h2>
       <p>
         The login screen tells you that drawings, profile photos and the last
@@ -338,7 +430,53 @@ export default function English() {
         refused while using the Service, so if you do not want them, please
         delete your account.
       </p>
-      <h2>6. How to delete your information</h2>
+      <h2>
+        6. Personalized ads and the collection and use of behavioral information
+      </h2>
+      <p>
+        <strong>Collection and use of behavioral information:</strong> To
+        provide sponsored content and personalized ads in the GIF and sticker
+        area of the app, the Company allows external advertising and content
+        partners (such as Kikliko, Inc.) to collect and process users&apos;
+        behavioral information.
+      </p>
+      <ul>
+        <li>
+          Behavioral information collected (users aged 18 or over who agreed to
+          ads): search words in the app, the history of responses to ads (shown
+          and clicked), a random number made by the app, and approximate
+          location based on IP address. Mobile advertising identifiers
+          (IDFA/ADID) are not collected.
+        </li>
+        <li>
+          How it is collected: automatically, when a user who agreed to ads uses
+          GIF and sticker search in the app or sees an ad
+        </li>
+        <li>
+          Purposes: providing personalized ads based on your interests and the
+          context, limiting how often ads are shown, and analyzing performance
+        </li>
+        <li>
+          Retention and what happens afterwards: as set out in the privacy
+          policies of KLIPY and its advertising partners
+        </li>
+      </ul>
+      <p>
+        <strong>Protection for users under 18:</strong> Users under 18 cannot
+        search for or view GIFs and stickers, and no ads are shown to them.
+        Their phones do not connect to KLIPY, and no information is sent to
+        KLIPY.
+      </p>
+      <p>
+        <strong>Your control (how to block personalized ads):</strong> Consent
+        to ads is asked for separately from consent to use GIFs, and you can use
+        GIFs without it. If you withdraw it in the app settings, no ads are
+        shown and no information for advertising is sent. You can ask KLIPY
+        (legal@klipy.com) directly to delete or stop processing information
+        already sent.
+      </p>
+
+      <h2>7. How to delete your information</h2>
       <p>
         You can delete it yourself with “Delete account” in Settings, at the top
         right of My Page in the app. If you cannot use the app, see{" "}
@@ -348,20 +486,20 @@ export default function English() {
         . Information that no longer needs to be kept is deleted from the
         database and storage so that it cannot be recovered.
       </p>
-      <h2>7. Your rights</h2>
+      <h2>8. Your rights</h2>
       <p>
         You can ask at any time to see, correct or delete your personal
         information, or to have its processing stopped. You can change your
         profile photo directly in the app and delete your account there too. For
         anything else, please use the contact below.
       </p>
-      <h2>8. How we keep it safe</h2>
+      <h2>9. How we keep it safe</h2>
       <p>
         All communication is encrypted, the database is closed so that only the
         server can read it, and drawings are shown only after permission is
         checked.
       </p>
-      <h2>9. Privacy officer and contact</h2>
+      <h2>10. Privacy officer and contact</h2>
       <p>
         Privacy officer: 한요한 (Yohan Han) · Contact:{" "}
         <a href="mailto:work.johnhan@gmail.com">work.johnhan@gmail.com</a>
@@ -377,7 +515,7 @@ export default function English() {
         Korea, no area code) and the Personal Information Dispute Mediation
         Committee (www.kopico.go.kr, 1833-6972).
       </p>
-      <h2>10. Changes to this policy</h2>
+      <h2>11. Changes to this policy</h2>
       <p>
         If this policy changes, we will give notice in the app or on this page
         from 7 days before the change takes effect.
